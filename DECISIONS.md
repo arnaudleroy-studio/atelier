@@ -32,6 +32,11 @@
 
 [ 01 ] DECIDED
 --------------------------------------------------------------------------------
+2026-12-12  plus: no zoom. the cursor parts the + like a curtain and the real
+            page shows through at its true place. links swell under it.
+            why (a.l.): the lens made the site "feel like a zoom" and links
+            could not be clicked. the field of + and emptiness is the keeper.
+
 2026-12-12  ONE question at the door, drawn at random + a refresh knocks again
             (replaces the 1 to 3 questions of the same morning)
             why (a.l.): three is too many. it should be simple.

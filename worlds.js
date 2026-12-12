@@ -428,17 +428,18 @@
     // the page is read cell by cell. where there is ink there is a +, bigger
     // when there is more ink. where there is nothing there is nothing.
     // silence is a material: the empty cells carry the page as much as the +.
-    // the cursor is a lens: under it the + are three times finer, so words
-    // become readable again, still made of nothing but +.
+    // the cursor parts the + like a curtain: under it the real page shows
+    // through, at its true place (no zoom), so reading and clicking stay true.
+    // a link under the cursor swells: its + grow and its silence fills in.
     ENGINES.plus = function () {
-        const CELL = 7, ZOOM = 3, LENS = 130;
+        const CELL = 7, LENS = 110;
         const cv = document.createElement('canvas');
         cv.id = 'al-plus';
         cv.setAttribute('aria-hidden', 'true');
         document.body.appendChild(cv);
         const g = cv.getContext('2d');
-        let alive = true, coarse = null, fine = null, ink = '#002366', bgLum = 0, raf = 0;
-        let lens = null;
+        let alive = true, coarse = null, ink = '#002366', bgLum = 0, raf = 0;
+        let lens = null, link = null;
         const off = [];
         const on = (t, ev, fn, o) => { t.addEventListener(ev, fn, o); off.push(() => t.removeEventListener(ev, fn, o)); };
 
@@ -479,18 +480,21 @@
             for (let y = oy; y < innerHeight; y += CELL) {
                 for (let x = ox; x < innerWidth; x += CELL) {
                     const cx = x + CELL / 2, cy = y + CELL / 2;
-                    let v;
-                    if (lens && Math.hypot(cx - lens[0], cy - lens[1]) < LENS) {
-                        // under the lens: the same + grid, reading the page three times closer
-                        v = sample(fine, lens[0] + (cx - lens[0]) / ZOOM + scrollX, lens[1] + (cy - lens[1]) / ZOOM + scrollY);
-                    } else {
-                        v = sample(coarse, cx + scrollX, cy + scrollY);
+                    if (lens && Math.hypot(cx - lens[0], cy - lens[1]) < LENS) continue;   // the curtain is open here
+                    const v = sample(coarse, cx + scrollX, cy + scrollY);
+                    if (link && cx >= link.left && cx <= link.right && cy >= link.top && cy <= link.bottom) {
+                        plusAt(cx, cy, v > 0.05 ? 3 : 1);     // the link under the cursor swells
+                        continue;
                     }
                     if (v < 0.15) continue;                   // the absence of + (silence)
                     plusAt(cx, cy, v > 0.55 ? 3 : v > 0.32 ? 2 : 1);
                 }
             }
-            if (lens) {                                       // the rim of the lens, drawn in + too
+            if (lens) {                                       // the opening: clear it + edge it with +
+                g.save();
+                g.globalCompositeOperation = 'destination-out';
+                g.beginPath(); g.arc(lens[0], lens[1], LENS, 0, Math.PI * 2); g.fill();
+                g.restore();
                 for (let a = 0; a < Math.PI * 2; a += 0.09) plusAt(lens[0] + Math.cos(a) * LENS, lens[1] + Math.sin(a) * LENS, 1);
             }
         }
@@ -511,7 +515,6 @@
             raster().then(c => {
                 if (!alive || n !== building) return;
                 coarse = grid(c, CELL);
-                fine = grid(c, CELL / ZOOM);
                 cv.classList.add('open');
                 ask();
             });
@@ -519,8 +522,15 @@
 
         on(window, 'scroll', ask, { passive: true });
         on(window, 'resize', () => { fit(); clearTimeout(build.t); build.t = setTimeout(build, 300); });
-        on(document, 'pointermove', e => { lens = e.pointerType === 'touch' ? null : [e.clientX, e.clientY]; ask(); });
-        on(document, 'pointerleave', () => { lens = null; ask(); });
+        on(document, 'pointermove', e => {
+            lens = e.pointerType === 'touch' ? null : [e.clientX, e.clientY];
+            const hit = document.elementFromPoint(e.clientX, e.clientY);   // the canvas lets the pointer through
+            const a = hit && hit.closest('a[href], button, [role="button"]');
+            link = a ? a.getBoundingClientRect() : null;
+            ask();
+        });
+        on(document, 'pointerleave', () => { lens = null; link = null; ask(); });
+        on(window, 'scroll', () => { link = null; }, { passive: true });
         // a click may open the menu or flip the night: read the page again after it settles
         on(document, 'click', () => { clearTimeout(build.t); build.t = setTimeout(build, 450); });
         fit();

@@ -221,8 +221,9 @@ run from the repo root, in this order, after any change:
              turn and crawl, scroll crawls, drag pulls the earth, click digs
              into the link under it, esc or [ surface ] comes back up.
     plus ... the page rebuilt from + or the absence of + (silence is a
-             material). the cursor is a lens: three times finer + under it.
-             clicks pass through to the real page underneath.
+             material). the cursor parts the + like a curtain: the real page
+             shows through at its true place (no zoom). a link under the
+             cursor swells. clicks pass through to the real page.
 * the papers (worlds.css): 1999 + 2099 restyle the page itself.
 * the title block says which world you are in + "world" knocks again.
 * adding a world: a card in DECK, a class in LAYER_CLASS, an engine in

@@ -160,7 +160,6 @@ body.worm-eye { overflow: hidden; }
     pointer-events: none; opacity: 0; transition: opacity 0.6s ease;
 }
 #al-plus.open { opacity: 1; }
-html.w-plus * { cursor: none; }
 
 /* the small panel of a world (its keys + the way back up) */
 .al-ui {
