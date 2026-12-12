@@ -32,6 +32,20 @@
 
 [ 01 ] DECIDED
 --------------------------------------------------------------------------------
+2026-12-12  ONE question at the door, drawn at random + a refresh knocks again
+            (replaces the 1 to 3 questions of the same morning)
+            why (a.l.): three is too many. it should be simple.
+
+2026-12-12  a world is a way of seeing, not a skin
+            worm = a round fisheye you steer like a small game (webgl).
+            plus = the whole page rebuilt from + or the absence of +, with a
+            lens under the cursor. both look at a picture of the real page
+            (the raster), so they work on every page, present and future.
+            why (a.l.): v2's worlds "look like the same site + a bit gimmicky".
+            "being a worm means you see the world like a whole with a
+            fisheye". "world + should rebuild everything just from + or
+            absence of +". silence IS a material: the empty cells count.
+
 2026-12-12  v2 built: sheets + the quest log + the door + four worlds
             why: a.l. reviewed the board and said "go for all".
 
@@ -59,9 +73,8 @@
 2026-12-12  the door has no sentence above the question
             why (a.l.): no need for "before you enter". the question is enough.
 
-2026-12-12  the door asks on the homepage only + at every new visit.
-            answers last as long as the tab (sessionStorage) + never longer.
-            /?door knocks anywhere + /?world=worm,2099 walks straight in.
+2026-12-12  answers last as long as the tab (sessionStorage) + never longer.
+            /?door knocks anywhere + /?world=worm walks straight in.
 
 2026-12-12  the source gets the same care as the page
             every file keeps its banner + numbered sections + end of file.
@@ -151,6 +164,9 @@ since 2024  the syntax: navy #002366 + cream #FAEBD7 + rockwell + courier +
 
 2026-12-12  the mirror world lives behind the existing ( r o r r i m ) link:
             the whole site reversed.
+
+2026-12-12  1999 + 2099 are still skins: give them their own way of seeing
+            next (a.l. found the skins gimmicky).
 
 2026-12-12  ideas on the table: still world (move and the letters scatter
             like pigeons) + quiet room (text shows only in silence) + concrete

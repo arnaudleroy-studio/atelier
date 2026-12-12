@@ -136,7 +136,7 @@ The system rewards curiosity. There is a hidden layer beneath the content.
   - Oracle .............. tap the phone on project-the-oracle.html
   - 404 ................. dark mode reveals the signal-lost matrix
   - Backstage ........... secret.html counts your visits (this browser only)
-  - The door ............ the homepage asks 1 to 3 questions at every visit
+  - The door ............ one random question at the first visit + every refresh
   - /?door .............. knock on any page + /?world=worm,2099 walks straight in
   - Console ............. ALWorlds.enter('plus', 'night') opens any world
   - Source drawings ..... every project file opens with a drawing of its work
@@ -207,18 +207,27 @@ run from the repo root, in this order, after any change:
   change both. The footer is the title block: only sheets.py writes it.
 
 
-[ 05.6 ] WORLDS (the door + the layers)
+[ 05.6 ] WORLDS (the door + the ways of seeing)
 --------------------------------------------------------------------------------
-* the classic is the record. a world only changes how it is seen.
-* the homepage asks 1 to 3 questions drawn from a deck:
+* the classic is the record. a world changes how it is SEEN, not only painted.
+* the door asks ONE question, drawn at random from a deck:
     human or worm + 1999 or 2099 + flat or plus + day or night
-  each answer switches one layer (a class on <html>) + the layers stack.
-* nothing is remembered: the answers last as long as the tab (sessionStorage).
-  a new visit knocks again. a direct link to a page opens it with no question.
+  it knocks at the first visit to the homepage and at every refresh.
+* nothing is remembered: the answer lasts as long as the tab (sessionStorage)
+  and follows you from page to page. a refresh forgets it on purpose.
+* the eyes (worlds.js [ 05 ] the raster): the page is pressed into one canvas,
+  box by box and word by word. two worlds look at that picture:
+    worm ... a round fisheye in webgl. you are in the ground. arrows or wasd
+             turn and crawl, scroll crawls, drag pulls the earth, click digs
+             into the link under it, esc or [ surface ] comes back up.
+    plus ... the page rebuilt from + or the absence of + (silence is a
+             material). the cursor is a lens: three times finer + under it.
+             clicks pass through to the real page underneath.
+* the papers (worlds.css): 1999 + 2099 restyle the page itself.
 * the title block says which world you are in + "world" knocks again.
-* adding a world: a card in DECK (worlds.js), a class in LAYER_CLASS, an engine
-  in ENGINES (it returns a function that undoes it), a section in worlds.css.
-  every world must still obey the [ alt ] x-ray and print as the archive.
+* adding a world: a card in DECK, a class in LAYER_CLASS, an engine in
+  ENGINES (it returns the function that undoes it), a section in worlds.css.
+  every world must obey the [ alt ] x-ray and print as the archive.
 
 
 [ 06 ] SYNTAX RULES (STRICT)

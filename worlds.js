@@ -3,16 +3,18 @@
  * //
  * //   W O R L D S
  * //   ===========
- * //   file: worlds.js [the door + the layers on top of the classic]
+ * //   file: worlds.js [the door + the ways of seeing]
  * //   tasks:
- * //     [1] the door: 1 to 3 questions drawn from a deck at every visit
- * //     [2] each answer switches one layer + the layers stack
- * //     [3] plus + worm + 1999 + 2099 + day + night
+ * //     [1] the door: ONE question, drawn at random, at the first visit to
+ * //         the homepage + at every refresh of any page
+ * //     [2] the eye: the page pressed into one picture (the raster) so a
+ * //         world can look at it differently, not only paint it differently
+ * //     [3] worm (a fisheye you steer) + plus (everything rebuilt from +
+ * //         or its absence) + 1999 + 2099 + day + night
  * //   rules:
  * //     * the classic is the record. a world only changes how it is seen.
  * //     * nothing is remembered. a visit lasts as long as the tab.
- * //       the next visit knocks again (decided 12 + 12 + 26).
- * //     * the door opens on the homepage only. a direct link opens the page.
+ * //     * a direct link opens the page. a refresh knocks again.
  * //
  * /////////////////////////////////////////////////////////////////////////////
  *
@@ -27,22 +29,24 @@
  *     ____|_________|____
  *
  *  if you are reading this, you already found the other door:
- *  type   ALWorlds.enter('worm', '2099', 'plus', 'night')   in the console.
+ *  type   ALWorlds.enter('worm')   or   ALWorlds.enter('plus', 'night')
+ *  in the console.
  */
 (function () {
     'use strict';
 
     // =========================================================================
-    // [ 01 ] THE DECK (one question per layer + add a card, never remove one)
+    // [ 01 ] THE DECK (one card is drawn per knock + add cards, never remove)
     // =========================================================================
     const DECK = [
-        { layer: 'creature', a: 'human', b: 'worm' },
-        { layer: 'era',      a: '1999',  b: '2099' },
-        { layer: 'grain',    a: 'flat',  b: 'plus' },
-        { layer: 'light',    a: 'day',   b: 'night' }
+        { a: 'human', b: 'worm' },
+        { a: '1999',  b: '2099' },
+        { a: 'flat',  b: 'plus' },
+        { a: 'day',   b: 'night' }
     ];
     // the answers that change something (human + flat + day are the classic itself)
     const LAYER_CLASS = { worm: 'w-worm', '1999': 'w-1999', '2099': 'w-2099', plus: 'w-plus' };
+    const QUIET = ['human', 'flat', 'day'];
     const KEY = 'al:world';
     const root = document.documentElement;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -60,11 +64,13 @@
     // =========================================================================
     // [ 03 ] ENTER A WORLD (switch the layers on <html> + wake their engines)
     // =========================================================================
-    const ENGINES = {};      // filled below: plus + worm + 1999 + 2099
+    const ENGINES = {};      // filled below: worm + plus + 1999 + 2099
     let awake = [];
 
     function enter(...picks) {
         picks = picks.flat().filter(Boolean);
+        // the worm's eye and the plus field both look at the whole page: one at a time
+        if (picks.includes('worm')) picks = picks.filter(p => p !== 'plus');
         awake.forEach(stop => stop && stop());
         awake = [];
         Object.values(LAYER_CLASS).forEach(c => root.classList.remove(c));
@@ -74,10 +80,11 @@
         if (picks.includes('night') || picks.includes('day')) {
             window.ALStudio && window.ALStudio.setNight(picks.includes('night'), false);
         }
-        picks.forEach(p => ENGINES[p] && awake.push(ENGINES[p]()));
+        // the paper first (eras + light), the eyes last: they look at the finished page
+        ['1999', '2099', 'plus', 'worm'].forEach(p => picks.includes(p) && awake.push(ENGINES[p]()));
 
         writeVisit(picks);
-        const shown = picks.filter(p => !['human', 'flat', 'day'].includes(p));
+        const shown = picks.filter(p => !QUIET.includes(p));
         const name = document.getElementById('world-name');
         if (name) name.textContent = shown.length ? shown.join(' + ') : 'classic';
         if (shown.length) console.log('%c world: ' + shown.join(' + '), 'font-family:Courier New,monospace;color:#A0A0A0');
@@ -85,21 +92,11 @@
     }
 
     // =========================================================================
-    // [ 04 ] THE DOOR (a full sheet of cream + one question at a time)
+    // [ 04 ] THE DOOR (a full sheet of cream + one question)
     // =========================================================================
-    function shuffle(list) {
-        const a = list.slice();
-        for (let i = a.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [a[i], a[j]] = [a[j], a[i]];
-        }
-        return a;
-    }
-
     function door() {
         if (document.getElementById('al-door')) return;
-        const questions = shuffle(DECK).slice(0, 1 + Math.floor(Math.random() * 3));
-        const picks = [];
+        const q = DECK[Math.floor(Math.random() * DECK.length)];
         const back = document.activeElement;
 
         const d = document.createElement('div');
@@ -109,241 +106,431 @@
         d.setAttribute('aria-label', 'the door');
         d.innerHTML = `
             <span class="door-brand">arnaud leroy</span>
-            <span class="door-count" aria-live="polite"></span>
             <div class="door-q">
-                <button type="button" class="door-ans" data-side="a"></button>
+                <button type="button" class="door-ans">${q.a}</button>
                 <span class="door-or">or</span>
-                <button type="button" class="door-ans" data-side="b"></button>
+                <button type="button" class="door-ans">${q.b}</button>
                 <span class="door-mark" aria-hidden="true">?</span>
             </div>
             <div class="door-out" hidden></div>
             <div class="door-foot">
                 <button type="button" class="door-skip">[ just the classic ]</button>
-                <span class="door-forget">nothing is remembered <span class="plus">+</span> the next visit asks again</span>
+                <span class="door-forget">nothing is remembered <span class="plus">+</span> a refresh knocks again</span>
             </div>`;
         document.body.appendChild(d);
         document.body.classList.add('door-open');
-
         const [btnA, btnB] = d.querySelectorAll('.door-ans');
-        const count = d.querySelector('.door-count');
 
-        function ask() {
-            const q = questions[picks.length];
-            btnA.textContent = q.a;
-            btnB.textContent = q.b;
-            count.textContent = (picks.length + 1) + ' / ' + questions.length;
-            d.classList.remove('turn'); void d.offsetWidth; d.classList.add('turn');
-            btnA.focus();
-        }
-        function close(result) {
+        function close(picks) {
             const out = d.querySelector('.door-out');
             d.querySelector('.door-q').hidden = true;
             out.hidden = false;
-            out.innerHTML = `<span class="door-small">you enter as</span><span class="door-result">${result}<span class="kuten">。</span></span>`;
-            count.textContent = 'the door is open';
+            const shown = picks.filter(p => !QUIET.includes(p));
+            out.innerHTML = `<span class="door-result">${shown.join(' + ') || picks[0] || 'classic'}<span class="kuten">。</span></span>`;
             setTimeout(() => {
                 d.classList.add('leaving');
                 setTimeout(() => {
                     d.remove();
                     document.body.classList.remove('door-open');
+                    enter(picks);           // the eyes need the door gone to see the page
                     if (back && back.focus) back.focus();
                 }, reduced ? 0 : 700);
-            }, reduced ? 300 : 1100);
-        }
-        function pick(side) {
-            const q = questions[picks.length];
-            picks.push(q[side]);
-            if (picks.length < questions.length) return ask();
-            close(enter(picks));
+            }, reduced ? 300 : 900);
         }
 
-        btnA.addEventListener('click', () => pick('a'));
-        btnB.addEventListener('click', () => pick('b'));
-        d.querySelector('.door-skip').addEventListener('click', () => close(enter([])));
+        btnA.addEventListener('click', () => close([q.a]));
+        btnB.addEventListener('click', () => close([q.b]));
+        d.querySelector('.door-skip').addEventListener('click', () => close([]));
         d.addEventListener('keydown', e => {
-            if (e.key === 'Escape') close(enter([]));
+            if (e.key === 'Escape') close([]);
             if (e.key === 'Tab') {   // keep the focus inside the door
-                const f = [...d.querySelectorAll('button:not([hidden])')];
+                const f = [...d.querySelectorAll('button')].filter(b => b.offsetParent);
                 const i = f.indexOf(document.activeElement);
                 if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
                 else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
             }
         });
-        ask();
+        btnA.focus();
     }
 
     // =========================================================================
-    // [ 05 ] PLUS (every letter is built from the studio's elementary particle)
+    // [ 05 ] THE RASTER (press the whole page into one picture)
     // =========================================================================
-    ENGINES.plus = function () {
-        const made = [];
-        const canvas = document.createElement('canvas');
-        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    // the worm and the plus field do not restyle the page: they look at it.
+    // so first the page is copied, box by box and word by word, onto a canvas
+    // at its real size. the real page stays underneath for links + readers.
+    const fixedMemo = new WeakMap();
+    function isFixed(el) {
+        if (!el || el === document.body) return false;
+        if (fixedMemo.has(el)) return fixedMemo.get(el);
+        const v = getComputedStyle(el).position === 'fixed' || isFixed(el.parentElement);
+        fixedMemo.set(el, v);
+        return v;
+    }
+    function alpha(c) {
+        const m = c && c.match(/rgba?\(([^)]+)\)/);
+        if (!m) return 0;
+        const p = m[1].split(',');
+        return p.length > 3 ? parseFloat(p[3]) : 1;
+    }
+    const SKIP = '#al-door, #al-worm, #al-plus, .al-ui, script, style, noscript, .easter-egg, #flashlight, svg';
 
-        // draw a line of text on a small canvas + read it back as a grid of +
-        // the cell of a + is taller than wide (about 0.6 : 1.05), so the
-        // canvas is read in steps of 2.4px across and 4.2px down.
-        function matrix(text, font) {
-            const H = 92;
-            ctx.font = font;
-            const w = Math.ceil(ctx.measureText(text).width) + 6;
-            canvas.width = w; canvas.height = H;
-            ctx.font = font; ctx.fillStyle = '#000'; ctx.textBaseline = 'top';
-            ctx.fillText(text, 3, 6);
-            const px = ctx.getImageData(0, 0, w, H).data;
-            const rows = [];
-            for (let y = 0; y < H; y += 4.2) {
-                let r = '';
-                for (let x = 0; x < w; x += 2.4) r += px[(Math.round(y) * w + Math.round(x)) * 4 + 3] > 120 ? '+' : ' ';
-                rows.push(r.replace(/\s+$/, ''));
-            }
-            while (rows.length && !rows[0].trim()) rows.shift();
-            while (rows.length && !rows[rows.length - 1].trim()) rows.pop();
-            return rows;
+    async function raster(maxH) {
+        if (document.fonts) await document.fonts.ready;
+        await Promise.all([...document.images].map(i => i.decode ? i.decode().catch(() => {}) : 0));
+        const de = document.documentElement;
+        const W = Math.min(de.scrollWidth, 2560);
+        const H = Math.min(de.scrollHeight, maxH || 16000);
+        const c = document.createElement('canvas');
+        c.width = W; c.height = H;
+        const g = c.getContext('2d');
+        const sx = scrollX, sy = scrollY;
+        g.fillStyle = getComputedStyle(document.body).backgroundColor;
+        g.fillRect(0, 0, W, H);
+
+        // pass 1: boxes (backgrounds + borders) and pictures, in document order
+        for (const el of document.body.querySelectorAll('*')) {
+            if (el.closest(SKIP) || isFixed(el)) continue;
+            const cs = getComputedStyle(el);
+            if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < 0.05) continue;
+            const r = el.getBoundingClientRect();
+            if (!r.width || !r.height) continue;
+            const x = r.left + sx, y = r.top + sy;
+            g.globalAlpha = +cs.opacity;
+            if (alpha(cs.backgroundColor) > 0.02) { g.fillStyle = cs.backgroundColor; g.fillRect(x, y, r.width, r.height); }
+            const b = s => cs['border' + s + 'Style'] !== 'none' ? parseFloat(cs['border' + s + 'Width']) || 0 : 0;
+            const [t, ri, bo, le] = ['Top', 'Right', 'Bottom', 'Left'].map(b);
+            if (t)  { g.fillStyle = cs.borderTopColor;    g.fillRect(x, y, r.width, t); }
+            if (bo) { g.fillStyle = cs.borderBottomColor; g.fillRect(x, y + r.height - bo, r.width, bo); }
+            if (le) { g.fillStyle = cs.borderLeftColor;   g.fillRect(x, y, le, r.height); }
+            if (ri) { g.fillStyle = cs.borderRightColor;  g.fillRect(x + r.width - ri, y, ri, r.height); }
+            if (el.tagName === 'IMG' && el.naturalWidth) { try { g.drawImage(el, x, y, r.width, r.height); } catch (e) {} }
+            g.globalAlpha = 1;
         }
 
+        // pass 2: every word, at the place and in the face the browser gave it
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        const range = document.createRange();
+        while (walker.nextNode()) {
+            const n = walker.currentNode, el = n.parentElement;
+            if (!el || !n.nodeValue.trim() || el.closest(SKIP) || isFixed(el)) continue;
+            const cs = getComputedStyle(el);
+            if (cs.visibility === 'hidden' || +cs.opacity < 0.05) continue;
+            g.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+            const stroke = alpha(cs.color) < 0.05 && parseFloat(cs.webkitTextStrokeWidth) > 0;
+            g.fillStyle = cs.color;
+            g.strokeStyle = cs.webkitTextStrokeColor;
+            g.lineWidth = parseFloat(cs.webkitTextStrokeWidth) || 1;
+            let op = 1;
+            for (let e = el; e && e !== document.body; e = e.parentElement) op *= +getComputedStyle(e).opacity;
+            g.globalAlpha = op;
+            const re = /\S+/g;
+            let m;
+            while ((m = re.exec(n.nodeValue))) {
+                range.setStart(n, m.index);
+                range.setEnd(n, m.index + m[0].length);
+                const rect = range.getClientRects()[0];
+                if (!rect || !rect.width) continue;
+                let word = m[0];
+                if (cs.textTransform === 'uppercase') word = word.toUpperCase();
+                if (cs.textTransform === 'lowercase') word = word.toLowerCase();
+                const mt = g.measureText(word);
+                const asc = mt.fontBoundingBoxAscent || rect.height * 0.8;
+                const desc = mt.fontBoundingBoxDescent || rect.height * 0.2;
+                const k = Math.max(0.5, Math.min(2, rect.width / (mt.width || 1)));   // letter-spacing, absorbed
+                g.save();
+                g.translate(rect.left + sx, rect.top + sy + (rect.height - asc - desc) / 2 + asc);
+                g.scale(k, 1);
+                stroke ? g.strokeText(word, 0, 0) : g.fillText(word, 0, 0);
+                g.restore();
+            }
+            g.globalAlpha = 1;
+        }
+        return c;
+    }
+
+    // a small control panel in the corner of a world (keys + the way out)
+    function panel(lines, leave) {
+        const ui = document.createElement('div');
+        ui.className = 'al-ui';
+        ui.innerHTML = lines.map(l => `<span>${l}</span>`).join('') + '<button type="button" class="al-ui-out">[ surface ]</button>';
+        ui.querySelector('.al-ui-out').addEventListener('click', leave);
+        document.body.appendChild(ui);
+        return ui;
+    }
+    // the world without one of its layers
+    const without = layer => () => enter((readVisit() || []).filter(p => p !== layer));
+
+    // =========================================================================
+    // [ 06 ] WORM (you are underground + you see the page through one round eye)
+    // =========================================================================
+    // the page becomes the ground. the eye magnifies what is in front of it and
+    // squeezes the rest into the rim, the way a fisheye does. you turn and crawl
+    // like in a small game. a click digs into the link under it.
+    ENGINES.worm = function () {
+        const cv = document.createElement('canvas');
+        cv.id = 'al-worm';
+        cv.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(cv);
+        document.body.classList.add('worm-eye');
+        const gl = cv.getContext('webgl', { antialias: false, preserveDrawingBuffer: false });
+        let alive = true, raf = 0, ui = null;
+        const off = [];
+        const on = (t, ev, fn, o) => { t.addEventListener(ev, fn, o); off.push(() => t.removeEventListener(ev, fn, o)); };
+        const stop = () => {
+            alive = false; cancelAnimationFrame(raf); off.forEach(f => f());
+            cv.remove(); ui && ui.remove(); document.body.classList.remove('worm-eye');
+        };
+        if (!gl) { stop(); return () => {}; }
+
+        const VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+        const FS = `precision mediump float;
+            uniform sampler2D uTex; uniform vec2 uRes, uCam, uPage; uniform float uAng, uTime, uReach; uniform vec3 uSoil;
+            float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+            void main(){
+                vec2 p=(gl_FragCoord.xy-.5*uRes)/(.5*min(uRes.x,uRes.y)); p.y=-p.y;
+                p+=.012*vec2(sin(p.y*6.+uTime*.9),cos(p.x*5.+uTime*.7));      /* the eye is wet + it breathes */
+                float r=length(p);
+                vec2 dir=r>0.?p/r:vec2(0.);
+                float d=uReach*(.18*r+.82*pow(r,2.4));                        /* fisheye: near is big, far is squeezed */
+                vec2 o=dir*d; float c=cos(uAng), s=sin(uAng);
+                vec2 q=uCam+vec2(c*o.x-s*o.y, s*o.x+c*o.y);
+                vec3 col;
+                if(q.x<0.||q.y<0.||q.x>uPage.x||q.y>uPage.y) col=uSoil*(.75+.5*hash(floor(q/7.)));
+                else col=texture2D(uTex,q/uPage).rgb;
+                float l=dot(col,vec3(.3,.59,.11));
+                col=mix(col,vec3(l)*vec3(1.08,.9,.68),.35);                   /* the light down here is brown */
+                col*=1.2*smoothstep(1.3,.45,r);                               /* the round eye + its dark rim */
+                col+=(hash(gl_FragCoord.xy+uTime)-.5)*.06;
+                gl_FragColor=vec4(col,1.);
+            }`;
+        const sh = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+        const pr = gl.createProgram();
+        gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS));
+        gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));
+        gl.linkProgram(pr);
+        if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { stop(); return () => {}; }
+        gl.useProgram(pr);
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(pr, 'a');
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+        const U = n => gl.getUniformLocation(pr, n);
+
+        // the camera, in page pixels: where the eye is + which way it faces
+        const cam = { x: innerWidth / 2, y: scrollY + innerHeight * 0.45, ang: 0, turn: 0, go: 0 };
+        let page = [1, 1];
+        const REACH = () => Math.max(innerWidth, innerHeight) * 0.6;
+
+        // the same lens, run backwards in js: which point of the page is under this pixel?
+        function pageAt(px, py) {
+            const half = 0.5 * Math.min(innerWidth, innerHeight);
+            const p = [(px - innerWidth / 2) / half, (py - innerHeight / 2) / half];
+            const r = Math.hypot(p[0], p[1]);
+            if (r > 1.1) return null;
+            const d = REACH() * (0.18 * r + 0.82 * Math.pow(r, 2.4));
+            const o = r ? [p[0] / r * d, p[1] / r * d] : [0, 0];
+            const c = Math.cos(cam.ang), s = Math.sin(cam.ang);
+            return [cam.x + c * o[0] - s * o[1], cam.y + s * o[0] + c * o[1]];
+        }
+        function dig(px, py) {
+            const q = pageAt(px, py);
+            if (!q) return;
+            const hit = [...document.querySelectorAll('a[href], button, [role="button"]')].find(a => {
+                if (a.closest('.al-ui')) return false;
+                const r = a.getBoundingClientRect();
+                return r.width && q[0] >= r.left + scrollX && q[0] <= r.right + scrollX && q[1] >= r.top + scrollY && q[1] <= r.bottom + scrollY;
+            });
+            if (hit) hit.click();
+        }
+
+        function fit() {
+            const dpr = Math.min(devicePixelRatio || 1, 2);
+            cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+            gl.viewport(0, 0, cv.width, cv.height);
+        }
+        function frame(t) {
+            if (!alive) return;
+            cam.ang += cam.turn * 0.03;
+            cam.x += Math.sin(cam.ang) * cam.go * 9;
+            cam.y += -Math.cos(cam.ang) * cam.go * 9;
+            cam.x = Math.max(-400, Math.min(page[0] + 400, cam.x));
+            cam.y = Math.max(-400, Math.min(page[1] + 400, cam.y));
+            gl.uniform2f(U('uRes'), cv.width, cv.height);
+            gl.uniform2f(U('uCam'), cam.x, cam.y);
+            gl.uniform2f(U('uPage'), page[0], page[1]);
+            gl.uniform1f(U('uAng'), cam.ang);
+            gl.uniform1f(U('uTime'), reduced ? 0 : t / 1000);
+            gl.uniform1f(U('uReach'), REACH());
+            gl.uniform3f(U('uSoil'), 0.22, 0.15, 0.09);
+            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+            raf = requestAnimationFrame(frame);
+        }
+
+        // the controls: a small game
+        const KEYS = { ArrowLeft: ['turn', -1], a: ['turn', -1], ArrowRight: ['turn', 1], d: ['turn', 1],
+                       ArrowUp: ['go', 1], w: ['go', 1], ArrowDown: ['go', -1], s: ['go', -1] };
+        on(document, 'keydown', e => {
+            if (e.key === 'Escape') return without('worm')();
+            const k = KEYS[e.key];
+            if (k && !e.metaKey && !e.ctrlKey) { cam[k[0]] = k[1]; e.preventDefault(); }
+        });
+        on(document, 'keyup', e => { const k = KEYS[e.key]; if (k) cam[k[0]] = 0; });
+        on(cv, 'wheel', e => {
+            e.preventDefault();
+            cam.x += Math.sin(cam.ang) * -e.deltaY * 0.8;
+            cam.y += -Math.cos(cam.ang) * -e.deltaY * 0.8;
+        }, { passive: false });
+        let drag = null;
+        on(cv, 'pointerdown', e => { drag = { x: e.clientX, y: e.clientY, moved: 0 }; cv.setPointerCapture(e.pointerId); });
+        on(cv, 'pointermove', e => {
+            if (!drag) return;
+            const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+            drag.moved += Math.abs(dx) + Math.abs(dy);
+            drag.x = e.clientX; drag.y = e.clientY;
+            const c = Math.cos(cam.ang), s = Math.sin(cam.ang);
+            cam.x -= (c * dx - s * dy) * 1.2;
+            cam.y -= (s * dx + c * dy) * 1.2;
+        });
+        on(cv, 'pointerup', e => { if (drag && drag.moved < 6) dig(e.clientX, e.clientY); drag = null; });
+        on(window, 'resize', fit);
+
+        fit();
+        raster(8192).then(c => {
+            if (!alive) return;
+            const max = gl.getParameter(gl.MAX_TEXTURE_SIZE);
+            let src = c;
+            if (c.width > max || c.height > max) {      // a very long page is folded down to fit the eye
+                const k = max / Math.max(c.width, c.height);
+                src = document.createElement('canvas');
+                src.width = Math.floor(c.width * k); src.height = Math.floor(c.height * k);
+                src.getContext('2d').drawImage(c, 0, 0, src.width, src.height);
+            }
+            page = [c.width, c.height];
+            gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src);
+            cv.classList.add('open');
+            ui = panel(['&larr; &rarr; turn', '&uarr; &darr; or scroll + crawl', 'drag + pull the earth', 'click + dig in'], without('worm'));
+            raf = requestAnimationFrame(frame);
+        });
+        console.log('%c ~ you are a worm now. the page is the ground. ~', 'font-family:Courier New,monospace;color:#7a5532');
+        return stop;
+    };
+
+    // =========================================================================
+    // [ 07 ] PLUS (everything rebuilt from + or the absence of +)
+    // =========================================================================
+    // the page is read cell by cell. where there is ink there is a +, bigger
+    // when there is more ink. where there is nothing there is nothing.
+    // silence is a material: the empty cells carry the page as much as the +.
+    // the cursor is a lens: under it the + are three times finer, so words
+    // become readable again, still made of nothing but +.
+    ENGINES.plus = function () {
+        const CELL = 7, ZOOM = 3, LENS = 130;
+        const cv = document.createElement('canvas');
+        cv.id = 'al-plus';
+        cv.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(cv);
+        const g = cv.getContext('2d');
+        let alive = true, coarse = null, fine = null, ink = '#002366', bgLum = 0, raf = 0;
+        let lens = null;
+        const off = [];
+        const on = (t, ev, fn, o) => { t.addEventListener(ev, fn, o); off.push(() => t.removeEventListener(ev, fn, o)); };
+
+        // shrink the raster so one pixel = one cell (the browser averages the ink for us)
+        function grid(src, cell) {
+            const w = Math.ceil(src.width / cell), h = Math.ceil(src.height / cell);
+            const c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            const x = c.getContext('2d', { willReadFrequently: true });
+            x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+            x.drawImage(src, 0, 0, w, h);
+            const d = x.getImageData(0, 0, w, h).data;
+            const v = new Float32Array(w * h);
+            for (let i = 0; i < w * h; i++) {
+                const l = (0.3 * d[i * 4] + 0.59 * d[i * 4 + 1] + 0.11 * d[i * 4 + 2]) / 255;
+                v[i] = Math.abs(l - bgLum);
+            }
+            return { w, h, v, cell };
+        }
+        function sample(G, px, py) {           // page pixels -> ink 0..1
+            const i = Math.floor(px / G.cell), j = Math.floor(py / G.cell);
+            if (i < 0 || j < 0 || i >= G.w || j >= G.h) return 0;
+            return G.v[j * G.w + i];
+        }
+        function plusAt(x, y, a) {
+            g.fillRect(x - a, y - 0.5, 2 * a + 1, 1.2);
+            g.fillRect(x - 0.5, y - a, 1.2, 2 * a + 1);
+        }
+        function draw() {
+            raf = 0;
+            if (!alive || !coarse) return;
+            const dpr = Math.min(devicePixelRatio || 1, 2);
+            g.setTransform(dpr, 0, 0, dpr, 0, 0);
+            g.fillStyle = getComputedStyle(document.body).backgroundColor;
+            g.fillRect(0, 0, innerWidth, innerHeight);
+            g.fillStyle = ink;
+            const oy = -(scrollY % CELL), ox = -(scrollX % CELL);
+            for (let y = oy; y < innerHeight; y += CELL) {
+                for (let x = ox; x < innerWidth; x += CELL) {
+                    const cx = x + CELL / 2, cy = y + CELL / 2;
+                    let v;
+                    if (lens && Math.hypot(cx - lens[0], cy - lens[1]) < LENS) {
+                        // under the lens: the same + grid, reading the page three times closer
+                        v = sample(fine, lens[0] + (cx - lens[0]) / ZOOM + scrollX, lens[1] + (cy - lens[1]) / ZOOM + scrollY);
+                    } else {
+                        v = sample(coarse, cx + scrollX, cy + scrollY);
+                    }
+                    if (v < 0.15) continue;                   // the absence of + (silence)
+                    plusAt(cx, cy, v > 0.55 ? 3 : v > 0.32 ? 2 : 1);
+                }
+            }
+            if (lens) {                                       // the rim of the lens, drawn in + too
+                for (let a = 0; a < Math.PI * 2; a += 0.09) plusAt(lens[0] + Math.cos(a) * LENS, lens[1] + Math.sin(a) * LENS, 1);
+            }
+        }
+        const ask = () => { if (!raf) raf = requestAnimationFrame(draw); };
+
+        function fit() {
+            const dpr = Math.min(devicePixelRatio || 1, 2);
+            cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+        }
+        let building = 0;
         function build() {
-            made.forEach(m => { m.pre.remove(); m.el.classList.remove('plus-src'); });
-            made.length = 0;
-            document.querySelectorAll('main h1:not(.visually-hidden), main .hero-statement, main .entry-title, main .p-title').forEach(el => {
-                const text = el.innerText.trim();
-                if (!text || text.length > 48 || el.offsetParent === null) return;
-                const font = 'bold 72px Rockwell, "Rockwell Nova", "Roboto Slab", serif';
-                const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
-                const rows = lines.flatMap((l, i) => (i ? [''] : []).concat(matrix(l, font)));
-                const cols = Math.max(...rows.map(r => r.length));
-                const width = el.getBoundingClientRect().width || 300;
-                const size = Math.max(3, Math.min(9, width / (cols * 0.6)));
-                const pre = document.createElement('pre');
-                pre.className = 'plus-matrix';
-                pre.setAttribute('aria-hidden', 'true');
-                pre.style.fontSize = size.toFixed(1) + 'px';
-                pre.textContent = rows.join('\n');
-                el.classList.add('plus-src');
-                el.after(pre);
-                made.push({ el, pre });
+            const n = ++building;
+            const cs = getComputedStyle(document.body);
+            ink = cs.getPropertyValue('--accent-blue').trim() || '#002366';
+            const bg = (cs.backgroundColor.match(/\d+/g) || [250, 235, 215]).map(Number);
+            bgLum = (0.3 * bg[0] + 0.59 * bg[1] + 0.11 * bg[2]) / 255;
+            cv.classList.remove('open');                     // see the real page while it is read again
+            raster().then(c => {
+                if (!alive || n !== building) return;
+                coarse = grid(c, CELL);
+                fine = grid(c, CELL / ZOOM);
+                cv.classList.add('open');
+                ask();
             });
         }
 
-        // hover a sentence + it comes apart into plus signs + then it comes back
-        function dissolve(e) {
-            const el = e.target.closest && e.target.closest('main p, main li, .p-desc, .tb-v');
-            if (!el || el.dataset.plusing) return;
-            el.dataset.plusing = '1';
-            const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-            const kept = [];
-            while (walker.nextNode()) {
-                const n = walker.currentNode;
-                kept.push([n, n.nodeValue]);
-                n.nodeValue = n.nodeValue.replace(/[^\s+]/g, '+');
-            }
-            setTimeout(() => {
-                kept.forEach(([n, v]) => { n.nodeValue = v; });
-                delete el.dataset.plusing;
-            }, 900);
-        }
-
-        let t;
-        const resize = () => { clearTimeout(t); t = setTimeout(build, 200); };
-        (document.fonts ? document.fonts.ready : Promise.resolve()).then(build);
-        window.addEventListener('resize', resize);
-        document.addEventListener('mouseover', dissolve);
-        console.log('%c + + + you are made of plus signs now + + +', 'font-family:Courier New,monospace;color:#002366');
-        return () => {
-            made.forEach(m => { m.pre.remove(); m.el.classList.remove('plus-src'); });
-            window.removeEventListener('resize', resize);
-            document.removeEventListener('mouseover', dissolve);
-        };
-    };
-
-    // =========================================================================
-    // [ 06 ] WORM (the same page underground: mud + sag + drip + a trail)
-    // =========================================================================
-    ENGINES.worm = function () {
-        // the mud itself: noise that pushes the pixels around
-        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        svg.setAttribute('width', '0'); svg.setAttribute('height', '0');
-        svg.setAttribute('aria-hidden', 'true');
-        svg.style.position = 'absolute';
-        svg.innerHTML = `
-            <filter id="al-mud" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.010 0.035" numOctaves="2" seed="7">${reduced ? '' : '<animate attributeName="baseFrequency" dur="14s" values="0.010 0.035;0.012 0.039;0.010 0.035" repeatCount="indefinite"/>'}</feTurbulence><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
-            <filter id="al-mud-heavy" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.02 0.06" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter>`;
-        document.body.appendChild(svg);
-
-        // the trail: wherever the cursor goes, mud is left behind and slides down
-        const c = document.createElement('canvas');
-        c.id = 'al-trail';
-        c.setAttribute('aria-hidden', 'true');
-        document.body.appendChild(c);
-        const g = c.getContext('2d');
-        const blobs = [];
-        const fit = () => { c.width = innerWidth; c.height = innerHeight; };
+        on(window, 'scroll', ask, { passive: true });
+        on(window, 'resize', () => { fit(); clearTimeout(build.t); build.t = setTimeout(build, 300); });
+        on(document, 'pointermove', e => { lens = e.pointerType === 'touch' ? null : [e.clientX, e.clientY]; ask(); });
+        on(document, 'pointerleave', () => { lens = null; ask(); });
+        // a click may open the menu or flip the night: read the page again after it settles
+        on(document, 'click', () => { clearTimeout(build.t); build.t = setTimeout(build, 450); });
         fit();
-        let raf = 0;
-        function draw() {
-            g.clearRect(0, 0, c.width, c.height);
-            for (let i = blobs.length - 1; i >= 0; i--) {
-                const b = blobs[i];
-                b.y += b.v; b.v += 0.02; b.life -= 0.006; b.r *= 0.998;
-                if (b.life <= 0) { blobs.splice(i, 1); continue; }
-                g.fillStyle = `rgba(92, 64, 40, ${b.life * 0.55})`;
-                g.beginPath(); g.ellipse(b.x, b.y, b.r, b.r * 1.3, 0, 0, Math.PI * 2); g.fill();
-            }
-            raf = blobs.length ? requestAnimationFrame(draw) : 0;
-        }
-        function smear(e) {
-            if (reduced) return;
-            blobs.push({ x: e.clientX, y: e.clientY, r: 3 + Math.random() * 5, v: Math.random() * 0.3, life: 1 });
-            if (blobs.length > 220) blobs.shift();
-            if (!raf) raf = requestAnimationFrame(draw);
-        }
-
-        // the drip: now and then a letter lets go of its heading and falls
-        const split = new WeakSet();
-        function drip() {
-            const heads = [...document.querySelectorAll('main h1, main h2, main .hero-statement')]
-                .filter(h => { const r = h.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && h.innerText.trim(); });
-            if (!heads.length) return;
-            const h = heads[Math.floor(Math.random() * heads.length)];
-            if (!split.has(h)) {
-                h.setAttribute('aria-label', h.innerText.trim());
-                const walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
-                const nodes = [];
-                while (walker.nextNode()) nodes.push(walker.currentNode);
-                nodes.forEach(n => {
-                    const frag = document.createDocumentFragment();
-                    [...n.nodeValue].forEach(ch => {
-                        const s = document.createElement('span');
-                        s.className = 'mud-ch'; s.setAttribute('aria-hidden', 'true'); s.textContent = ch;
-                        frag.appendChild(s);
-                    });
-                    n.replaceWith(frag);
-                });
-                split.add(h);
-            }
-            const letters = [...h.querySelectorAll('.mud-ch:not(.drip)')].filter(s => s.textContent.trim());
-            if (!letters.length) return;
-            const s = letters[Math.floor(Math.random() * letters.length)];
-            s.classList.add('drip');
-            setTimeout(() => s.classList.remove('drip'), 40000);   // it grows back, slowly
-        }
-
-        // the breath: the <animate> inside the noise above (the browser keeps it, no loop here)
-
-        const timer = reduced ? 0 : setInterval(() => { if (!document.hidden) drip(); }, 4500);
-        window.addEventListener('resize', fit);
-        document.addEventListener('mousemove', smear);
-        console.log('%c ~ you are a worm now. the page is soft. ~', 'font-family:Courier New,monospace;color:#7a5532');
-        return () => {
-            clearInterval(timer); cancelAnimationFrame(raf);
-            svg.remove(); c.remove();
-            window.removeEventListener('resize', fit);
-            document.removeEventListener('mousemove', smear);
-        };
+        build();
+        console.log('%c + + + you are made of plus signs now. the empty cells are silence. + + +', 'font-family:Courier New,monospace;color:#002366');
+        return () => { alive = false; cancelAnimationFrame(raf); off.forEach(f => f()); cv.remove(); };
     };
 
     // =========================================================================
-    // [ 07 ] 1999 (the studio as a home page on a grey monitor)
+    // [ 08 ] 1999 (the studio as a home page on a grey monitor)
     // =========================================================================
     ENGINES['1999'] = function () {
         const bar = document.createElement('div');
@@ -357,13 +544,13 @@
         strip.innerHTML = `<span>welcome to my home page !!! <span class="plus">+</span> under construction <span class="plus">+</span> best viewed in 800 x 600 <span class="plus">+</span> sign my guestbook <span class="plus">+</span> this site is y2k ready</span>`;
         document.body.prepend(bar);
         document.body.appendChild(strip);
-        bar.querySelector('.w95-close').addEventListener('click', () => enter((readVisit() || []).filter(p => p !== '1999')));
+        bar.querySelector('.w95-close').addEventListener('click', without('1999'));
         console.log('%c [ 1999 ] dial-up connected at 56k. please wait...', 'font-family:Times New Roman,serif;color:#0000ee');
         return () => { bar.remove(); strip.remove(); };
     };
 
     // =========================================================================
-    // [ 08 ] 2099 (the site found in a dead archive + some pieces are lost)
+    // [ 09 ] 2099 (the site found in a dead archive + some pieces are lost)
     // =========================================================================
     ENGINES['2099'] = function () {
         const band = document.createElement('div');
@@ -399,17 +586,24 @@
     };
 
     // =========================================================================
-    // [ 09 ] BOOT
+    // [ 10 ] BOOT
     // =========================================================================
     function boot() {
-        // ?world=worm,2099 drops someone straight into a world (a link to share)
-        // ?door knocks on any page
         const q = new URLSearchParams(location.search);
-        const asked = q.get('world');
-        const visit = asked ? asked.split(/[ ,+]+/) : readVisit();
+        const nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
         const home = location.pathname === '/' || location.pathname === '/index.html';
-        if (visit) enter(visit);
-        if (q.has('door') || (!visit && home && !navigator.webdriver)) door();
+        const robot = navigator.webdriver && !q.has('door');
+        const asked = q.get('world');                 // ?world=worm walks straight in (a link to share)
+        if (asked) enter(asked.split(/[ ,+]+/));
+        else if (nav.type === 'reload') {             // a refresh knocks again: the old answer is forgotten
+            try { sessionStorage.removeItem(KEY); } catch (e) {}
+            if (!robot) door();
+        } else {
+            const visit = readVisit();
+            if (visit) enter(visit);                  // the same visit: the world follows you from page to page
+            else if (home && !robot) door();          // the first time through the front door
+        }
+        if (q.has('door')) door();
 
         const sw = document.getElementById('world-switch');
         if (sw) sw.addEventListener('click', door);
