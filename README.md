@@ -183,7 +183,10 @@ The system rewards curiosity. There is a hidden layer beneath the content.
 --------------------------------------------------------------------------------
 > python3 _tools/head.py ...... rebuilds every <head> from ONE table: title +
                                 description + canonical + og + json-ld. New page?
-                                add a row there first.
+                                add a row there first. it also stamps
+                                style.css + components.js with their own
+                                fingerprint (?v=) so a change shows at once.
+                                rerun it after every css or js edit.
 > python3 _tools/links.py ..... rewrites the "next project" trail on every
                                 project page (order lives in the script).
 > python3 _tools/og.py [slug] . renders /og/<slug>.jpg share cards (1200x630)

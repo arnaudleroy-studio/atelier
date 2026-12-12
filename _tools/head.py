@@ -1,6 +1,6 @@
 # rebuilds the <head> of every page from one table + writes json-ld
 # run from repo root: python3 _tools/head.py
-import re, json
+import re, json, hashlib
 SITE="https://arnaudleroy.com"
 PERSON={"@id":SITE+"/#arnaud"}
 STUDIO={"@id":SITE+"/#studio"}
@@ -30,6 +30,8 @@ P={
  "blog/building-dropthe-knowledge-graph.html":("/blog/building-dropthe-knowledge-graph.html","building a knowledge graph with 1.8 million entities + arnaud leroy","How Arnaud Leroy built DropThe's entity system: a Postgres knowledge graph linking 1.8 million entities with 2.9 million links, and the discipline behind it.","building a knowledge graph with 1.8 million entities","postgres + an entity table + a links table + discipline","blog-knowledge-graph","post",{"headline":"Building a Knowledge Graph with 1.8 Million Entities","date":"2026-03-28","about":"project-dropthe.html"}),
  "blog/coffeetrove-golden-drop-scoring.html":("/blog/coffeetrove-golden-drop-scoring.html","designing a scoring system for 440,000 cafes + arnaud leroy","How Arnaud Leroy designed CoffeeTrove's Golden Drop score: turning incomplete cafe data into fair rankings for 440,000 cafes, with a bonus for independents.","designing a scoring system for 440,000 cafes","the golden drop score + values encoded as math","blog-golden-drop","post",{"headline":"Designing a Scoring System for 440,000 Cafes","date":"2026-03-25","about":"project-coffeetrove.html"}),
 }
+# cache stamp: the file's own fingerprint + a change busts every browser cache at once
+VER={n:hashlib.md5(open(n,'rb').read()).hexdigest()[:8] for n in ('style.css','components.js')}
 def esc(x): return x.replace('&','&amp;').replace('"','&quot;')
 def crumbs(items):
     return {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":SITE+u} for i,(n,u) in enumerate(items)]}
@@ -86,7 +88,7 @@ def head(f):
         '    <link rel="preconnect" href="https://fonts.googleapis.com">','    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
         '    <!-- rockwell first + roboto slab only where rockwell is not installed -->',
         '    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700&display=swap">',
-        '    <link rel="stylesheet" href="/style.css">','    <script src="/components.js" defer></script>']
+        f'    <link rel="stylesheet" href="/style.css?v={VER["style.css"]}">',f'    <script src="/components.js?v={VER["components.js"]}" defer></script>']
     return "\n".join(L)
 for f in P:
     s=open(f).read()
