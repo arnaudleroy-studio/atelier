@@ -31,7 +31,14 @@ P={
  "blog/coffeetrove-golden-drop-scoring.html":("/blog/coffeetrove-golden-drop-scoring.html","designing a scoring system for 440,000 cafes + arnaud leroy","How Arnaud Leroy designed CoffeeTrove's Golden Drop score: turning incomplete cafe data into fair rankings for 440,000 cafes, with a bonus for independents.","designing a scoring system for 440,000 cafes","the golden drop score + values encoded as math","blog-golden-drop","post",{"headline":"Designing a Scoring System for 440,000 Cafes","date":"2026-03-25","about":"project-coffeetrove.html"}),
 }
 # cache stamp: the file's own fingerprint + a change busts every browser cache at once
-VER={n:hashlib.md5(open(n,'rb').read()).hexdigest()[:8] for n in ('style.css','components.js')}
+VER={n:hashlib.md5(open(n,'rb').read()).hexdigest()[:8] for n in ('style.css','components.js','worlds.css','worlds.js')}
+# the worlds load last so they sit on top of each page's own <style>.
+# the tiny script puts the visit's world on <html> before the first paint.
+WORLDS="\n".join([
+    '    <!-- [ WORLDS ] the layers on top of the classic + see worlds.js -->',
+    f'    <link rel="stylesheet" href="/worlds.css?v={VER["worlds.css"]}">',
+    "    <script>try{var q=new URLSearchParams(location.search).get('world'),w=q?q.split(/[ ,+]+/):JSON.parse(sessionStorage.getItem('al:world')||'[]'),m={worm:'w-worm','1999':'w-1999','2099':'w-2099',plus:'w-plus'};w.forEach(function(x){m[x]&&document.documentElement.classList.add(m[x])})}catch(e){}</script>",
+    f'    <script src="/worlds.js?v={VER["worlds.js"]}" defer></script>'])
 def esc(x): return x.replace('&','&amp;').replace('"','&quot;')
 def crumbs(items):
     return {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":SITE+u} for i,(n,u) in enumerate(items)]}
@@ -95,7 +102,7 @@ for f in P:
     m=re.search(r'<head>(.*?)</head>', s, re.S)
     styles=re.findall(r'[ \t]*<style>.*?</style>', m.group(1), re.S)
     ld=ld_for(f)
-    new="<head>\n"+head(f)+("\n"+ld if ld else "")+("\n"+"\n".join(styles) if styles else "")+"\n</head>"
+    new="<head>\n"+head(f)+("\n"+ld if ld else "")+("\n"+"\n".join(styles) if styles else "")+"\n"+WORLDS+"\n</head>"
     s=s[:m.start()]+new+s[m.end():]
     open(f,'w').write(s)
 print("heads rebuilt:",len(P))

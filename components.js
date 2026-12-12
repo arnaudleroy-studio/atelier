@@ -5,10 +5,12 @@
  * //   ===============================
  * //   file: components.js
  * //   tasks:
- * //     [1] auto-inject header/footer
+ * //     [1] auto-inject the header (the footer is a title block,
+ * //         drawn into every page by _tools/sheets.py)
  * //     [2] manage dual-mode favicons
  * //     [3] flashlight + dark mode + ghost title
  * //     [4] x-ray blueprint mode [ alt ]
+ * //   the worlds (worm + plus + 1999 + 2099) live in worlds.js
  * //
  * /////////////////////////////////////////////////////////////////////////////
  * 
@@ -90,39 +92,12 @@ const HEADER_HTML = `
 `;
 
 // =============================================================================
-// [ 03 ] FOOTER COMPONENT
+// [ 03 ] FOOTER = TITLE BLOCK
 // =============================================================================
-const FOOTER_HTML = `
-    <div>c 2024 <span class="plus">+</span> ${new Date().getFullYear()} arnaud leroy</div>
-    
-    <div class="footer-center"> 
-        multidisciplinary design<br>
-        studio based in lisbon <span class="plus">+</span> paris <span class="plus">+</span> tokyo
-    </div>
-    
-    <div style="text-align: right; color: var(--accent-blue); display: flex; align-items: center; justify-content: flex-end;">
-        a l <span class="plus">+</span> studio
-        
-        <div id="mode-toggle" title="Toggle Theme">
-            <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="5"></circle>
-                <line x1="12" y1="1" x2="12" y2="3"></line>
-                <line x1="12" y1="21" x2="12" y2="23"></line>
-                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                <line x1="1" y1="12" x2="3" y2="12"></line>
-                <line x1="21" y1="12" x2="23" y2="12"></line>
-                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-            </svg>
-            
-            <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-        </div>
-    </div>
-`;
-
+// nothing to inject. every page carries its own title block (sheet + title +
+// drawn + date + scale + status) because it differs per page. the record is
+// _tools/quests.py + the drawing is _tools/sheets.py. this file only wakes
+// the sun/moon in it ([ 07 ]) + worlds.js wakes the world switch.
 
 // =============================================================================
 // [ 04 ] ANALYTICS SENSOR (GoatCounter)
@@ -188,24 +163,23 @@ function initDarkMode() {
     const btn = document.getElementById('mode-toggle');
     const body = document.body;
 
-    const applyMode = (isDark) => {
+    // persist = false lets a world turn the night on for one visit only
+    const applyMode = (isDark, persist = true) => {
         body.classList.toggle('dark-mode', isDark);
-        try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        if (persist) { try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {} }
         updateFavicon(isDark);
     };
+    window.ALStudio = { setNight: applyMode };
 
     let savedTheme = null;
     try { savedTheme = localStorage.getItem('theme'); } catch (e) {}
-    if (savedTheme === 'dark') {
-        applyMode(true);
-    } else {
-        applyMode(false);
-    }
+    applyMode(savedTheme === 'dark', false);
 
     if(btn) {
-        btn.addEventListener('click', () => {
-            const isCurrentlyDark = body.classList.contains('dark-mode');
-            applyMode(!isCurrentlyDark);
+        const flip = () => applyMode(!body.classList.contains('dark-mode'));
+        btn.addEventListener('click', flip);
+        btn.addEventListener('keydown', (e) => {
+            if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); }
         });
     }
 }
@@ -250,12 +224,6 @@ document.addEventListener("DOMContentLoaded", function() {
         setActiveLink(); 
     }
 
-    // Inject Footer
-    const footerContainer = document.querySelector('footer');
-    if(footerContainer) { 
-        footerContainer.innerHTML = FOOTER_HTML; 
-    }
-
     injectAnalytics();
 
     // Boot Systems
@@ -268,6 +236,10 @@ document.addEventListener("DOMContentLoaded", function() {
         "font-family: 'Rockwell', serif; font-size: 20px; color: #002366; font-weight: bold;",
         "font-family: 'Courier New', monospace; font-size: 12px; color: #A0A0A0;",
         "font-family: 'Courier New', monospace; font-size: 12px; color: #002366;"
+    );
+    console.log(
+        "%c there is a door on the homepage. it asks a different question every visit.\n there is another door in worlds.js. read the drawing at the top.",
+        "font-family: 'Courier New', monospace; font-size: 11px; color: #A0A0A0;"
     );
 
 });
@@ -315,3 +287,8 @@ document.addEventListener('keyup', (e) => {
 
 // alt+tab leaves the window before keyup fires
 window.addEventListener('blur', () => document.body.classList.remove('blueprint-mode'));
+
+// =============================================================================
+// END OF FILE
+// "silence is a material"
+// =============================================================================

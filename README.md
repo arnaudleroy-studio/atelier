@@ -3,7 +3,7 @@
 //
 //   A R N A U D   L E R O Y   +   S T U D I O
 //   =========================================
-//   system_ver: 1.2.0 [quests + states]
+//   system_ver: 2.0.0 [sheets + worlds]
 //   build_date: dec 29 2025 + rev dec 12 2026
 //   auth: [a.l.]
 //
@@ -25,7 +25,7 @@ The studio is not just a website; it is an interactive OS built on "Silence."
 It rejects modern frameworks (React, Vue) in favor of raw, timeless code.
 
 > index.html ........... [root] the manifesto entry point          index 01
-> projects.html ........ [list] the archive of works                index 02
+> projects.html ........ [list] the archive + the quest log (#time) index 02
 > studio.html .......... [core] the identity / philosophy           index 03
 > journal.html ......... [log] thoughts + sealed entries            index 04
 > contact.html ......... [signal] the way in                        index 05
@@ -36,7 +36,10 @@ It rejects modern frameworks (React, Vue) in favor of raw, timeless code.
 > 404.html ............. [error] "signal lost" custom page (noindex)
 > secret.html .......... [hidden] the backstage (noindex)
 > style.css ............ [skin] visual syntax / glass panels / grain engine
-> components.js ........ [logic] auto-header / auto-footer / favicon-switcher
+> components.js ........ [logic] auto-header / favicon-switcher / sun + moon
+> worlds.js ............ [door] the questions at the door + the world engines
+> worlds.css ........... [layers] plus + worm + 1999 + 2099 (on top of style.css)
+> archive/<era>/ ....... [eras] frozen versions of the site (noindex)
 > humans.txt ........... [credits] who built the machine
 > DECISIONS.md ......... [memory] what was decided + proposed + open + why
                          (read it first + it wins over this readme)
@@ -133,6 +136,11 @@ The system rewards curiosity. There is a hidden layer beneath the content.
   - Oracle .............. tap the phone on project-the-oracle.html
   - 404 ................. dark mode reveals the signal-lost matrix
   - Backstage ........... secret.html counts your visits (this browser only)
+  - The door ............ the homepage asks 1 to 3 questions at every visit
+  - /?door .............. knock on any page + /?world=worm,2099 walks straight in
+  - Console ............. ALWorlds.enter('plus', 'night') opens any world
+  - Source drawings ..... every project file opens with a drawing of its work
+  - The original ........ the title block links to the frozen 2024-2026 site
 
 * ADDING SECRETS:
   <div class="easter-egg">
@@ -147,20 +155,12 @@ The system rewards curiosity. There is a hidden layer beneath the content.
 1. Duplicate an existing project file (data projects: project-coffeetrove.html
    / project-benchgecko.html + concept projects: project-maison-automata.html).
 2. Rename it (e.g., project-new-concept.html). Update the axis label number.
-3. Open 'projects.html' and add a row at the TOP (newest first):
-
-   <a href="/project-new-concept.html" class="project-row" data-category="digital data">
-       <span class="p-id">12</span>
-       <div class="p-content">
-           <h2 class="p-title">project name</h2>
-           <div class="tag-container"><span class="tag-pill tag-digi">web</span></div>
-           <span class="p-desc">subtitle <span class="plus-spin">+</span> subtitle</span>
-       </div>
-       <span class="p-year">2026</span>
-   </a>
-
-4. Add the page to the head metadata table (title + description) and to
-   sitemap.xml. Filters: architecture + digital + data + game + fashion + research.
+3. Add ONE entry at the top of QUESTS in _tools/quests.py (no + kind + state +
+   born + scale + cats + tags + desc). That entry draws the archive row, the
+   quest log line, the title block and the trail.
+4. Add the page to the head table in _tools/head.py, a drawing to
+   _tools/drawings.py, and the url to sitemap.xml.
+5. Run the tools in order (see [ 05.5 ]).
 
 
 [ 05.2 ] PROJECT STATES (one vocabulary everywhere)
@@ -168,7 +168,8 @@ The system rewards curiosity. There is a hidden layer beneath the content.
 * live ................. the default + link out to the site
 * in the making ........ tag-pill tag-wip (dashed) + status-item wip (hollow)
 * quest terminated ..... the site is gone + never link to it
-                         - archive row: class "is-terminated" + tag-pill tag-end
+                         - quests.py: state "end" + ended (draws the struck
+                           row, the grey line and its cross)
                          - project page: .terminated-block with the last
                            screenshot or cover in /work/<project>/ + a dated note
                          - url: .dead-link (struck text) + "signal lost"
@@ -183,21 +184,41 @@ The system rewards curiosity. There is a hidden layer beneath the content.
 
 [ 05.5 ] MAINTENANCE TOOLS (_tools/ + not served by github pages)
 --------------------------------------------------------------------------------
-> python3 _tools/head.py ...... rebuilds every <head> from ONE table: title +
-                                description + canonical + og + json-ld. New page?
-                                add a row there first. it also stamps
-                                style.css + components.js with their own
-                                fingerprint (?v=) so a change shows at once.
-                                rerun it after every css or js edit.
-> python3 _tools/links.py ..... rewrites the "next project" trail on every
-                                project page (order lives in the script).
-> python3 _tools/og.py [slug] . renders /og/<slug>.jpg share cards (1200x630)
-                                in rockwell + courier on the void. no slug = all.
-> sh _tools/indexnow.sh ....... after a deploy: tells bing + yandex every url
-                                in the sitemap changed.
-* Header + footer are prerendered in each page for crawlers that skip js.
-  components.js re-injects them, so after changing HEADER_HTML / FOOTER_HTML
-  paste the same markup into the pages (or ask the machine to).
+the record is _tools/quests.py. everything that must agree is drawn from it.
+run from the repo root, in this order, after any change:
+
+> python3 _tools/sheets.py .... the title block of every page + the giant
+                                sheet number on project pages + the archive
+                                rows and the quest log on /projects.
+> python3 _tools/links.py ..... the "next project" trail on project pages.
+> python3 _tools/drawings.py .. the source drawings + the version stamp in
+                                every banner.
+> python3 _tools/head.py ...... every <head>: title + description + canonical
+                                + og + json-ld + the world layers. it stamps
+                                style.css + components.js + worlds.css +
+                                worlds.js with their fingerprint (?v=) so a
+                                change shows at once. ALWAYS LAST.
+> python3 _tools/og.py [slug] . share cards /og/<slug>.jpg (1200x630).
+> python3 _tools/freeze.py <era> before a redesign: presses the whole site
+                                into /archive/<era>/ (noindex + an era band).
+                                a frozen era is never overwritten.
+> sh _tools/indexnow.sh ....... after a deploy: bing + yandex hear about it.
+* The header is prerendered in each page AND injected by components.js:
+  change both. The footer is the title block: only sheets.py writes it.
+
+
+[ 05.6 ] WORLDS (the door + the layers)
+--------------------------------------------------------------------------------
+* the classic is the record. a world only changes how it is seen.
+* the homepage asks 1 to 3 questions drawn from a deck:
+    human or worm + 1999 or 2099 + flat or plus + day or night
+  each answer switches one layer (a class on <html>) + the layers stack.
+* nothing is remembered: the answers last as long as the tab (sessionStorage).
+  a new visit knocks again. a direct link to a page opens it with no question.
+* the title block says which world you are in + "world" knocks again.
+* adding a world: a card in DECK (worlds.js), a class in LAYER_CLASS, an engine
+  in ENGINES (it returns a function that undoes it), a section in worlds.css.
+  every world must still obey the [ alt ] x-ray and print as the archive.
 
 
 [ 06 ] SYNTAX RULES (STRICT)

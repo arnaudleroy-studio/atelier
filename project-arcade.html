@@ -3,8 +3,8 @@
 //
 //   A R N A U D   L E R O Y   +   S T U D I O
 //   =========================================
-//   system_ver: 1.1.0 [signal restored]
-//   build_date: dec 27 2024 + rev oct 06 2026
+//   system_ver: 2.0.0 [sheets + worlds]
+//   build_date: dec 27 2024 + rev dec 12 2026
 //   auth: [a.l.]
 //
 ////////////////////////////////////////////////////////////////////////////////
@@ -16,8 +16,15 @@
     | ++__  ++| ++       
     | ++  | ++| ++       
     | ++  | ++| ++++++++ 
-    |__/  |__/|________/ 
-                         
+    |__/  |__/|________/
+
+    .- source drawing -.
+            /\              system evasion + sheet 06
+           /  \             type  play  on the homepage
+          / [] \            the game was always here
+         /_/  \_\
+    '- end of drawing -'
+
 -->
 
 <!DOCTYPE html>
@@ -55,8 +62,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- rockwell first + roboto slab only where rockwell is not installed -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700&display=swap">
-    <link rel="stylesheet" href="/style.css?v=125463ac">
-    <script src="/components.js?v=ebe671be" defer></script>
+    <link rel="stylesheet" href="/style.css?v=bd09af7c">
+    <script src="/components.js?v=99959d77" defer></script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -214,6 +221,10 @@
             .project-grid { grid-template-columns: 1fr; gap: 20px; }
         }
     </style>
+    <!-- [ WORLDS ] the layers on top of the classic + see worlds.js -->
+    <link rel="stylesheet" href="/worlds.css?v=2f776291">
+    <script>try{var q=new URLSearchParams(location.search).get('world'),w=q?q.split(/[ ,+]+/):JSON.parse(sessionStorage.getItem('al:world')||'[]'),m={worm:'w-worm','1999':'w-1999','2099':'w-2099',plus:'w-plus'};w.forEach(function(x){m[x]&&document.documentElement.classList.add(m[x])})}catch(e){}</script>
+    <script src="/worlds.js?v=9ee3c4db" defer></script>
 </head>
 <body>
     <script>try{if(localStorage.getItem('theme')==='dark')document.body.classList.add('dark-mode')}catch(e){}</script>
@@ -221,6 +232,7 @@
     <div class="fixed-axis left-axis"></div>
     <div class="axis-label left-label">project <span class="plus">+</span> 06</div>
     <div class="fixed-axis right-axis"></div>
+    <div class="sheet-no" aria-hidden="true">06</div>
     <div class="axis-label right-label">status <span class="plus">+</span> live</div>
 
     <header>
@@ -334,7 +346,7 @@
             signal_strength: 10% ... connection_unstable
         </div>
 
-                <!-- [ TRAIL ] -->
+        <!-- [ TRAIL ] -->
         <div class="project-trail mono-font" role="navigation" aria-label="more projects">
             <a href="/project-the-oracle.html" class="trail-link">&lt; 07 <span class="plus">+</span> the oracle</a>
             <a href="/projects.html" class="trail-link trail-archive">archive</a>
@@ -343,35 +355,26 @@
         <!-- [ /TRAIL ] -->
     </main>
 
-    <footer class="mono-font">
-    <div>c 2024 <span class="plus">+</span> 2026 arnaud leroy</div>
-    
-    <div class="footer-center"> 
-        multidisciplinary design<br>
-        studio based in lisbon <span class="plus">+</span> paris <span class="plus">+</span> tokyo
-    </div>
-    
-    <div style="text-align: right; color: var(--accent-blue); display: flex; align-items: center; justify-content: flex-end;">
-        a l <span class="plus">+</span> studio
-        
-        <div id="mode-toggle" title="Toggle Theme">
-            <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="5"></circle>
-                <line x1="12" y1="1" x2="12" y2="3"></line>
-                <line x1="12" y1="21" x2="12" y2="23"></line>
-                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                <line x1="1" y1="12" x2="3" y2="12"></line>
-                <line x1="21" y1="12" x2="23" y2="12"></line>
-                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-            </svg>
-            
-            <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
+    <footer class="title-block mono-font" data-sheet="06">
+        <!-- [ TITLE BLOCK ] drawn by _tools/sheets.py + edit quests.py, not this -->
+        <div class="tb-studio">
+            multidisciplinary design<br>
+            studio based in lisbon <span class="plus">+</span> paris <span class="plus">+</span> tokyo<br>
+            <span class="tb-copy">c 2024 <span class="plus">+</span> 2026 arnaud leroy</span>
         </div>
-    </div>
+        <div class="tb-grid">
+            <div class="tb-cell tb-no"><span class="tb-k">sheet</span><span class="tb-v">06</span></div>
+            <div class="tb-cell tb-title"><span class="tb-k">title</span><span class="tb-v">system evasion</span></div>
+            <div class="tb-cell"><span class="tb-k">drawn</span><span class="tb-v">a.l.</span></div>
+            <div class="tb-cell"><span class="tb-k">date</span><span class="tb-v">12 <span class="plus">+</span> 12 <span class="plus">+</span> 26</span></div>
+            <div class="tb-cell"><span class="tb-k">scale</span><span class="tb-v">1:1</span></div>
+            <div class="tb-cell"><span class="tb-k">status</span><span class="tb-v">live</span></div>
+            <div class="tb-cell tb-tools">
+                <button type="button" id="world-switch" class="tb-world" title="knock on the door again">world <span class="plus">+</span> <span id="world-name">classic</span></button>
+                <a class="tb-era" href="/archive/2024-2026/" title="the site as it was + frozen">the original <span class="plus">+</span> 2024-2026</a>
+                <div id="mode-toggle" role="button" tabindex="0" aria-label="day or night" title="day or night"><svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg><svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></div>
+            </div>
+        </div>
     </footer> 
 
 </body>

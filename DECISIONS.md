@@ -32,6 +32,43 @@
 
 [ 01 ] DECIDED
 --------------------------------------------------------------------------------
+2026-12-12  v2 built: sheets + the quest log + the door + four worlds
+            why: a.l. reviewed the board and said "go for all".
+
+2026-12-12  every page is a sheet of a drawing set
+            the axis lines carry ticks + a title block closes every page
+            (sheet + title + drawn + date + scale + status + world + the
+            original + day/night) + project pages carry their number, huge
+            and outlined, cut by the margin. idea cards become plates.
+            why: a.l. loves the [ alt ] x-ray: the site already thinks like an
+            architect's drawing. the redesign makes that the whole language.
+
+2026-12-12  one record: _tools/quests.py
+            kind (quest + side + study) + state (live + wip + end + drawn) +
+            born + scale + tags. sheets.py draws the rows, the quest log, the
+            title blocks. links.py reads the same order.
+            why: a state used to live in six places and went stale.
+
+2026-12-12  the quest log: /projects.html + [ time ]
+            dots sit in their year. months only where known. never invented.
+
+2026-12-12  the original stays a small link: "the original + 2024-2026" in
+            every title block, to /archive/2024-2026/ (frozen by freeze.py)
+            why (a.l.): "keep the original as like a small link somewhere".
+
+2026-12-12  the door has no sentence above the question
+            why (a.l.): no need for "before you enter". the question is enough.
+
+2026-12-12  the door asks on the homepage only + at every new visit.
+            answers last as long as the tab (sessionStorage) + never longer.
+            /?door knocks anywhere + /?world=worm,2099 walks straight in.
+
+2026-12-12  the source gets the same care as the page
+            every file keeps its banner + numbered sections + end of file.
+            every project file opens with a drawing of its work. the console
+            and the source notes point to the other doors.
+            why (a.l.): "give the same amount of quality to the code source".
+
 2026-12-12  the studio is a practice + not a company
             why: arnaud leroy studio is an informal entity. the work is made
             for the pleasure of it. never write it as a company, ltd or llc.
@@ -105,27 +142,12 @@ since 2024  the syntax: navy #002366 + cream #FAEBD7 + rockwell + courier +
 
 [ 02 ] PROPOSED (not decided)
 --------------------------------------------------------------------------------
-2026-12-12  one data file for every project
-            type + state + born + ended + stack + link. it generates the
-            archive rows, the heads, the trail, the sitemap, llms.txt and the
-            share cards. a state changes in one line.
-            why: today a state lives in six places and goes stale.
-
-2026-12-12  the quest log: a time view of the archive drawn like a technical
-            drawing. three kinds of work: quest + side quest + study.
-            dates from each repo's first commit, never invented.
-
 2026-12-12  a living journal: dated events written by the data
             ("quest started" + "quest terminated") with a.l.'s own notes
             between them. claude never writes an entry for a.l.
 
-2026-12-12  the question deck: each visit draws 1 to 3 questions at random
-            ("human or worm?" + "fire or water?" + "1999 or 2099?")
-            each answer switches one layer (matter + light + palette + shape)
-            and the layers stack.
-
-2026-12-12  the door asks on the homepage only. a direct link to a page opens
-            that page with no question.
+2026-12-12  still to build: the heads, sitemap and llms.txt drawn from quests.py
+            too + inline styles moved into classes.
 
 2026-12-12  the mirror world lives behind the existing ( r o r r i m ) link:
             the whole site reversed.
@@ -136,11 +158,8 @@ since 2024  the syntax: navy #002366 + cream #FAEBD7 + rockwell + courier +
             tide (lisbon's real tides flood the page) + fire (put it out or
             lose the words) + erosion and plants when the site sits idle +
             a shared world for every visitor + lisbon / paris / tokyo + two
-            inks + light rays + architect + blocks.
+            inks + light rays + architect + blocks + fire or water.
 
-2026-12-12  an arty redesign of the classic (see the conversation of the day:
-            drawing sheets + title block + plates + fewer boxes + classes
-            instead of inline styles). waiting for a.l.
 
 
 [ 03 ] OPEN
