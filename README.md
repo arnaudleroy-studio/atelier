@@ -38,6 +38,8 @@ It rejects modern frameworks (React, Vue) in favor of raw, timeless code.
 > style.css ............ [skin] visual syntax / glass panels / grain engine
 > components.js ........ [logic] auto-header / auto-footer / favicon-switcher
 > humans.txt ........... [credits] who built the machine
+> DECISIONS.md ......... [memory] what was decided + proposed + open + why
+                         (read it first + it wins over this readme)
 
 * PATHS: every internal link + asset is root-absolute (/style.css, /projects.html)
   so the 404 page and /blog/ render correctly at any depth.
