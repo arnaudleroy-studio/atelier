@@ -3,8 +3,8 @@
 //
 //   A R N A U D   L E R O Y   +   S T U D I O
 //   =========================================
-//   system_ver: 1.1.0 [signal restored]
-//   build_date: dec 29 2025 + rev oct 06 2026
+//   system_ver: 1.2.0 [quests + states]
+//   build_date: dec 29 2025 + rev dec 12 2026
 //   auth: [a.l.]
 //
 ////////////////////////////////////////////////////////////////////////////////
@@ -31,7 +31,8 @@ It rejects modern frameworks (React, Vue) in favor of raw, timeless code.
 > contact.html ......... [signal] the way in                        index 05
 > game.html ............ [module] the interactive defense system    index 06
 > blog/ ................ [notes] technical writing                  index 07
-> project-*.html ....... [works] one page per project (01 + 11)
+> project-*.html ....... [works] one page per project (01 + 12)
+> work/<project>/ ...... [figures] screenshots + archive covers per project
 > 404.html ............. [error] "signal lost" custom page (noindex)
 > secret.html .......... [hidden] the backstage (noindex)
 > style.css ............ [skin] visual syntax / glass panels / grain engine
@@ -160,6 +161,21 @@ The system rewards curiosity. There is a hidden layer beneath the content.
    sitemap.xml. Filters: architecture + digital + data + game + fashion + research.
 
 
+[ 05.2 ] PROJECT STATES (one vocabulary everywhere)
+--------------------------------------------------------------------------------
+* live ................. the default + link out to the site
+* in the making ........ tag-pill tag-wip (dashed) + status-item wip (hollow)
+* quest terminated ..... the site is gone + never link to it
+                         - archive row: class "is-terminated" + tag-pill tag-end
+                         - project page: .terminated-block with the last
+                           screenshot or cover in /work/<project>/ + a dated note
+                         - url: .dead-link (struck text) + "signal lost"
+                         - head.py: drop "url" from the work + llms.txt moves
+                           it under "terminated"
+                         - old blog posts keep their text + a dated .post-note
+* status rows .......... <div class="status-row"> + status-item done | wip |
+                         never | off. no green/orange dots: one ink.
+
 [ 05.5 ] MAINTENANCE TOOLS (_tools/ + not served by github pages)
 --------------------------------------------------------------------------------
 > python3 _tools/head.py ...... rebuilds every <head> from ONE table: title +
@@ -167,8 +183,8 @@ The system rewards curiosity. There is a hidden layer beneath the content.
                                 add a row there first.
 > python3 _tools/links.py ..... rewrites the "next project" trail on every
                                 project page (order lives in the script).
-> python3 _tools/og.py ........ renders /og/<slug>.jpg share cards (1200x630)
-                                in rockwell + courier on the void.
+> python3 _tools/og.py [slug] . renders /og/<slug>.jpg share cards (1200x630)
+                                in rockwell + courier on the void. no slug = all.
 > sh _tools/indexnow.sh ....... after a deploy: tells bing + yandex every url
                                 in the sitemap changed.
 * Header + footer are prerendered in each page for crawlers that skip js.
@@ -185,17 +201,6 @@ The system rewards curiosity. There is a hidden layer beneath the content.
 5. SITEMAP ............. Excludes 'secret.html' + '404.html' (both noindex).
 6. NUMBERS ............. Figures carry a date ("graph snapshot + march 2026").
                          Never invent a metric. A redacted block beats a fake one.
-
-
-## DropThe
-
-This project is part of the [DropThe](https://dropthe.org) data platform — a media network tracking 1.83 million entities across movies, games, companies, people, crypto, and countries, connected by 2.18 million knowledge graph links.
-
-- [dropthe.org](https://dropthe.org)
-- [Data Insights](https://dropthe.org/data/)
-- [Statistics](https://dropthe.org/data/statistics/movies/)
-- [@dropthehq](https://x.com/dropthehq)
-
 
 
 ////////////////////////////////////////////////////////////////////////////////

@@ -273,7 +273,7 @@
         }
 
         .gap-bar.empty {
-            background: #DC3545;
+            background: var(--accent-grey);
             opacity: 0.3;
         }
 
@@ -319,7 +319,7 @@
     <main class="grid-layout" style="display: block; max-width: 1000px;">
 
         <div style="margin-bottom: 40px;">
-            <a href="/projects.html" class="mono-font back-link">&lt; previous</a>
+            <a href="/projects.html" class="mono-font back-link">&lt; archive</a>
         </div>
 
         <div style="position: relative;">
@@ -438,6 +438,9 @@
                 <span class="stat-label">HOSTING COST</span>
             </div>
         </div>
+        <div class="mono-font" style="font-size: 9px; color: var(--accent-grey); text-align: center; margin-top: -40px; margin-bottom: 60px;">
+            site snapshot <span class="plus">+</span> december 2026
+        </div>
 
         <!-- THE CONNECTION -->
         <div style="margin: 80px 0; padding: 40px; background: var(--accent-blue); color: var(--bg-color);">
@@ -454,25 +457,13 @@
             <div class="mono-font" style="font-size: 10px; color: var(--accent-grey); letter-spacing: 3px; margin-bottom: 20px;">
                 [ PROJECT STATUS ]
             </div>
-            <div style="display: inline-flex; gap: 30px; flex-wrap: wrap; justify-content: center;">
-                <span class="mono-font" style="font-size: 11px;">
-                    <span style="color: #28A745;">&#9679;</span> infrastructure
-                </span>
-                <span class="mono-font" style="font-size: 11px;">
-                    <span style="color: #28A745;">&#9679;</span> design system
-                </span>
-                <span class="mono-font" style="font-size: 11px;">
-                    <span style="color: #28A745;">&#9679;</span> content pipeline
-                </span>
-                <span class="mono-font" style="font-size: 11px;">
-                    <span style="color: #28A745;">&#9679;</span> seo architecture
-                </span>
-                <span class="mono-font" style="font-size: 11px;">
-                    <span style="color: #28A745;">&#9679;</span> five languages live
-                </span>
-                <span class="mono-font" style="font-size: 11px;">
-                    <span style="color: #FD7E14;">&#9679;</span> scaling to 10k pages
-                </span>
+            <div class="status-row">
+                <span class="mono-font status-item done">infrastructure</span>
+                <span class="mono-font status-item done">design system</span>
+                <span class="mono-font status-item done">content pipeline</span>
+                <span class="mono-font status-item done">seo architecture</span>
+                <span class="mono-font status-item done">five languages live</span>
+                <span class="mono-font status-item wip">scaling to 10k pages</span>
             </div>
         </div>
 
@@ -486,7 +477,7 @@
             </div>
         </div>
 
-            <!-- [ TRAIL ] -->
+                <!-- [ TRAIL ] -->
         <div class="project-trail mono-font" role="navigation" aria-label="more projects">
             <a href="/project-coffeetrove.html" class="trail-link">&lt; 10 <span class="plus">+</span> coffeetrove</a>
             <a href="/projects.html" class="trail-link trail-archive">archive</a>

@@ -316,6 +316,7 @@
     <script>
         // [ SYSTEM ARCADE V2.0 - FEATURES PACK ]
         // v2.0 + single loop handles (retry no longer stacks timers) + score memory + storm double points + focus dampens audio
+        // v2.1 + frame clock: same speed on every screen refresh rate
         const player = document.getElementById('player');
         const container = document.getElementById('game-container');
         const lighting = document.getElementById('game-lighting');
@@ -362,6 +363,7 @@
         let spawnTimer = null;
         let rafId = null;
         let nextSpeedUp = 800;
+        let lastFrame = 0; // frame clock: the game runs at the same speed on 60hz and 120hz screens
 
         // [ FEATURE 4 ] SCORE MEMORY (localStorage)
         const BEST_KEY = 'al_arcade_best';
@@ -535,6 +537,7 @@
         function startLoops() {
             cancelAnimationFrame(rafId);
             clearTimeout(spawnTimer);
+            lastFrame = 0;
             rafId = requestAnimationFrame(update);
             spawnLoop();
         }
@@ -608,13 +611,16 @@
         }
 
         // [ 4 ] GAME LOOP
-        function update() {
+        function update(now) {
             if(!gameActive) return;
             if(isPaused) return; 
+            // k = how many 60hz frames passed (1 on a 60hz screen + 0.5 on 120hz + capped after a stall)
+            const k = lastFrame ? Math.min((now - lastFrame) / (1000 / 60), 3) : 1;
+            lastFrame = now;
 
             // --- FEATURE 2: COMBO LOGIC ---
             if(comboTimer > 0) {
-                comboTimer--;
+                comboTimer -= k;
                 comboDisplay.style.opacity = "1";
                 comboDisplay.innerText = "x" + comboMultiplier;
             } else {
@@ -623,7 +629,7 @@
             }
 
             // --- FEATURE 3: GLITCH STORM LOGIC ---
-            stormTimer++;
+            stormTimer += k;
             if(!isStormActive && stormTimer > STORM_INTERVAL) {
                 isStormActive = true;
                 stormTimer = 0;
@@ -637,7 +643,7 @@
             // FOCUS LOGIC
             if(keys.Space && focusLevel > 0) {
                 isFocusing = true;
-                focusLevel -= FOCUS_DRAIN_RATE;
+                focusLevel -= FOCUS_DRAIN_RATE * k;
                 container.classList.add('focus-active');
             } else {
                 isFocusing = false;
@@ -648,7 +654,7 @@
             focusBar.style.width = focusLevel + '%';
 
             // MOVEMENT
-            let currentMoveSpeed = PLAYER_SPEED;
+            let currentMoveSpeed = PLAYER_SPEED * k;
             if(isFocusing) currentMoveSpeed = PLAYER_SPEED * 1.5; 
 
             if(keys.ArrowLeft && playerX > 2) playerX -= currentMoveSpeed;
@@ -661,7 +667,7 @@
             for (let i = obstacles.length - 1; i >= 0; i--) {
                 let o = obstacles[i];
                 let timeScale = isFocusing ? 0.3 : 1.0; 
-                o.y += o.speed * timeScale;
+                o.y += o.speed * timeScale * k;
                 o.el.style.top = o.y + '%';
 
                 // COLLISION

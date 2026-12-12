@@ -205,13 +205,11 @@
             opacity: 1;
         }
 
-        .bar-tech { background: linear-gradient(to top, #007BFF 0%, #007BFF 70%, transparent 70%); }
-        .bar-coin { background: linear-gradient(to top, #6F42C1 0%, #6F42C1 85%, transparent 85%); }
-        .bar-money { background: linear-gradient(to top, #28A745 0%, #28A745 60%, transparent 60%); }
-        .bar-culture { background: linear-gradient(to top, #E83E8C 0%, #E83E8C 45%, transparent 45%); }
-        .bar-travel { background: linear-gradient(to top, #556B2F 0%, #556B2F 55%, transparent 55%); }
-        .bar-data { background: linear-gradient(to top, #20C997 0%, #20C997 90%, transparent 90%); }
-        .bar-gear { background: linear-gradient(to top, #FD7E14 0%, #FD7E14 40%, transparent 40%); }
+        /* one ink + the height is the signal */
+        .spectrum-bar { --h: 60%; background: linear-gradient(to top, var(--accent-blue) 0%, var(--accent-blue) var(--h), transparent var(--h)); }
+        .spectrum-bar span { color: var(--accent-blue); }
+        .bar-tech { --h: 70%; } .bar-coin { --h: 85%; opacity: 0.85; } .bar-money { --h: 60%; opacity: 0.7; }
+        .bar-culture { --h: 45%; opacity: 0.55; } .bar-travel { --h: 55%; opacity: 0.65; } .bar-data { --h: 90%; } .bar-gear { --h: 40%; opacity: 0.5; }
 
         /* DATA TABLE PREVIEW */
         .data-preview {
@@ -255,11 +253,11 @@
         }
 
         .status-verified {
-            color: #28A745;
+            color: var(--accent-blue);
         }
 
         .status-pending {
-            color: #FD7E14;
+            color: var(--accent-grey);
         }
 
         /* PHILOSOPHY CARDS */
@@ -449,7 +447,7 @@
     <main class="grid-layout" style="display: block; max-width: 1000px;">
 
         <div style="margin-bottom: 40px;">
-            <a href="/projects.html" class="mono-font back-link">&lt; previous</a>
+            <a href="/projects.html" class="mono-font back-link">&lt; archive</a>
         </div>
 
         <div style="position: relative;">
@@ -623,22 +621,12 @@
             <div class="mono-font" style="font-size: 10px; color: var(--accent-grey); letter-spacing: 3px; margin-bottom: 20px;">
                 [ PROJECT STATUS ]
             </div>
-            <div style="display: inline-flex; gap: 30px; flex-wrap: wrap; justify-content: center;">
-                <span class="mono-font" style="font-size: 11px;">
-                    <span style="color: #28A745;">●</span> infrastructure
-                </span>
-                <span class="mono-font" style="font-size: 11px;">
-                    <span style="color: #28A745;">●</span> design system
-                </span>
-                <span class="mono-font" style="font-size: 11px;">
-                    <span style="color: #28A745;">●</span> automation
-                </span>
-                <span class="mono-font" style="font-size: 11px;">
-                    <span style="color: #28A745;">●</span> public launch
-                </span>
-                <span class="mono-font" style="font-size: 11px;">
-                    <span style="color: #FD7E14;">●</span> content pipeline
-                </span>
+            <div class="status-row">
+                <span class="mono-font status-item done">infrastructure</span>
+                <span class="mono-font status-item done">design system</span>
+                <span class="mono-font status-item done">automation</span>
+                <span class="mono-font status-item done">public launch</span>
+                <span class="mono-font status-item wip">content pipeline</span>
             </div>
         </div>
 
@@ -661,7 +649,7 @@
             <a href="https://dropthe.org" target="_blank" class="easter-egg">[ enter the void ]</a>
         </div>
 
-            <!-- [ TRAIL ] -->
+                <!-- [ TRAIL ] -->
         <div class="project-trail mono-font" role="navigation" aria-label="more projects">
             <a href="/project-facil.html" class="trail-link">&lt; 09 <span class="plus">+</span> facil.guide</a>
             <a href="/projects.html" class="trail-link trail-archive">archive</a>

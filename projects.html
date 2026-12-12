@@ -26,7 +26,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>projects + arnaud leroy + studio archive</title>
-    <meta name="description" content="The archive of works by Arnaud Leroy: BenchGecko, CoffeeTrove, facil.guide, DropThe, The Oracle, System Evasion and architecture and fashion research.">
+    <meta name="description" content="The archive of works by Arnaud Leroy: Mimola, BenchGecko, facil.guide, DropThe, The Oracle, System Evasion, CoffeeTrove and architecture and fashion research.">
     <meta name="author" content="Arnaud Leroy">
     <link rel="canonical" href="https://arnaudleroy.com/projects.html">
     <meta property="og:type" content="website">
@@ -65,7 +65,7 @@
           "@type": "CollectionPage",
           "name": "arnaud leroy + projects",
           "url": "https://arnaudleroy.com/projects.html",
-          "description": "The archive of works by Arnaud Leroy: BenchGecko, CoffeeTrove, facil.guide, DropThe, The Oracle, System Evasion and architecture and fashion research.",
+          "description": "The archive of works by Arnaud Leroy: Mimola, BenchGecko, facil.guide, DropThe, The Oracle, System Evasion, CoffeeTrove and architecture and fashion research.",
           "author": {
             "@id": "https://arnaudleroy.com/#arnaud"
           }
@@ -199,38 +199,11 @@
             transform: rotate(90deg);
         }
 
-        /* 6. PILLS */
-        .tag-container {
-            display: inline-flex;
-            gap: 5px;
-            flex-shrink: 0; /* Tags never shrink */
-        }
-        
-        .tag-pill {
-            display: inline-block;
-            padding: 2px 7px;
-            border-radius: 4px;
-            font-size: 9px;
-            line-height: 1.1;
-            font-weight: normal;
-            letter-spacing: 0.5px;
-        }
+        /* 6. PILLS: shared + one ink (see style.css [ 15 ]) */
+        .tag-container { display: inline-flex; gap: 5px; flex-shrink: 0; }
 
-        /* Colors */
-        .tag-game { background: #e0f2f1; color: #00695c; }   
-        .tag-arch { background: #fff3e0; color: #ef6c00; }   
-        .tag-digi { background: #e3f2fd; color: #1565c0; }   
-        .tag-fash { background: #fce4ec; color: #c2185b; }   
-        .tag-res  { background: #f3e5f5; color: #7b1fa2; }   
-        .tag-data { background: #e8eaf6; color: #002366; }
-
-        /* Dark Mode */
-        body.dark-mode .tag-game { background: rgba(128, 255, 219, 0.15); color: #80ffdb; }
-        body.dark-mode .tag-arch { background: rgba(255, 204, 128, 0.15); color: #ffcc80; }
-        body.dark-mode .tag-digi { background: rgba(144, 202, 249, 0.15); color: #90caf9; }
-        body.dark-mode .tag-fash { background: rgba(244, 143, 177, 0.15); color: #f48fb1; }
-        body.dark-mode .tag-res  { background: rgba(206, 147, 216, 0.15); color: #ce93d8; }
-        body.dark-mode .tag-data { background: rgba(250, 235, 215, 0.12); color: #FAEBD7; }
+        /* a terminated quest reads quieter */
+        .project-row.is-terminated .p-title { color: var(--accent-grey); }
 
         /* Mobile Adjustment */
         @media (max-width: 768px) {
@@ -286,26 +259,39 @@
             </div>
 
             <div class="project-list">
+                <a href="/project-mimola.html" class="project-row" data-category="digital game">
+                    <span class="p-id">12</span>
+                    <div class="p-content">
+                        <h2 class="p-title">mimola</h2>
+                        <div class="tag-container">
+                            <span class="tag-pill">iOS</span>
+                            <span class="tag-pill tag-wip">in the making</span>
+                        </div>
+                        <span class="p-desc">a calm language app <span class="plus-spin">+</span> the flower that blooms</span>
+                    </div>
+                    <span class="p-year">2026</span>
+                </a>
+
                 <a href="/project-benchgecko.html" class="project-row" data-category="digital data research">
                     <span class="p-id">11</span>
                     <div class="p-content">
                         <h2 class="p-title">benchgecko</h2>
                         <div class="tag-container">
-                            <span class="tag-pill tag-digi">web</span>
-                            <span class="tag-pill tag-data">data</span>
+                            <span class="tag-pill">web</span>
+                            <span class="tag-pill">data</span>
                         </div>
                         <span class="p-desc">the ai economy <span class="plus-spin">+</span> tracked</span>
                     </div>
                     <span class="p-year">2026</span>
                 </a>
 
-                <a href="/project-coffeetrove.html" class="project-row" data-category="digital data">
+                <a href="/project-coffeetrove.html" class="project-row is-terminated" data-category="digital data">
                     <span class="p-id">10</span>
                     <div class="p-content">
                         <h2 class="p-title">coffeetrove</h2>
                         <div class="tag-container">
-                            <span class="tag-pill tag-digi">web</span>
-                            <span class="tag-pill tag-data">data</span>
+                            <span class="tag-pill">data</span>
+                            <span class="tag-pill tag-end">quest terminated</span>
                         </div>
                         <span class="p-desc">the golden pages of coffee <span class="plus-spin">+</span> scoring engine</span>
                     </div>
@@ -317,8 +303,8 @@
                     <div class="p-content">
                         <h2 class="p-title">facil.guide</h2>
                         <div class="tag-container">
-                            <span class="tag-pill tag-digi">digital</span>
-                            <span class="tag-pill tag-res">research</span>
+                            <span class="tag-pill">digital</span>
+                            <span class="tag-pill">research</span>
                         </div>
                         <span class="p-desc">multilingual tech guides <span class="plus-spin">+</span> seniors</span>
                     </div>
@@ -330,8 +316,8 @@
                     <div class="p-content">
                         <h2 class="p-title">dropthe</h2>
                         <div class="tag-container">
-                            <span class="tag-pill tag-digi">web</span>
-                            <span class="tag-pill tag-data">data</span>
+                            <span class="tag-pill">web</span>
+                            <span class="tag-pill">data</span>
                         </div>
                         <span class="p-desc">data utility network <span class="plus-spin">+</span> signal amplifier</span>
                     </div>
@@ -343,8 +329,8 @@
                     <div class="p-content">
                         <h2 class="p-title">the oracle</h2>
                         <div class="tag-container">
-                            <span class="tag-pill tag-digi">iOS</span>
-                            <span class="tag-pill tag-res">watchOS</span>
+                            <span class="tag-pill">iOS</span>
+                            <span class="tag-pill">watchOS</span>
                         </div>
                         <span class="p-desc">computational divination <span class="plus-spin">+</span> silence engine</span>
                     </div>
@@ -357,8 +343,8 @@
                     <div class="p-content">
                         <h2 class="p-title">system evasion</h2>
                         <div class="tag-container">
-                            <span class="tag-pill tag-game">game</span>
-                            <span class="tag-pill tag-digi">digital</span>
+                            <span class="tag-pill">game</span>
+                            <span class="tag-pill">digital</span>
                         </div>
                         <span class="p-desc">reactive arcade <span class="plus-spin">+</span> creative coding</span>
                     </div>
@@ -370,7 +356,7 @@
                     <div class="p-content">
                         <h2 class="p-title">porous boundary</h2>
                         <div class="tag-container">
-                            <span class="tag-pill tag-arch">architecture</span>
+                            <span class="tag-pill">architecture</span>
                         </div>
                         <span class="p-desc">wooden structure <span class="plus-spin">+</span> concept</span>
                     </div>
@@ -382,7 +368,7 @@
                     <div class="p-content">
                         <h2 class="p-title">broken grid</h2>
                         <div class="tag-container">
-                            <span class="tag-pill tag-arch">architecture</span>
+                            <span class="tag-pill">architecture</span>
                         </div>
                         <span class="p-desc">floor study <span class="plus-spin">+</span> interior</span>
                     </div>
@@ -394,8 +380,8 @@
                     <div class="p-content">
                         <h2 class="p-title">tree of knowledge</h2>
                         <div class="tag-container">
-                            <span class="tag-pill tag-digi">digital</span>
-                            <span class="tag-pill tag-res">research</span>
+                            <span class="tag-pill">digital</span>
+                            <span class="tag-pill">research</span>
                         </div>
                         <span class="p-desc">encyclopedia <span class="plus-spin">+</span> interface</span>
                     </div>
@@ -408,8 +394,8 @@
                     <div class="p-content">
                         <h2 class="p-title">maison automata</h2>
                         <div class="tag-container">
-                            <span class="tag-pill tag-fash">fashion</span>
-                            <span class="tag-pill tag-res">research</span>
+                            <span class="tag-pill">fashion</span>
+                            <span class="tag-pill">research</span>
                         </div>
                         <span class="p-desc">robotic fashion <span class="plus-spin">+</span> wearable</span>
                     </div>
@@ -421,7 +407,7 @@
                     <div class="p-content">
                         <h2 class="p-title">birth of the studio</h2>
                         <div class="tag-container">
-                            <span class="tag-pill tag-res">research</span>
+                            <span class="tag-pill">research</span>
                         </div>
                         <span class="p-desc">origin <span class="plus-spin">+</span> manifesto</span>
                     </div>

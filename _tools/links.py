@@ -1,7 +1,7 @@
 # writes the "next project" trail at the bottom of every project page
 # run from repo root: python3 _tools/links.py
 import re
-ORDER=[("project-benchgecko.html","benchgecko","11"),("project-coffeetrove.html","coffeetrove","10"),("project-facil.html","facil.guide","09"),
+ORDER=[("project-mimola.html","mimola","12"),("project-benchgecko.html","benchgecko","11"),("project-coffeetrove.html","coffeetrove","10"),("project-facil.html","facil.guide","09"),
 ("project-dropthe.html","dropthe","08"),("project-the-oracle.html","the oracle","07"),("project-arcade.html","system evasion","06"),
 ("project-wooden-wall.html","porous boundary","05"),("project-flooring.html","broken grid","04"),("project-tree-knowledge.html","tree of knowledge","03"),
 ("project-maison-automata.html","maison automata","02"),("project-birth-studio.html","birth of the studio","01")]

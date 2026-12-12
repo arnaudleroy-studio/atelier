@@ -266,7 +266,7 @@
     <main class="grid-layout" style="display: block; max-width: 1000px;">
 
         <div style="margin-bottom: 40px;">
-            <a href="/projects.html" class="mono-font back-link">&lt; previous</a>
+            <a href="/projects.html" class="mono-font back-link">&lt; archive</a>
         </div>
 
         <div style="position: relative;">
@@ -281,7 +281,7 @@
         <div class="mono-font" style="margin-top: 30px; margin-bottom: 60px; font-size: 11px; color: var(--accent-grey);">
             <span>platform : the ai economy <span class="plus">+</span> tracked</span>
             <span style="margin: 0 20px;">|</span>
-            <span>stack : next.js <span class="plus">+</span> supabase <span class="plus">+</span> bots</span>
+            <span>stack : postgres <span class="plus">+</span> bots <span class="plus">+</span> cloudflare edge</span>
             <span style="margin: 0 20px;">|</span>
             <span>status : live</span>
         </div>
@@ -300,11 +300,11 @@
             <div style="margin-top: 20px;">
                 <span class="dim">&gt; gecko.status()</span><br><br>
                 <span>data refresh .................. <span class="pink">daily</span></span><br>
-                <span>edit to live page ............. seconds <span class="plus">+</span> no rebuild</span><br>
+                <span>site rebuilt ................. after every bot run</span><br>
                 <span>sources ....................... every figure dated</span><br>
                 <span>api ........................... free <span class="plus">+</span> cite the source</span><br>
                 <span>open data ..................... cc by 4.0</span><br>
-                <span>languages ..................... 9</span>
+                <span>running cost .................. near zero <span class="plus">+</span> static at the edge</span>
             </div>
             <div class="tape" aria-hidden="true"><span>models + benchmarks + pricing + providers + companies + bubble index + gecko pulse + mindshare + chips + gpu rental + energy + open datasets + mcp server + models + benchmarks + pricing</span></div>
         </div>
@@ -328,7 +328,7 @@
             <div class="principle-card" data-num="01">
                 <h3 class="principle-title">the database is the cms</h3>
                 <p class="mono-font" style="line-height: 1.6;">
-                    no admin panel <span class="plus">+</span> no rebuild for content <span class="plus">+</span> a row changes in postgres <span class="plus">+</span> the page follows in seconds <span class="plus">+</span> deploys are only for design and code
+                    no admin panel <span class="plus">+</span> a row changes in postgres <span class="plus">+</span> the bots finish their run <span class="plus">+</span> the whole site is pressed again as static pages <span class="plus">+</span> nobody touches a file to publish
                 </p>
             </div>
             <div class="principle-card" data-num="02">
@@ -383,13 +383,13 @@
                               │  row changes
                               ▼
 ┌─────────────────────────────────────────────────────────────┐
-│                  REVALIDATION QUEUE                         │
-│          the page that changed is refreshed alone           │
+│                  STATIC PRESS                               │
+│      the site is rebuilt as plain pages after each run      │
 └─────────────────────────────┬───────────────────────────────┘
                               │
                               ▼
               ┌───────────────────────────────┐
-              │  benchgecko.ai  [ 9 langs ]   │
+              │  benchgecko.ai  [ the edge ]  │
               │  api + mcp + open datasets    │
               └───────────────────────────────┘</div>
         </div>
@@ -405,12 +405,13 @@
             <div class="mono-font" style="font-size: 10px; color: var(--accent-grey); letter-spacing: 3px; margin-bottom: 20px;">
                 [ PROJECT STATUS ]
             </div>
-            <div style="display: inline-flex; gap: 30px; flex-wrap: wrap; justify-content: center;">
-                <span class="mono-font" style="font-size: 11px;"><span style="color: #28A745;">&#9679;</span> live data</span>
-                <span class="mono-font" style="font-size: 11px;"><span style="color: #28A745;">&#9679;</span> bots</span>
-                <span class="mono-font" style="font-size: 11px;"><span style="color: #28A745;">&#9679;</span> free api <span class="plus">+</span> mcp</span>
-                <span class="mono-font" style="font-size: 11px;"><span style="color: #28A745;">&#9679;</span> gecko lab</span>
-                <span class="mono-font" style="font-size: 11px;"><span style="color: #FD7E14;">&#9679;</span> languages relaunch</span>
+            <div class="status-row">
+                <span class="mono-font status-item done">live data</span>
+                <span class="mono-font status-item done">bots</span>
+                <span class="mono-font status-item done">free api <span class="plus">+</span> mcp</span>
+                <span class="mono-font status-item done">gecko lab</span>
+                <span class="mono-font status-item done">static hosting at the edge</span>
+                <span class="mono-font status-item wip">languages relaunch</span>
             </div>
         </div>
 
@@ -430,9 +431,9 @@
             <a href="https://benchgecko.ai" target="_blank" rel="noopener" class="easter-egg">[ follow the gecko ]</a>
         </div>
 
-            <!-- [ TRAIL ] -->
+                <!-- [ TRAIL ] -->
         <div class="project-trail mono-font" role="navigation" aria-label="more projects">
-            <a href="/project-birth-studio.html" class="trail-link">&lt; 01 <span class="plus">+</span> birth of the studio</a>
+            <a href="/project-mimola.html" class="trail-link">&lt; 12 <span class="plus">+</span> mimola</a>
             <a href="/projects.html" class="trail-link trail-archive">archive</a>
             <a href="/project-coffeetrove.html" class="trail-link">10 <span class="plus">+</span> coffeetrove &gt;</a>
         </div>

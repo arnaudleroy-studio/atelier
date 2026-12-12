@@ -279,7 +279,7 @@
     <main class="grid-layout" style="display: block; max-width: 1000px;">
         
         <div style="margin-bottom: 40px;">
-            <a href="/projects.html" class="mono-font back-link">&lt; previous</a>
+            <a href="/projects.html" class="mono-font back-link">&lt; archive</a>
         </div>
 
         <div class="studio-layout" style="margin-bottom: 100px;">
@@ -302,10 +302,10 @@
             </div>
             
             <div style="display: flex; justify-content: center; align-items: center;">
-                <div class="iphone-frame" onclick="simulateAppShake()">
+                <div class="iphone-frame" onclick="simulateAppShake()" role="button" tabindex="0" aria-label="shake the oracle" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();simulateAppShake();}">
                     <div class="notch"></div>
                     <div class="iphone-screen">
-                        <span id="iphone-text" class="oracle-text">tap to<br>shake</span>
+                        <span id="iphone-text" class="oracle-text" aria-live="polite">tap to<br>shake</span>
                         <div class="mono-font" style="position:absolute; bottom:30px; font-size:9px; opacity:0.6;">[ the oracle ]</div>
                     </div>
                 </div>
@@ -418,7 +418,7 @@
             [ system note: hesitation is the enemy ]
         </div>
 
-            <!-- [ TRAIL ] -->
+                <!-- [ TRAIL ] -->
         <div class="project-trail mono-font" role="navigation" aria-label="more projects">
             <a href="/project-dropthe.html" class="trail-link">&lt; 08 <span class="plus">+</span> dropthe</a>
             <a href="/projects.html" class="trail-link trail-archive">archive</a>

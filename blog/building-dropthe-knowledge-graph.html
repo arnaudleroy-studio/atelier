@@ -44,7 +44,7 @@
     <meta name="twitter:description" content="postgres + an entity table + a links table + discipline">
     <meta name="twitter:image" content="https://arnaudleroy.com/og/blog-knowledge-graph.jpg">
     <meta property="article:published_time" content="2026-03-28">
-    <meta property="article:modified_time" content="2026-10-06">
+    <meta property="article:modified_time" content="2026-12-12">
     <meta property="article:author" content="Arnaud Leroy">
     <meta name="theme-color" content="#FAEBD7" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#002366" media="(prefers-color-scheme: dark)">
@@ -69,7 +69,7 @@
           "headline": "Building a Knowledge Graph with 1.8 Million Entities",
           "description": "How Arnaud Leroy built DropThe's entity system: a Postgres knowledge graph linking 1.8 million entities with 2.9 million links, and the discipline behind it.",
           "datePublished": "2026-03-28",
-          "dateModified": "2026-10-06",
+          "dateModified": "2026-12-12",
           "author": {
             "@id": "https://arnaudleroy.com/#arnaud"
           },
@@ -193,22 +193,6 @@
             color: var(--accent-blue);
         }
 
-        .article-tag {
-            display: inline-block;
-            padding: 2px 7px;
-            border-radius: 4px;
-            font-size: 9px;
-            line-height: 1.1;
-            letter-spacing: 0.5px;
-            background: #e3f2fd;
-            color: #1565c0;
-            margin-right: 5px;
-        }
-
-        body.dark-mode .article-tag {
-            background: rgba(144, 202, 249, 0.15);
-            color: #90caf9;
-        }
 
         @media (max-width: 768px) {
             .article-title {
@@ -261,6 +245,10 @@
 
             <h1 class="article-title">building a knowledge graph with 1.8 million entities</h1>
 
+            <p class="post-note mono-font">
+                note <span class="plus">+</span> december 2026 <span class="plus">+</span> written in march 2026 <span class="plus">+</span> dropthe has since moved its front end to next.js and now covers ai <span class="plus">+</span> technology <span class="plus">+</span> money and society <span class="plus">+</span> the graph lessons still hold
+            </p>
+
             <div class="article-body">
 
                 <p>
@@ -291,7 +279,7 @@
                 <h3>enrichment as a discipline</h3>
 
                 <p>
-                    the hardest part was not building the schema. it was filling it with real, verified data. i run enrichment pipelines that pull from public apis, cross-reference sources, and validate before writing. every enrichment run happens on a local postgres clone first <span class="plus">+</span> never directly on production. i validate row counts, check for nulls, and only then push changes upstream to the live <a href="https://dropthe.org/data/">dropthe data hub</a>.
+                    the hardest part was not building the schema. it was filling it with real, verified data. i run enrichment pipelines that pull from public apis, cross-reference sources, and validate before writing. every enrichment run happens on a local postgres clone first <span class="plus">+</span> never directly on production. i validate row counts, check for nulls, and only then push changes upstream to the live site.
                 </p>
 
                 <p>

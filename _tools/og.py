@@ -9,8 +9,9 @@ CARDS={
  "home":("silence is\na material","arnaud leroy + studio","lisbon + paris + tokyo"),
  "projects":("the archive\nof works","arnaud leroy + projects","data + digital + architecture + fashion"),
  "studio":("the perfect amount\nof something","arnaud leroy + studio","creative direction + data platforms"),
+ "mimola":("mi\nmola.","project 12 + a calm language app","arnaud leroy + studio"),
  "benchgecko":("bench\ngecko.","project 11 + the ai economy tracked","arnaud leroy + studio"),
- "coffeetrove":("coffee\ntrove.","project 10 + the golden pages of coffee","arnaud leroy + studio"),
+ "coffeetrove":("coffee\ntrove.","project 10 + quest terminated","arnaud leroy + studio"),
  "facil":("facil.guide","project 09 + technology simplified","arnaud leroy + studio"),
  "dropthe":("drop\nthe_","project 08 + drop the noise keep the data","arnaud leroy + studio"),
  "oracle":("the\noracle","project 07 + computational divination","arnaud leroy + studio"),
@@ -43,5 +44,8 @@ def card(slug,title,sub,foot):
     pf=ImageFont.truetype(ROCK,260,index=2)
     d.text((W-250,H-330),"+",font=pf,fill=(250,235,215))
     im.save(f"og/{slug}.jpg",quality=85,optimize=True)
-for k,v in CARDS.items(): card(k,*v)
+import sys
+ONLY=set(sys.argv[1:])
+for k,v in CARDS.items():
+    if not ONLY or k in ONLY: card(k,*v)
 print("ok",len(CARDS))

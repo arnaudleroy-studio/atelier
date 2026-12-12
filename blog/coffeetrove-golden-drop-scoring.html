@@ -44,7 +44,7 @@
     <meta name="twitter:description" content="the golden drop score + values encoded as math">
     <meta name="twitter:image" content="https://arnaudleroy.com/og/blog-golden-drop.jpg">
     <meta property="article:published_time" content="2026-03-25">
-    <meta property="article:modified_time" content="2026-10-06">
+    <meta property="article:modified_time" content="2026-12-12">
     <meta property="article:author" content="Arnaud Leroy">
     <meta name="theme-color" content="#FAEBD7" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#002366" media="(prefers-color-scheme: dark)">
@@ -69,7 +69,7 @@
           "headline": "Designing a Scoring System for 440,000 Cafes",
           "description": "How Arnaud Leroy designed CoffeeTrove's Golden Drop score: turning incomplete cafe data into fair rankings for 440,000 cafes, with a bonus for independents.",
           "datePublished": "2026-03-25",
-          "dateModified": "2026-10-06",
+          "dateModified": "2026-12-12",
           "author": {
             "@id": "https://arnaudleroy.com/#arnaud"
           },
@@ -193,22 +193,6 @@
             color: var(--accent-blue);
         }
 
-        .article-tag {
-            display: inline-block;
-            padding: 2px 7px;
-            border-radius: 4px;
-            font-size: 9px;
-            line-height: 1.1;
-            letter-spacing: 0.5px;
-            background: #e3f2fd;
-            color: #1565c0;
-            margin-right: 5px;
-        }
-
-        body.dark-mode .article-tag {
-            background: rgba(144, 202, 249, 0.15);
-            color: #90caf9;
-        }
 
         @media (max-width: 768px) {
             .article-title {
@@ -261,10 +245,14 @@
 
             <h1 class="article-title">designing a scoring system for 440,000 cafes</h1>
 
+            <p class="post-note mono-font">
+                note <span class="plus">+</span> december 2026 <span class="plus">+</span> coffeetrove has gone dark and the site is no longer online <span class="plus">+</span> this post stays as the record of how the score was built <span class="plus">+</span> <a href="/project-coffeetrove.html">the project page</a> keeps the rest
+            </p>
+
             <div class="article-body">
 
                 <p>
-                    <a href="https://coffeetrove.com">coffeetrove</a> started with a simple question: if you are in a new city and want good coffee, where do you go? the answer turned out to require building a scoring system from scratch. not because existing review platforms are bad, but because they optimize for engagement, not signal.
+                    coffeetrove started with a simple question: if you are in a new city and want good coffee, where do you go? the answer turned out to require building a scoring system from scratch. not because existing review platforms are bad, but because they optimize for engagement, not signal.
                 </p>
 
                 <p>
@@ -296,7 +284,7 @@
                 </p>
 
                 <p>
-                    the solution was a three-tier chain classification. global chains (starbucks, costa, tim hortons) get identified and tagged. local chains (blue bottle, intelligentsia) get their own tier. independents <span class="plus">+</span> the single-location cafes <span class="plus">+</span> get a ten-point scoring bonus. this is an opinionated choice. i believe independent cafes are the backbone of coffee culture, and the scoring system should reflect that. you can explore this on the <a href="https://coffeetrove.com/map">coffeetrove world map</a>, where chain badges appear alongside each cafe's score.
+                    the solution was a three-tier chain classification. global chains (starbucks, costa, tim hortons) get identified and tagged. local chains (blue bottle, intelligentsia) get their own tier. independents <span class="plus">+</span> the single-location cafes <span class="plus">+</span> get a ten-point scoring bonus. this is an opinionated choice. i believe independent cafes are the backbone of coffee culture, and the scoring system should reflect that. you can explore this on the coffeetrove world map, where chain badges appear alongside each cafe's score.
                 </p>
 
                 <h3>working with missing data</h3>
@@ -316,11 +304,11 @@
                 </p>
 
                 <p>
-                    the golden drop score is now live across all 440,000 cafes on <a href="https://coffeetrove.com">coffeetrove.com</a>. cafes can embed their score as an svg badge on their own website. the score updates automatically as data improves. it is not perfect <span class="plus">+</span> no scoring system is. but it is honest about what it measures, and that matters more than precision.
+                    the golden drop score went live across all 440,000 cafes on coffeetrove.com. cafes can embed their score as an svg badge on their own website. the score updates automatically as data improves. it is not perfect <span class="plus">+</span> no scoring system is. but it is honest about what it measures, and that matters more than precision.
                 </p>
 
                 <p>
-                    the <a href="https://coffeetrove.com/knowledge">knowledge section</a> documents the full methodology, including the brewing guides and bean origins that feed into our understanding of specialty coffee culture. the scoring system is one piece of a larger effort to make coffee discovery genuinely useful.
+                    the knowledge section documents the full methodology, including the brewing guides and bean origins that feed into our understanding of specialty coffee culture. the scoring system is one piece of a larger effort to make coffee discovery genuinely useful.
                 </p>
 
             </div>

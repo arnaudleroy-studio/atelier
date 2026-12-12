@@ -5,7 +5,7 @@ Location: Lisbon + Paris + Tokyo
 Contact: hello [at] arnaudleroy.com
 
 /* SITE */
-Last Update: 2026/10/06
+Last Update: 2026/12/12
 Standards: HTML5, CSS3, JS (Vanilla)
 Components: Hand-coded
 Software: No Frameworks

@@ -1,0 +1,4 @@
+# arnaud leroy + studio
+# github pages: copy the site as it is + keep the notes backstage
+exclude:
+  - README.md
