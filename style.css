@@ -453,16 +453,9 @@ body.dark-mode .terminated-figure img { border-color: #444; }
 .dead-link { font-size: 1.2rem; color: var(--accent-grey); text-decoration: line-through; text-decoration-thickness: 1px; }
 @media (max-width: 768px) { .terminated-block { grid-template-columns: 1fr; gap: 30px; } }
 
-/* [ 15 ] TAGS (one ink + no candy colours) */
-.tag-pill, .blog-tag, .article-tag {
-    display: inline-block; padding: 1px 6px; border-radius: 0;
-    font-size: 9px; line-height: 1.2; letter-spacing: 0.5px;
-    background: transparent !important; color: var(--accent-blue) !important;
-    border: 1px solid var(--grid-line);
-}
-body.dark-mode .tag-pill, body.dark-mode .blog-tag, body.dark-mode .article-tag { color: var(--accent-blue) !important; border-color: #333; }
-.tag-pill.tag-end { color: var(--accent-grey) !important; text-decoration: line-through; }
-.tag-pill.tag-wip { border-style: dashed; }
+/* [ 15 ] TAG STATES (colours live in each page + these two stay quiet) */
+.tag-pill.tag-end, .blog-tag.tag-end { background: transparent !important; color: var(--accent-grey) !important; border: 1px solid var(--grid-line); text-decoration: line-through; }
+.tag-pill.tag-wip { background: transparent !important; color: var(--accent-blue) !important; border: 1px dashed var(--accent-blue); }
 
 /* [ 16 ] POST NOTE (a dated correction above an old post) */
 .post-note { font-size: 11px; line-height: 1.7; color: var(--accent-grey); border-left: 1px solid var(--accent-blue); padding: 4px 0 4px 16px; margin: -20px 0 40px 0; }

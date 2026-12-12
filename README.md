@@ -175,6 +175,9 @@ The system rewards curiosity. There is a hidden layer beneath the content.
                          - old blog posts keep their text + a dated .post-note
 * status rows .......... <div class="status-row"> + status-item done | wip |
                          never | off. no green/orange dots: one ink.
+* tags ................. pastel per category (tag-digi + tag-data + tag-res +
+                         tag-game + tag-arch + tag-fash) so the archive reads
+                         at a glance. state tags (tag-wip + tag-end) stay quiet.
 
 [ 05.5 ] MAINTENANCE TOOLS (_tools/ + not served by github pages)
 --------------------------------------------------------------------------------
