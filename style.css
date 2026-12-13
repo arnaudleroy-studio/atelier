@@ -210,6 +210,7 @@ body.dark-mode .image-frame img { filter: grayscale(0%) contrast(100%); }
 .service-list li { margin-bottom: 10px; display: flex; justify-content: space-between; border-bottom: 1px dotted #A0A0A0; padding-bottom: 5px; }
 
 .journal-entry { max-width: 600px; width: 100%; margin-bottom: 60px; }
+.journal-entry p + p { margin-top: 18px; }
 .date-stamp { font-size: 11px; color: var(--accent-blue); margin-bottom: 10px; display: block; }
 .entry-title { font-size: 1.5rem; margin-bottom: 15px; color: var(--text-color); }
 .read-more { font-size: 11px; text-decoration: underline; color: var(--accent-grey); }
