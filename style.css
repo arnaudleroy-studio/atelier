@@ -211,6 +211,13 @@ body.dark-mode .image-frame img { filter: grayscale(0%) contrast(100%); }
 
 .journal-entry { max-width: 600px; width: 100%; margin-bottom: 60px; }
 .journal-entry p + p { margin-top: 18px; }
+.journal-entry > p + .journal-fig, .journal-entry > .journal-fig + p, .journal-figs + p, p + .journal-figs { margin-top: 28px; }
+.journal-fig { margin: 0; }
+.journal-fig img { width: 100%; height: auto; display: block; }
+.journal-fig figcaption { font-size: 10px; color: var(--accent-blue); margin-top: 8px; letter-spacing: 1px; }
+.journal-figs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.entry-title a { color: inherit; text-decoration: none; font: inherit; letter-spacing: inherit; }
+.entry-title a:hover { color: var(--accent-blue); }
 .date-stamp { font-size: 11px; color: var(--accent-blue); margin-bottom: 10px; display: block; }
 .entry-title { font-size: 1.5rem; margin-bottom: 15px; color: var(--text-color); }
 .read-more { font-size: 11px; text-decoration: underline; color: var(--accent-grey); }
