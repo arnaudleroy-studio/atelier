@@ -31,7 +31,10 @@ P={
  "blog/coffeetrove-golden-drop-scoring.html":("/blog/coffeetrove-golden-drop-scoring.html","designing a scoring system for 440,000 cafes + arnaud leroy","How Arnaud Leroy designed CoffeeTrove's Golden Drop score: turning incomplete cafe data into fair rankings for 440,000 cafes, with a bonus for independents.","designing a scoring system for 440,000 cafes","the golden drop score + values encoded as math","blog-golden-drop","post",{"headline":"Designing a Scoring System for 440,000 Cafes","date":"2026-03-25","about":"project-coffeetrove.html"}),
 }
 # cache stamp: the file's own fingerprint + a change busts every browser cache at once
-VER={n:hashlib.md5(open(n,'rb').read()).hexdigest()[:8] for n in ('style.css','components.js','worlds.css','worlds.js')}
+# SALT: change it to give every css + js file a fresh address (2026-12-18: github pages
+# served them empty for a while + cloudflare kept the empty copies)
+SALT=b'2026-12-18'
+VER={n:hashlib.md5(SALT+open(n,'rb').read()).hexdigest()[:8] for n in ('style.css','components.js','worlds.css','worlds.js')}
 # the worlds load last so they sit on top of each page's own <style>.
 # the tiny script puts the visit's world on <html> before the first paint.
 WORLDS="\n".join([
