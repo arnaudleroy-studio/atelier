@@ -40,7 +40,10 @@
             humans.txt, the studio page.
 
 2026-12-19  scroll is a time coil: resistance + a watery ripple + a sentence,
-            then back to the present. the sentences are a.l.'s to polish.
+            then back to the present. a.l. chose the lines (2026-12-19):
+            past "yesterday is already silence。" + future "stay in the present
+            + the future will be。" + back "now + the silence。" + back at night
+            "the kids are still out playing。" + door "you insist? + the old studio。"
 
 2026-12-19  v2 (sheets + worlds homepage) frozen at /archive/2026/. it rests
             as a grave in the meadow + "you insist?" at the deepest past.

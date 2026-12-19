@@ -117,7 +117,7 @@ const named={morning:7.5,day:12,dusk:18.6,night:22},fixed=named[location.hash.sl
 const base=()=>fixed??nowH();
 // the coil: scrolling pulls the hour away from now, harder the further it goes, then springs back
 const msg=document.getElementById('msg'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let off=0,vel=0,prev=0,lastIn=0,peak=0,home=0,insist=0,homeText='back to the present。';
+let off=0,vel=0,prev=0,lastIn=0,peak=0,home=0,insist=0,homeText='now + the silence。';
 const pull=dy=>{off+=dy/(1+Math.abs(off)*.45);off=Math.max(-11,Math.min(11,off));vel=0;lastIn=performance.now();peak=Math.max(peak,Math.abs(off))};
 addEventListener('wheel',e=>{e.preventDefault();pull((e.deltaMode===1?e.deltaY*16:e.deltaY)*.0022)},{passive:false});
 let ty=null;const st=document.getElementById('stage');
@@ -155,8 +155,8 @@ setInterval(()=>{
   if(off<-9.2)insist=performance.now();
   const door=insist&&performance.now()-insist<3800;msg.classList.toggle('door',!!door);
   if(door){say('you insist? + the old studio。',1);peak=0;home=0}
-  else if(Math.abs(off)>.25){say(off<0?"don't look in the past。":"stop searching for the future。",Math.min(1,Math.abs(off)/1.2));home=0}
-  else if(peak>1){home=performance.now();peak=0;homeText='back to the present。';say(homeText,1)}
+  else if(Math.abs(off)>.25){say(off<0?'yesterday is already silence。':'stay in the present + the future will be。',Math.min(1,Math.abs(off)/1.2));home=0}
+  else if(peak>1){home=performance.now();peak=0;homeText=NIGHT>.45?'the kids are still out playing。':'now + the silence。';say(homeText,1)}
   else if(home&&performance.now()-home<2600)say(homeText,1);
   else say(msg.textContent,0);
   const b=base(),t=(((b+off)%24)+24)%24;
@@ -169,6 +169,6 @@ setInterval(()=>{
 /*
 ////////////////////////////////////////////////////////////////////////////////
 // END OF FILE
-// "don't look in the past + stop searching for the future"
+// "yesterday is already silence + now + the silence"
 ////////////////////////////////////////////////////////////////////////////////
 */
