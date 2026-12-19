@@ -3,8 +3,8 @@
 //
 //   A R N A U D   L E R O Y   +   S T U D I O
 //   =========================================
-//   system_ver: 2.0.0 [sheets + worlds]
-//   build_date: dec 27 2024 + rev dec 12 2026
+//   system_ver: 3.0.0 [the meadow]
+//   build_date: dec 27 2024 + rev dec 19 2026
 //   auth: [a.l.]
 //
 ////////////////////////////////////////////////////////////////////////////////
@@ -18,6 +18,13 @@
     | ++  | ++| ++++++++ 
     |__/  |__/|________/ 
                          
+    the homepage is one picture now.
+    a meadow + fuji in the haze + the wind in the grass.
+    the light is the hour where you are.
+    scroll + and time bends + then comes back to the present.
+
+    there are a few doors in the grass.
+    the old site rests somewhere in it.
 -->
 
 <!DOCTYPE html>
@@ -53,10 +60,8 @@
     <link rel="sitemap" type="application/xml" href="/sitemap.xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- rockwell first + roboto slab only where rockwell is not installed -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700&display=swap">
-    <link rel="stylesheet" href="/style.css?v=43450bc7">
-    <script src="/components.js?v=0271a19b" defer></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap">
+    <link rel="stylesheet" href="/meadow.css?v=b244a966">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -135,105 +140,20 @@
       ]
     }
     </script>
-    <!-- [ WORLDS ] the layers on top of the classic + see worlds.js -->
-    <link rel="stylesheet" href="/worlds.css?v=2fd17c16">
-    <script>try{var q=new URLSearchParams(location.search).get('world'),w=q?q.split(/[ ,+]+/):JSON.parse(sessionStorage.getItem('al:world')||'[]'),m={worm:'w-worm','1999':'w-1999','2099':'w-2099',plus:'w-plus'};w.forEach(function(x){m[x]&&document.documentElement.classList.add(m[x])})}catch(e){}</script>
-    <script src="/worlds.js?v=57ad54d8" defer></script>
 </head>
 <body>
-    <script>try{if(localStorage.getItem('theme')==='dark')document.body.classList.add('dark-mode')}catch(e){}</script>
-    <div class="fixed-axis left-axis"></div>
-    <div class="axis-label left-label">lisbon <span class="plus">+</span> paris <span class="plus">+</span> tokyo</div>
-    <div class="fixed-axis right-axis"></div>
-    <div class="axis-label right-label">index no <span class="plus">+</span> 01</div>
-
-    <header>
-    <div class="brand-container">
-        <a href="/" class="brand-link">
-            <span class="brand-name">arnaud leroy</span>
-        </a>
-    </div>
-
-    <div class="mobile-toggle">
-        <span></span>
-        <span></span>
-    </div>
-
-    <nav class="mono-font">
-        <ul>
-            <li><a href="/projects.html">projects</a></li>
-            <li><a href="/blog/">blog</a></li>
-            <li><a href="/studio.html">studio</a></li>
-            <li><a href="/journal.html">journal</a></li>
-            <li><a href="/contact.html">contact</a></li>
-        </ul>
-    </nav>
-    </header> <main class="grid-layout">
-        <div class="hero-text-container">
-            <h1 class="hero-statement">
-                silence is <span class="plus" style="font-size: 0.3em; vertical-align: middle;">+</span><br>
-                a material
-            </h1>
-            <p class="mono-font" style="max-width: 400px;">
-                curating ideas <span class="plus">+</span> designing emotions <span class="plus">+</span> crafting the intangible
-            </p>
-        </div>
-        <div class="image-frame">
-            <img src="/sea.jpg" alt="the great wave off kanagawa by hokusai in black and white + concept study" width="1200" height="830" fetchpriority="high">
-            <span class="image-meta mono-font">fig 01 <span class="plus">+</span> concept study</span>
-        </div>
-
-        <div class="easter-egg" style="top: 15vh; left: 10vw;">silence is a material</div>
-        <div class="easter-egg" style="bottom: 10vh; right: 15vw;">fig. ghost <span class="plus">+</span> 00</div>
-        <div class="easter-egg" style="top: 45%; left: 50%; transform: rotate(-90deg);">lat 38.7223 <span class="plus">+</span> lon -9.1393</div>
-    </main>
-
-    <footer class="title-block mono-font" data-sheet="00">
-        <!-- [ TITLE BLOCK ] drawn by _tools/sheets.py + edit quests.py, not this -->
-        <div class="tb-studio">
-            multidisciplinary design<br>
-            studio based in lisbon <span class="plus">+</span> paris <span class="plus">+</span> tokyo<br>
-            <span class="tb-copy">c 2024 <span class="plus">+</span> 2026 arnaud leroy</span>
-        </div>
-        <div class="tb-grid">
-            <div class="tb-cell tb-no"><span class="tb-k">sheet</span><span class="tb-v">00</span></div>
-            <div class="tb-cell tb-title"><span class="tb-k">title</span><span class="tb-v">silence is a material</span></div>
-            <div class="tb-cell"><span class="tb-k">drawn</span><span class="tb-v">a.l.</span></div>
-            <div class="tb-cell"><span class="tb-k">date</span><span class="tb-v">12 <span class="plus">+</span> 12 <span class="plus">+</span> 26</span></div>
-            <div class="tb-cell"><span class="tb-k">scale</span><span class="tb-v">nts</span></div>
-            <div class="tb-cell"><span class="tb-k">status</span><span class="tb-v">live</span></div>
-            <div class="tb-cell tb-tools">
-                <button type="button" id="world-switch" class="tb-world" title="knock on the door again">world <span class="plus">+</span> <span id="world-name">classic</span></button>
-                <a class="tb-era" href="/archive/2024-2026/" title="the site as it was + frozen">the original <span class="plus">+</span> 2024-2026</a>
-                <div id="mode-toggle" role="button" tabindex="0" aria-label="day or night" title="day or night"><svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg><svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></div>
-            </div>
-        </div>
-    </footer> 
-  
-  <!--
-      [ source note ] the door is not in this file. it lives in /worlds.js
-      and opens on this page at every new visit. knock again: /?door
-      or walk straight in: /?world=worm,2099
-  -->
-  <script>
-    // [ KONAMI CODE: P-L-A-Y ]
-    // Here a little secret game. Type 'play' to access system defense
-    let keyBuffer = "";
-    document.addEventListener('keydown', (e) => {
-        if (e.key.length !== 1) return;
-        keyBuffer += e.key.toLowerCase();
-        if(keyBuffer.length > 4) keyBuffer = keyBuffer.slice(-4);
-        
-        if(keyBuffer === "play") {
-            // Glitch Effect before redirect
-            document.body.style.filter = "invert(1)";
-            setTimeout(() => {
-                window.location.href = "game.html";
-            }, 300);
-        }
-    });
-</script>
-  </body>
+<div class="stage" id="stage">
+<canvas id="c" width="576" height="324" aria-label="a pixel meadow with two trees, a tall summer cloud and fuji in the haze"></canvas>
+<h1 class="sr">arnaud leroy</h1>
+<p class="sr">a studio in lisbon, paris and tokyo. silence is a material. the studio makes data platforms like benchgecko and dropthe, the language app mimola, apps, games and studies in architecture and fashion.</p>
+<nav class="px" id="nav" aria-label="main"><a href="/projects.html">projects</a><a href="/journal.html">journal</a><a href="/studio.html">studio</a><a href="/blog/">blog</a><a href="/contact.html">contact</a></nav>
+<div id="msg" class="px" aria-live="polite"></div>
+<a id="grave" href="/archive/2026/" aria-label="the old studio" title="the old studio + 2024 to 2026"></a>
+<a id="lantern" href="/game.html" aria-label="the kids are playing" title="the kids are playing"></a>
+<canvas id="plus" aria-hidden="true"></canvas>
+</div>
+<script src="/meadow.js?v=f95d3055" defer></script>
+</body>
 </html>
 
 <!--

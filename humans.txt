@@ -5,12 +5,17 @@ Location: Lisbon + Paris + Tokyo
 Contact: hello [at] arnaudleroy.com
 
 /* SITE */
-Last Update: 2026/12/12
+Last Update: 2026/12/19
 Standards: HTML5, CSS3, JS (Vanilla)
 Components: Hand-coded
 Software: No Frameworks
-Typefaces: Rockwell + Courier New
+Typefaces: Rockwell + Courier New + Silkscreen (the meadow)
 Palette: #002366 + #FAEBD7
+
+/* THE MEADOW */
+Landscape: "Simple Natural Landscape" by CraftPix.net (OGA-BY 3.0)
+https://opengameart.org/content/simple-natural-landscape-pixel-art-background
+Reworked: Fuji + the wind + the light of the hour + the time coil
 
 /* THANKS */
 To whoever turns off the lights.

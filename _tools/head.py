@@ -34,7 +34,7 @@ P={
 # SALT: change it to give every css + js file a fresh address (2026-12-18: github pages
 # served them empty for a while + cloudflare kept the empty copies)
 SALT=b'2026-12-18'
-VER={n:hashlib.md5(SALT+open(n,'rb').read()).hexdigest()[:8] for n in ('style.css','components.js','worlds.css','worlds.js')}
+VER={n:hashlib.md5(SALT+open(n,'rb').read()).hexdigest()[:8] for n in ('style.css','components.js','worlds.css','worlds.js','meadow.css','meadow.js')}
 # the worlds load last so they sit on top of each page's own <style>.
 # the tiny script puts the visit's world on <html> before the first paint.
 WORLDS="\n".join([
@@ -99,13 +99,16 @@ def head(f):
         '    <!-- rockwell first + roboto slab only where rockwell is not installed -->',
         '    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700&display=swap">',
         f'    <link rel="stylesheet" href="/style.css?v={VER["style.css"]}">',f'    <script src="/components.js?v={VER["components.js"]}" defer></script>']
+    if f=="index.html":   # the meadow: one picture + its own two files + the pixel font
+        L=L[:-4]+['    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap">',f'    <link rel="stylesheet" href="/meadow.css?v={VER["meadow.css"]}">']
     return "\n".join(L)
 for f in P:
     s=open(f).read()
     m=re.search(r'<head>(.*?)</head>', s, re.S)
     styles=re.findall(r'[ \t]*<style>.*?</style>', m.group(1), re.S)
     ld=ld_for(f)
-    new="<head>\n"+head(f)+("\n"+ld if ld else "")+("\n"+"\n".join(styles) if styles else "")+"\n"+WORLDS+"\n</head>"
+    new="<head>\n"+head(f)+("\n"+ld if ld else "")+("\n"+"\n".join(styles) if styles else "")+("" if f=="index.html" else "\n"+WORLDS)+"\n</head>"
     s=s[:m.start()]+new+s[m.end():]
+    s=re.sub(r'/meadow\.js\?v=[a-z0-9]+',f'/meadow.js?v={VER["meadow.js"]}',s)
     open(f,'w').write(s)
 print("heads rebuilt:",len(P))

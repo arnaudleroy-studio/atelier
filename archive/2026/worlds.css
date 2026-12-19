@@ -1,0 +1,185 @@
+/*
+////////////////////////////////////////////////////////////////////////////////
+//
+//   W O R L D S   +   S T Y L E
+//   ===========================
+//   file: worlds.css [the layers]
+//   the classic lives in style.css and never knows about this file.
+//   each world is a class on <html> set by worlds.js:
+//     .w-plus ...... the page rebuilt from + or the absence of + (canvas)
+//     .w-worm ...... the page seen through a worm's round eye (webgl)
+//     .w-1999 ...... a home page on a grey monitor
+//     .w-2099 ...... found in a dead archive
+//   night is the classic's own dark mode (body.dark-mode).
+//   order matters: the era sets the paper + the matter sits on top.
+//
+////////////////////////////////////////////////////////////////////////////////
+
+           [ classic ]
+               |
+     +---------+---------+
+     |         |         |
+   1999      2099      (none)        <- era: the paper
+     |         |         |
+     +---- worm (or not) +           <- matter: what the paper is made of
+               |
+          plus (or not)              <- grain: what the letters are made of
+*/
+
+/* [ 00 ] THE DOOR
+   a full sheet of cream. one question. two answers. a question mark.
+   one card per knock: the first visit to the homepage + every refresh.     */
+#al-door {
+    position: fixed; inset: 0; z-index: 10010;
+    background: #FAEBD7; color: #002366;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: opacity 0.7s ease;
+}
+#al-door.leaving { opacity: 0; pointer-events: none; }
+body.door-open { overflow: hidden; }
+body.door-open #flashlight { opacity: 0; }
+.door-brand { position: absolute; top: 30px; left: 120px; font: bold 0.8rem 'Rockwell', 'Rockwell Nova', 'Roboto Slab', serif; letter-spacing: 1px; color: #002366; }
+.door-q { display: flex; align-items: baseline; gap: 36px; flex-wrap: wrap; justify-content: center; padding: 0 20px; }
+#al-door.turn .door-q { animation: doorTurn 0.5s ease both; }
+@keyframes doorTurn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.door-ans {
+    font: bold clamp(2.6rem, 7vw, 5rem) 'Rockwell', 'Rockwell Nova', 'Roboto Slab', serif;
+    color: #002366; background: none; border: 0; border-bottom: 2px solid transparent;
+    padding: 4px 10px; cursor: pointer; min-height: 44px; transition: border-color 0.3s ease;
+}
+.door-ans:hover, .door-ans:focus-visible { border-bottom-color: #002366; outline: none; }
+.door-or { font: 1.6rem 'Rockwell', 'Rockwell Nova', 'Roboto Slab', serif; color: #A0A0A0; }
+.door-mark { font: bold clamp(2.6rem, 7vw, 5rem) 'Rockwell', 'Rockwell Nova', 'Roboto Slab', serif; color: #002366; }
+.door-out { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+.door-result { font: bold clamp(2.4rem, 6vw, 4.5rem) 'Rockwell', 'Rockwell Nova', 'Roboto Slab', serif; color: #002366; }
+.door-result .kuten { color: #FF6B3D; }
+.door-foot { position: absolute; bottom: 30px; left: 120px; right: 120px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.door-skip { font: 11px 'Courier New', Courier, monospace; letter-spacing: 2px; color: #A0A0A0; background: none; border: 0; cursor: pointer; padding: 12px 0; }
+.door-skip:hover { color: #002366; }
+.door-forget { font-size: 10px; letter-spacing: 2px; color: #A0A0A0; }
+@media (max-width: 900px) {
+    .door-brand, .door-foot { left: 20px; } .door-foot { right: 20px; }
+    .door-foot { flex-direction: column; align-items: flex-start; }
+}
+
+/* [ 01 ] 1999 (the paper: grey monitor + times + blue links) */
+html.w-1999 body {
+    --bg-color: #c0c0c0; --text-color: #000000; --accent-blue: #0000ee;
+    --accent-grey: #555555; --grid-line: #808080; --texture-opacity: 0;
+    padding-top: 46px;
+}
+html.w-1999 body, html.w-1999 p, html.w-1999 a, html.w-1999 span, html.w-1999 li,
+html.w-1999 div, html.w-1999 h1, html.w-1999 h2, html.w-1999 h3, html.w-1999 .brand-name,
+html.w-1999 button { font-family: 'Times New Roman', Times, serif !important; letter-spacing: 0 !important; cursor: default; }
+html.w-1999 p, html.w-1999 li, html.w-1999 span, html.w-1999 div { font-size: 16px; }
+html.w-1999 main { background: #ffffff; border: 2px inset #e0e0e0; padding: 24px; }
+html.w-1999 h1, html.w-1999 h2.hero-statement { color: #800080 !important; text-align: center; }
+html.w-1999 main a { color: #0000ee !important; text-decoration: underline !important; }
+html.w-1999 main a:visited { color: #551a8b !important; }
+html.w-1999 img { border: 3px outset #e0e0e0 !important; filter: none !important; }
+html.w-1999 .tb-grid { border: 2px outset #e0e0e0; background: #c0c0c0; }
+html.w-1999 .tb-cell { border-color: #808080; }
+html.w-1999 .sheet-no, html.w-1999 .fixed-axis, html.w-1999 .axis-label { display: none; }
+#al-1999-bar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 10004; height: 28px;
+    display: flex; align-items: center; gap: 10px; padding: 0 6px 0 10px;
+    background: linear-gradient(90deg, #000080, #1084d0); color: #fff;
+    font: bold 13px Arial, Helvetica, sans-serif !important;
+}
+#al-1999-bar > span:first-child { flex: 1; font: bold 13px Arial, Helvetica, sans-serif !important; color: #fff; }
+#al-1999-bar i, .w95-close {
+    display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 18px;
+    background: #c0c0c0; color: #000; border: 2px outset #fff; font: bold 11px Arial, sans-serif !important; font-style: normal;
+}
+.w95-btns { display: flex; gap: 2px; }
+.w95-close { cursor: pointer; padding: 0; }
+#al-1999-strip {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10004; height: 26px; overflow: hidden;
+    background: repeating-linear-gradient(45deg, #ffcc00 0 14px, #000 14px 28px); border-top: 2px outset #fff;
+}
+#al-1999-strip > span {
+    position: absolute; top: 3px; white-space: nowrap; padding: 0 12px; background: #ffffcc; color: #000;
+    font: bold 14px 'Times New Roman', serif !important; animation: marquee 22s linear infinite;
+}
+@keyframes marquee { from { left: 100%; } to { left: -60%; } }
+
+/* [ 02 ] 2099 (the paper: a void + recovered light) */
+html.w-2099 body {
+    --bg-color: #04060f; --text-color: #8fa3b8; --accent-blue: #9fd4ff;
+    --accent-grey: #3d5166; --grid-line: rgba(159, 212, 255, 0.12); --texture-opacity: 0.04;
+    padding-top: 44px;
+}
+html.w-2099 h1, html.w-2099 h2, html.w-2099 .hero-statement, html.w-2099 .p-title, html.w-2099 .brand-name {
+    color: transparent !important; -webkit-text-stroke: 1px #9fd4ff; text-shadow: 0 0 18px rgba(159, 212, 255, 0.35);
+}
+html.w-2099 .brand-name { background: transparent; }
+html.w-2099 img { filter: grayscale(100%) sepia(30%) hue-rotate(170deg) contrast(130%) brightness(0.8) !important; opacity: 0.8; }
+html.w-2099 .tb-grid { background: transparent; }
+html.w-2099 .sheet-no { -webkit-text-stroke-color: #9fd4ff; opacity: 0.2; }
+#al-2099-band {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 10004; padding: 10px 20px;
+    font: 10px 'Courier New', monospace; letter-spacing: 3px; color: #9fd4ff; text-align: center;
+    background: rgba(4, 6, 15, 0.92); border-bottom: 1px solid rgba(159, 212, 255, 0.2);
+}
+#al-scan {
+    position: fixed; inset: 0; z-index: 9997; pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(159, 212, 255, 0.05) 0 1px, transparent 1px 4px);
+    animation: scanDrift 9s linear infinite;
+}
+@keyframes scanDrift { from { background-position: 0 0; } to { background-position: 0 120px; } }
+.lost {
+    color: transparent !important; border-radius: 0;
+    background: repeating-linear-gradient(90deg, rgba(159, 212, 255, 0.35) 0 2px, transparent 2px 4px);
+    transition: color 0.4s ease, background 0.4s ease;
+}
+.lost:hover { color: #9fd4ff !important; background: none; }
+
+/* [ 03 ] WORM (the eye: a round fisheye over the page, drawn by webgl)
+   the page underneath keeps the mud palette, so the eye sees mud.          */
+html.w-worm body {
+    --bg-color: #4a3524; --text-color: #f0dcb8; --accent-blue: #f2c27e;
+    --accent-grey: #b39272; --grid-line: rgba(230, 184, 119, 0.15); --texture-opacity: 0.1;
+}
+html.w-worm h1, html.w-worm .hero-statement, html.w-worm .p-title { color: var(--accent-blue) !important; }
+html.w-worm.w-1999 body { --bg-color: #8a7a5c; --text-color: #1f160d; }
+html.w-worm.w-1999 main { background: #b5a27c; }
+html.w-worm.w-2099 body { --bg-color: #120c07; --accent-blue: #c08a4a; }
+body.worm-eye { overflow: hidden; }
+#al-worm {
+    position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 10005;
+    background: #1d140c; cursor: grab; touch-action: none;
+    opacity: 0; transition: opacity 1.2s ease;
+}
+#al-worm.open { opacity: 1; }
+#al-worm:active { cursor: grabbing; }
+
+/* [ 04 ] PLUS (the field: the page rebuilt from + and empty cells)
+   the canvas lets every click through to the real page underneath.        */
+#al-plus {
+    position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 10003;
+    pointer-events: none; opacity: 0; transition: opacity 0.6s ease;
+}
+#al-plus.open { opacity: 1; }
+
+/* the small panel of a world (its keys + the way back up) */
+.al-ui {
+    position: fixed; right: 24px; bottom: 24px; z-index: 10006;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 4px;
+    font: 10px 'Courier New', Courier, monospace; letter-spacing: 2px; color: #e6cfa6;
+}
+.al-ui span { font-size: 10px; opacity: 0.7; }
+.al-ui-out {
+    margin-top: 10px; font: 11px 'Courier New', Courier, monospace; letter-spacing: 2px;
+    color: #f2c27e; background: none; border: 0; cursor: pointer; padding: 8px 0;
+}
+.al-ui-out:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* [ 05 ] EVERY WORLD STILL OBEYS THE X-RAY [ alt ] + the print archive */
+body.blueprint-mode #al-scan, body.blueprint-mode #al-plus, body.blueprint-mode #al-worm { display: none; }
+@media print { #al-door, #al-1999-bar, #al-1999-strip, #al-2099-band, #al-scan, #al-plus, #al-worm, .al-ui { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { #al-scan, #al-1999-strip > span { animation: none; } }
+
+/* ////////////////////////////////////////////////////////////////////////////
+// END OF FILE
+// "the record never changes + only the way you see it"
+//////////////////////////////////////////////////////////////////////////// */

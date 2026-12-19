@@ -32,6 +32,20 @@
 
 [ 01 ] DECIDED
 --------------------------------------------------------------------------------
+2026-12-19  v3: the homepage is the meadow. one calm picture (japan, very very
+            calm), colour of the hour, wind in the grass and the leaves, the
+            clouds follow the real clock, kids' lantern + fireflies at night.
+            built on craftpix "simple natural landscape" (oga-by 3.0), reworked.
+            the credit is discreet + never on the picture: meadow.js header,
+            humans.txt, the studio page.
+
+2026-12-19  scroll is a time coil: resistance + a watery ripple + a sentence,
+            then back to the present. the sentences are a.l.'s to polish.
+
+2026-12-19  v2 (sheets + worlds homepage) frozen at /archive/2026/. it rests
+            as a grave in the meadow + "you insist?" at the deepest past.
+            the + key and [ alt ] x-ray live on in the meadow.
+
 2026-12-12  plus: no zoom. the cursor parts the + like a curtain and the real
             page shows through at its true place. links swell under it.
             why (a.l.): the lens made the site "feel like a zoom" and links
@@ -160,6 +174,10 @@ since 2024  the syntax: navy #002366 + cream #FAEBD7 + rockwell + courier +
 
 [ 02 ] PROPOSED (not decided)
 --------------------------------------------------------------------------------
+2026-12-19  the inner pages stay v2 sheets for now. a "paper" panel over the
+            meadow was mocked (claude artifact) + a.l. is not convinced yet.
+            a village of quests was also discussed: no free asset good enough.
+
 2026-12-12  a living journal: dated events written by the data
             ("quest started" + "quest terminated") with a.l.'s own notes
             between them. claude never writes an entry for a.l.

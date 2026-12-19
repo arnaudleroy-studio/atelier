@@ -18,7 +18,8 @@
 - [CoffeeTrove](https://arnaudleroy.com/project-coffeetrove.html): the golden pages of coffee and the Golden Drop score. The site went offline in late 2026; the page is the record
 
 ## The site itself
-- Every page is drawn as a sheet of an architect's drawing set, with a title block. The homepage asks one to three playful questions at each visit (human or worm, 1999 or 2099, flat or plus, day or night) and shows the same content through a different world. Nothing is stored.
+- The homepage is one calm pixel-art meadow with Mount Fuji in the haze. The light follows the visitor's real hour, the wind moves the grass and the trees, and scrolling bends time like a coil before it springs back to the present.
+- The other pages are drawn as sheets of an architect's drawing set, with a title block. The previous homepage (2026) is kept at /archive/2026/ and the original (2024 to 2026) at /archive/2024-2026/.
 - [The original](https://arnaudleroy.com/archive/2024-2026/): the 2024 to 2026 version of the site, frozen
 
 ## Writing

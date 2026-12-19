@@ -29,7 +29,7 @@
 """
 import os, re, sys, shutil
 
-if len(sys.argv) != 2 or not re.fullmatch(r"\d{4}-\d{4}", sys.argv[1]):
+if len(sys.argv) != 2 or not re.fullmatch(r"\d{4}(-\d{4})?", sys.argv[1]):
     sys.exit("usage: python3 _tools/freeze.py 2024-2026")
 ERA = sys.argv[1]
 OUT = f"archive/{ERA}"
@@ -39,13 +39,13 @@ if os.path.exists(OUT):
 # [ 02 ] what travels into the drawer (pages + the two engines + the game art)
 PAGES = [f for f in os.listdir(".") if f.endswith(".html")] + \
         ["blog/" + f for f in os.listdir("blog") if f.endswith(".html")]
-ENGINES = ["style.css", "components.js"]
+ENGINES = ["style.css", "components.js", "worlds.css", "worlds.js"]
 PREFIX = f"/archive/{ERA}/"
 
 def is_page(path):
     """a root path that points at a page or an engine (not a picture)"""
     p = path.split("?")[0].split("#")[0]
-    return p == "" or p.endswith("/") or p.endswith(".html") or p in ("style.css", "components.js")
+    return p == "" or p.endswith("/") or p.endswith(".html") or p in ("style.css", "components.js", "worlds.css", "worlds.js")
 
 def relink(text):
     # href="/x" + src="/x" + '/x' inside the scripts
@@ -54,7 +54,7 @@ def relink(text):
         return f"{q}{PREFIX}{path}" if is_page(path) else m.group(0)
     text = re.sub(r'(href="|src="|href=\'|\')/(?!/|archive/)([^"\'\s>]*)', swap, text)
     # the engine stamps (?v=) belong to today + the drawer keeps plain names
-    return re.sub(r'(style\.css|components\.js)\?v=[a-z0-9]+', r'\1', text)
+    return re.sub(r'(style\.css|components\.js|worlds\.css|worlds\.js)\?v=[a-z0-9]+', r'\1', text)
 
 BAND = (f'\n    <div class="era-band" style="position:fixed;bottom:0;left:0;right:0;z-index:10003;'
         f'text-align:center;font:10px \'Courier New\',monospace;letter-spacing:3px;padding:6px;'
@@ -73,7 +73,7 @@ for f in PAGES:
 
 for f in ENGINES:
     s = open(f, encoding="utf-8").read()
-    if f.endswith(".js"):
+    if f in ("components.js", "worlds.js"):
         s = s.replace("const BASE = '/';", f"const BASE = '{PREFIX}';")
         s = relink(s)
     open(os.path.join(OUT, f), "w", encoding="utf-8").write(s)

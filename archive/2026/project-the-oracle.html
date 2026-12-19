@@ -1,0 +1,511 @@
+<!--
+//   [ frozen era 2026 + pressed by _tools/freeze.py ]
+////////////////////////////////////////////////////////////////////////////////
+//
+//   A R N A U D   L E R O Y   +   S T U D I O
+//   =========================================
+//   system_ver: 2.0.0 [sheets + worlds]
+//   build_date: dec 27 2024 + rev dec 12 2026
+//   auth: [a.l.]
+//
+////////////////////////////////////////////////////////////////////////////////
+
+      /++++++  /++       
+     /++__  ++| ++       
+    | ++  \ ++| ++       
+    | ++++++++| ++       
+    | ++__  ++| ++       
+    | ++  | ++| ++       
+    | ++  | ++| ++++++++ 
+    |__/  |__/|________/
+
+    .- source drawing -.
+         .-----.            the oracle + sheet 07
+        |  ? .  |           shake it + ask
+        |   .   |           the answer is silence
+         '-----'
+    '- end of drawing -'
+
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>the oracle + ios activation engine + arnaud leroy</title>
+    <meta name="description" content="The Oracle by Arnaud Leroy: an iOS and watchOS activation engine built to break executive dysfunction. Shake the device, receive one instruction, sit with it.">
+    <meta name="author" content="Arnaud Leroy">
+    <meta name="robots" content="noindex, follow">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="arnaud leroy + studio">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="the oracle + computational divination">
+    <meta property="og:description" content="shake the device + receive one instruction">
+    <meta property="og:url" content="https://arnaudleroy.com/project-the-oracle.html">
+    <meta property="og:image" content="https://arnaudleroy.com/og/oracle.jpg">
+    <meta property="og:image:alt" content="the oracle + computational divination">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="the oracle + computational divination">
+    <meta name="twitter:description" content="shake the device + receive one instruction">
+    <meta name="twitter:image" content="https://arnaudleroy.com/og/oracle.jpg">
+    <meta name="theme-color" content="#FAEBD7" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#002366" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="+">
+    <link rel="author" href="/humans.txt">
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- rockwell first + roboto slab only where rockwell is not installed -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700&display=swap">
+    <link rel="stylesheet" href="/archive/2026/style.css">
+    <script src="/archive/2026/components.js" defer></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "The Oracle",
+          "description": "The Oracle by Arnaud Leroy: an iOS and watchOS activation engine built to break executive dysfunction. Shake the device, receive one instruction, sit with it.",
+          "creator": {
+            "@id": "https://arnaudleroy.com/#arnaud"
+          },
+          "author": {
+            "@id": "https://arnaudleroy.com/#arnaud"
+          },
+          "dateCreated": "2025",
+          "image": "https://arnaudleroy.com/og/oracle.jpg",
+          "mainEntityOfPage": "https://arnaudleroy.com/project-the-oracle.html",
+          "applicationCategory": "iOS + watchOS app",
+          "operatingSystem": "iOS, watchOS"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "arnaud leroy",
+              "item": "https://arnaudleroy.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "projects",
+              "item": "https://arnaudleroy.com/projects.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "the oracle",
+              "item": "https://arnaudleroy.com/project-the-oracle.html"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+    <style>
+        /* [ PROJECT SPECIFIC OVERRIDES ] */
+        body { overflow-y: auto; }
+
+        .project-meta {
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            border-top: 1px solid var(--grid-line);
+            padding-top: 10px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            color: var(--accent-grey);
+        }
+
+        /* [ THE REAL ICON ASSET ] */
+        .icon-showcase {
+            width: 100%; max-width: 200px; height: auto;
+            margin: 0 auto 20px auto;
+            display: block;
+            border-radius: 22%; /* Apple Squircle */
+            box-shadow: 0 20px 40px rgba(0,35,102, 0.2);
+            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), filter 0.3s ease;
+        }
+        .icon-showcase:hover { transform: scale(1.02) rotate(-1deg); }
+        
+        body.dark-mode .icon-showcase {
+            box-shadow: 0 20px 40px rgba(250, 235, 215, 0.1);
+            border: 1px solid rgba(250, 235, 215, 0.1);
+        }
+
+        /* [ IPHONE SIMULATOR ] */
+        .iphone-frame {
+            width: 280px; height: 560px;
+            background: #f5f5f5;
+            border: 6px solid #d0d0d0;
+            border-radius: 40px;
+            position: relative;
+            margin: 0 auto;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        body.dark-mode .iphone-frame {
+            background: #000;
+            border-color: #333;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+        }
+        
+        .notch {
+            width: 90px; height: 24px;
+            background: #000;
+            border-radius: 12px;
+            position: absolute; top: 15px; left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+
+        .iphone-screen {
+            height: 100%; width: 100%;
+            background-color: var(--accent-blue);
+            color: var(--bg-color);
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            padding: 20px; text-align: center;
+        }
+        
+        .oracle-text {
+            font-family: 'Rockwell', serif;
+            font-size: 24px;
+            line-height: 1.4;
+            transition: opacity 0.2s;
+        }
+
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+        .shaking { animation: shake 0.5s; }
+
+        /* [ PSYCHOLOGY LIST ] */
+        .psych-list { list-style: none; margin-top: 20px; }
+        .psych-item { 
+            border-bottom: 1px dotted var(--grid-line); 
+            padding: 15px 0; 
+            display: grid; 
+            grid-template-columns: 1.5fr 2fr;
+            gap: 20px;
+        }
+        .psych-command { font-family: 'Rockwell', serif; color: var(--accent-blue); font-size: 14px; }
+        .psych-logic { font-family: 'Courier New', monospace; font-size: 11px; opacity: 0.8; line-height: 1.4; }
+        
+        body.dark-mode .psych-command { color: #FAEBD7; }
+
+        /* [ MATH GRIDS ] */
+        .math-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+            margin-top: 40px; border-top: 1px dotted var(--grid-line); padding-top: 20px;
+        }
+        .stat-label { font-size: 9px; color: var(--accent-grey); display: block; margin-bottom: 5px; }
+        .stat-value { font-size: 14px; font-family: 'Courier New', monospace; font-weight: bold; color: var(--accent-blue); }
+        body.dark-mode .stat-value { color: #FAEBD7; }
+        
+        .math-note {
+            grid-column: span 2; font-size: 10px; color: var(--accent-grey); 
+            margin-top: 10px; font-style: italic; opacity: 0.7;
+        }
+
+        /* [ WATCH SIMULATOR ] */
+        .watch-frame {
+            width: 160px; height: 190px;
+            background: #111;
+            border-radius: 36px;
+            border: 4px solid #333;
+            display: flex; align-items: center; justify-content: center;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin: 0 auto;
+        }
+        .watch-crown {
+            position: absolute; top: 30px; right: -10px;
+            width: 8px; height: 24px;
+            background: #444; border-radius: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .math-grid { grid-template-columns: 1fr; }
+            .psych-item { grid-template-columns: 1fr; gap: 5px; }
+            .math-note { grid-column: span 1; }
+        }
+    </style>
+    <!-- [ WORLDS ] the layers on top of the classic + see worlds.js -->
+    <link rel="stylesheet" href="/archive/2026/worlds.css">
+    <script>try{var q=new URLSearchParams(location.search).get('world'),w=q?q.split(/[ ,+]+/):JSON.parse(sessionStorage.getItem('al:world')||'[]'),m={worm:'w-worm','1999':'w-1999','2099':'w-2099',plus:'w-plus'};w.forEach(function(x){m[x]&&document.documentElement.classList.add(m[x])})}catch(e){}</script>
+    <script src="/archive/2026/worlds.js" defer></script>
+</head>
+<body>
+    <div class="era-band" style="position:fixed;bottom:0;left:0;right:0;z-index:10003;text-align:center;font:10px 'Courier New',monospace;letter-spacing:3px;padding:6px;background:var(--bg-color);color:var(--accent-grey);border-top:1px solid var(--grid-line)">era 2026 <span class="plus">+</span> the sheets + the worlds <span class="plus">+</span> <a href="/" style="color:var(--accent-blue)">back to today</a></div>
+
+    <script>try{if(localStorage.getItem('theme')==='dark')document.body.classList.add('dark-mode')}catch(e){}</script>
+    
+    <div class="fixed-axis left-axis"></div>
+    <div class="axis-label left-label">project <span class="plus">+</span> 07</div>
+    <div class="fixed-axis right-axis"></div>
+    <div class="sheet-no" aria-hidden="true">07</div>
+    <div class="axis-label right-label">status <span class="plus">+</span> release</div>
+
+    <header>
+    <div class="brand-container">
+        <a href="/archive/2026/" class="brand-link">
+            <span class="brand-name">arnaud leroy</span>
+        </a>
+    </div>
+
+    <div class="mobile-toggle">
+        <span></span>
+        <span></span>
+    </div>
+
+    <nav class="mono-font">
+        <ul>
+            <li><a href="/archive/2026/projects.html">projects</a></li>
+            <li><a href="/archive/2026/blog/">blog</a></li>
+            <li><a href="/archive/2026/studio.html">studio</a></li>
+            <li><a href="/archive/2026/journal.html">journal</a></li>
+            <li><a href="/archive/2026/contact.html">contact</a></li>
+        </ul>
+    </nav>
+    </header> 
+    
+    <main class="grid-layout" style="display: block; max-width: 1000px;">
+        
+        <div style="margin-bottom: 40px;">
+            <a href="/archive/2026/projects.html" class="mono-font back-link">&lt; archive</a>
+        </div>
+
+        <div class="studio-layout" style="margin-bottom: 100px;">
+            <div>
+                <h1 class="hero-statement" style="font-size: 3.5rem; line-height: 0.9;">the<br>oracle</h1>
+                <div class="project-meta" style="margin-top: 20px; border-top: 1px solid var(--accent-blue); padding-top: 10px;">
+                    <span>platform : iOS / watchOS</span>
+                    <span style="float: right;">v1.3.0</span>
+                </div>
+                
+                <p class="mono-font" style="line-height: 1.6; text-align: justify; margin-top: 40px;">
+                    a psychological trigger engine built to break executive dysfunction + built on the premise that you do not need more ideas + you need activation
+                    <br><br>
+                    shake the device to bypass the thinking brain and engage the doing brain + immediate action + no history + no hesitation
+                </p>
+                <div class="mono-font" style="margin-top: 20px; font-size: 10px; color: var(--accent-blue);">
+                    <span class="plus">+</span> velocity_sensor_enabled <br>
+                    <span class="plus">+</span> haptic_metronome_ready
+                </div>
+            </div>
+            
+            <div style="display: flex; justify-content: center; align-items: center;">
+                <div class="iphone-frame" onclick="simulateAppShake()" role="button" tabindex="0" aria-label="shake the oracle" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();simulateAppShake();}">
+                    <div class="notch"></div>
+                    <div class="iphone-screen">
+                        <span id="iphone-text" class="oracle-text" aria-live="polite">tap to<br>shake</span>
+                        <div class="mono-font" style="position:absolute; bottom:30px; font-size:9px; opacity:0.6;">[ the oracle ]</div>
+                    </div>
+                </div>
+                <div class="mono-font" style="position: absolute; margin-top: 600px; font-size: 9px; color: var(--accent-grey);">
+                    fig 01 + interactive simulation
+                </div>
+            </div>
+        </div>
+
+        <div style="border-top: 1px solid var(--grid-line); padding-top: 60px; margin-bottom: 100px;">
+            <h3 class="serif-font" style="color: var(--accent-blue); margin-bottom: 10px;">psychological architecture</h3>
+            <p class="mono-font" style="margin-bottom: 40px; opacity: 0.7;">decoding the "activation deck" strategies</p>
+
+            <ul class="psych-list">
+                <li class="psych-item">
+                    <span class="psych-command">inhale。 exhale。 repeat。</span>
+                    <span class="psych-logic"><strong>protocol 01: vagus nerve stimulation</strong><br>cools the parasympathetic nervous system + lowers cortisol spikes associated with creative anxiety.</span>
+                </li>
+                <li class="psych-item">
+                    <span class="psych-command">say it out loud: i am a legend。</span>
+                    <span class="psych-logic"><strong>protocol 02: identity shift</strong><br>cognitive reframing + you behave according to the identity you articulate + the imposter cannot survive this sentence.</span>
+                </li>
+                <li class="psych-item">
+                    <span class="psych-command">do it badly。 just start。</span>
+                    <span class="psych-logic"><strong>protocol 03: perfectionism collapse</strong><br>perfectionism is just fear disguised as standards + by granting permission to be bad, we lower the activation energy required to begin.</span>
+                </li>
+                <li class="psych-item">
+                    <span class="psych-command">do it。 now。</span>
+                    <span class="psych-logic"><strong>protocol 04: urgency trigger</strong><br>a direct command to the pre-frontal cortex + bypasses the analysis loop.</span>
+                </li>
+                <li class="psych-item">
+                    <span class="psych-command">stand up。 shake it off。</span>
+                    <span class="psych-logic"><strong>protocol 05: somatic interruption</strong><br>the mind follows the body + changing physical state forces a reset of the mental state (embodied cognition).</span>
+                </li>
+                <li class="psych-item">
+                    <span class="psych-command">stop thinking。 move your hands。</span>
+                    <span class="psych-logic"><strong>protocol 06: motor sensory loop</strong><br>thinking is often a trap + movement is the exit + engages muscle memory over logic.</span>
+                </li>
+            </ul>
+        </div>
+
+        <div style="margin-bottom: 100px;">
+            <div class="studio-layout">
+                <div style="text-align: center;">
+                    <img loading="lazy" src="/oracle_icon_final.png" alt="the oracle app icon + stencil 8 on a rounded triangle" width="1024" height="1024" class="icon-showcase">
+                    <span class="mono-font" style="font-size: 10px; color: var(--accent-grey);">fig 02 + the stencil 8 (affinity export)</span>
+                </div>
+
+                <div>
+                    <h3 class="serif-font" style="color: var(--accent-blue); margin-bottom: 20px;">mathematics of silence</h3>
+                    <p class="mono-font">
+                        the icon is calculated via the <strong>golden ratio (φ)</strong> + the central glyph (8) rises above the triangle + breaking the stencil boundary + transforming the negative space into a singularity
+                        <br><br>
+                        we rounded the triangle corners to exactly <strong>89px</strong> (a fibonacci number) to balance the "industrial" feel with the "organic" hand
+                    </p>
+
+                    <div class="math-grid">
+                        <div>
+                            <span class="stat-label">CANVAS</span>
+                            <span class="stat-value">1024 px</span>
+                        </div>
+                        <div>
+                            <span class="stat-label">GOLDEN MARGINS</span>
+                            <span class="stat-value">144 px</span>
+                        </div>
+                        <div>
+                            <span class="stat-label">CORNER RADIUS (FIBONACCI)</span>
+                            <span class="stat-value">89 px</span>
+                        </div>
+                        <div>
+                            <span class="stat-label">GLYPH HEIGHT (SILVER RATIO)</span>
+                            <span class="stat-value">450 px</span>
+                        </div>
+                        <div class="math-note">
+                            * values derived to ensure the "8" floats without touching the void walls
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="background: var(--accent-blue); color: var(--bg-color); padding: 60px; margin-bottom: 60px; position: relative; overflow: hidden;">
+            <div class="studio-layout">
+                <div>
+                    <h3 class="serif-font" style="color: var(--bg-color);">disconnected brain</h3>
+                    <p class="mono-font" style="margin-top: 20px; color: rgba(250, 235, 215, 0.7);">
+                        the watchOS architecture is standalone + it does not require the phone to function + it allows for the "naked run" + leaving the network behind
+                    </p>
+                    <div class="mono-font" style="margin-top: 40px; font-size: 11px;">
+                        [ standalone_mode: active ]
+                    </div>
+                </div>
+                
+                <div style="display: flex; align-items: center; justify-content: center;">
+                    <div class="watch-frame">
+                        <div class="watch-crown"></div>
+                        <div style="text-align: center;">
+                            <span class="mono-font" style="font-size: 10px; color: #fff;">do it<br>badly。<br>just<br>do it。</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="easter-egg" style="top: 220px; left: 80px;">psychological_override_active</div>
+        <div class="easter-egg" style="top: 550px; right: 50px;">fibonacci_sequence_verified</div>
+        <div class="easter-egg" style="bottom: 120px; left: 50px;">watch_target: linked</div>
+
+        <div class="night-reveal" style="text-align: center; font-size: 9px; margin-top: 40px; opacity: 0.5;">
+            [ system note: hesitation is the enemy ]
+        </div>
+
+        <!-- [ TRAIL ] -->
+        <div class="project-trail mono-font" role="navigation" aria-label="more projects">
+            <a href="/archive/2026/project-dropthe.html" class="trail-link">&lt; 08 <span class="plus">+</span> dropthe</a>
+            <a href="/archive/2026/projects.html" class="trail-link trail-archive">archive</a>
+            <a href="/archive/2026/project-arcade.html" class="trail-link">06 <span class="plus">+</span> system evasion &gt;</a>
+        </div>
+        <!-- [ /TRAIL ] -->
+    </main>
+
+    <footer class="title-block mono-font" data-sheet="07">
+        <!-- [ TITLE BLOCK ] drawn by _tools/sheets.py + edit quests.py, not this -->
+        <div class="tb-studio">
+            multidisciplinary design<br>
+            studio based in lisbon <span class="plus">+</span> paris <span class="plus">+</span> tokyo<br>
+            <span class="tb-copy">c 2024 <span class="plus">+</span> 2026 arnaud leroy</span>
+        </div>
+        <div class="tb-grid">
+            <div class="tb-cell tb-no"><span class="tb-k">sheet</span><span class="tb-v">07</span></div>
+            <div class="tb-cell tb-title"><span class="tb-k">title</span><span class="tb-v">the oracle</span></div>
+            <div class="tb-cell"><span class="tb-k">drawn</span><span class="tb-v">a.l.</span></div>
+            <div class="tb-cell"><span class="tb-k">date</span><span class="tb-v">12 <span class="plus">+</span> 12 <span class="plus">+</span> 26</span></div>
+            <div class="tb-cell"><span class="tb-k">scale</span><span class="tb-v">1:1</span></div>
+            <div class="tb-cell"><span class="tb-k">status</span><span class="tb-v">drawn</span></div>
+            <div class="tb-cell tb-tools">
+                <button type="button" id="world-switch" class="tb-world" title="knock on the door again">world <span class="plus">+</span> <span id="world-name">classic</span></button>
+                <a class="tb-era" href="/archive/2024-2026/" title="the site as it was + frozen">the original <span class="plus">+</span> 2024-2026</a>
+                <div id="mode-toggle" role="button" tabindex="0" aria-label="day or night" title="day or night"><svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg><svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></div>
+            </div>
+        </div>
+    </footer> 
+
+    <script>
+        // [ INTERACTIVE IPHONE SIMULATOR ]
+        const strategies = [
+            "inhale。<br>exhale。<br>repeat。",
+            "say it<br>out loud:<br>i am<br>a legend。",
+            "do it。<br>now。",
+            "do it<br>badly。<br>just<br>start。",
+            "stand up。<br>shake<br>it off。",
+            "stop<br>thinking。<br>move your<br>hands。",
+            "you are<br>ready。",
+            "what if<br>it was<br>easy?"
+        ];
+
+        function simulateAppShake() {
+            const phone = document.querySelector('.iphone-frame');
+            const screenText = document.getElementById('iphone-text');
+            
+            // 1. Visual Shake
+            phone.classList.remove('shaking');
+            void phone.offsetWidth; // Trigger reflow
+            phone.classList.add('shaking');
+            
+            // 2. Haptic (if mobile)
+            if (navigator.vibrate) navigator.vibrate(50);
+
+            // 3. Change Content
+            screenText.style.opacity = 0;
+            
+            setTimeout(() => {
+                const randomStrategy = strategies[Math.floor(Math.random() * strategies.length)];
+                screenText.innerHTML = randomStrategy;
+                screenText.style.opacity = 1;
+            }, 200);
+        }
+    </script>
+
+</body>
+</html>
+
+<!--
+////////////////////////////////////////////////////////////////////////////////
+// END OF FILE
+// "silence is a material"
+////////////////////////////////////////////////////////////////////////////////
+-->

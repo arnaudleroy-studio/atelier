@@ -141,6 +141,15 @@ The system rewards curiosity. There is a hidden layer beneath the content.
   - Console ............. ALWorlds.enter('plus', 'night') opens any world
   - Source drawings ..... every project file opens with a drawing of its work
   - The original ........ the title block links to the frozen 2024-2026 site
+  - THE MEADOW (index.html + meadow.js, since 3.0.0):
+    - Scroll / swipe ..... time bends like a coil + messages + springs back
+    - Pull deep past ..... "you insist?" becomes a door to /archive/2026/
+    - The grave .......... a small stone with a + near the bushes + /archive/2026/
+    - The lantern ........ at night kids play under the small tree + /game.html
+    - [ + ] .............. the meadow turns into the plus world (esc to leave)
+    - [ ALT ] ............ the meadow as its own blueprint
+    - "play" ............. still opens the arcade
+    - #morning #day #dusk #night ... freeze the hour (for testing)
 
 * ADDING SECRETS:
   <div class="easter-egg">

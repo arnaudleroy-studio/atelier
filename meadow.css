@@ -1,0 +1,37 @@
+/*
+////////////////////////////////////////////////////////////////////////////////
+//
+//   T H E   M E A D O W   +   s t y l e
+//   ===================================
+//   file: meadow.css
+//   the homepage is one picture + a few words laid on top.
+//   everything that moves lives in meadow.js
+//   auth: [a.l.]
+//
+////////////////////////////////////////////////////////////////////////////////
+*/
+html,body{margin:0;height:100%;overflow:hidden;background:#0b3a5a;overscroll-behavior:none}
+*{box-sizing:border-box;min-width:0}
+.stage{position:fixed;inset:0;touch-action:none}
+canvas{display:block;width:100%;height:100%;object-fit:cover;object-position:22% 60%;image-rendering:pixelated}
+.px{font-family:Silkscreen,monospace}
+#lantern{position:absolute;display:none}
+#lantern.lit{display:block;cursor:pointer}
+#lantern:focus-visible{outline:2px solid #fff6e0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+nav{position:absolute;display:flex;flex-wrap:wrap;gap:.2em 1.1em;color:#fff6e0;text-shadow:1px 1px 0 #0a2238}
+nav a{color:#fff6e0;text-decoration:none}
+nav a:hover,nav a:focus-visible{text-decoration:underline;outline:none}
+#msg{position:absolute;left:0;right:0;top:44%;text-align:center;color:#fff6e0;text-shadow:2px 2px 0 #0a2238;font-size:clamp(13px,2.2vw,26px);opacity:0;pointer-events:none;transition:opacity .25s;padding:0 16px}
+#grave{position:absolute;display:block}
+#grave:focus-visible{outline:2px solid #fff6e0}
+#msg.door{pointer-events:auto;cursor:pointer}
+#plus{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity 1.2s}
+#plus.on{opacity:1;pointer-events:auto}
+
+/*
+////////////////////////////////////////////////////////////////////////////////
+// END OF FILE
+// "the wind is the only animation"
+////////////////////////////////////////////////////////////////////////////////
+*/

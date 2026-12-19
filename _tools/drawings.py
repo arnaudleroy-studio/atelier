@@ -101,7 +101,9 @@ def banner(s):
     return re.sub(r"//   build_date: .*", f"//   build_date: {BUILD}", s, count=1)
 
 for f in glob.glob("*.html") + glob.glob("blog/*.html"):
-    s = banner(open(f, encoding="utf-8").read())
+    s = open(f, encoding="utf-8").read()
+    if f != "index.html":                         # the meadow carries its own version (3.0.0)
+        s = banner(s)
     if f in D:
         art = D[f].strip("\n")
         assert "-->" not in art and "--!>" not in art, f
