@@ -150,6 +150,10 @@ The system rewards curiosity. There is a hidden layer beneath the content.
     - [ ALT ] ............ the meadow as its own blueprint
     - "play" ............. still opens the arcade
     - The torii .......... a small red gate in the field + walk through + the + world (phones too)
+                           beyond it a small shrine + two stone lanterns (lit after dark) + a stone path
+    - Page moods ......... _content/<page> starts with <div id="mood" hidden data-...>: as you read
+                           down, the meadow turns toward the page (data-hour + data-fall + data-wind
+                           + data-blue + data-gecko + data-bloom) and returns to now when you go up
     - Long press ......... on a phone, hold the meadow + the x-ray (no alt key needed)
     - The seasons ........ follow the real calendar: snow (dec-feb) + blossom + petals (late mar-apr)
                            + fireflies (summer nights) + orange trees + falling leaves (oct-nov)

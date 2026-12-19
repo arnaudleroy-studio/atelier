@@ -45,6 +45,14 @@
             + the future will be。" + back "now + the silence。" + back at night
             "the kids are still out playing。" + door "you insist? + the old studio。"
 
+2026-12-19  every project has its moment: reading down the page turns the meadow
+            toward it. dropthe sinks into the night (the system never sleeps) +
+            coffeetrove into the dusk (the site went dark) + mimola blooms +
+            benchgecko has its gecko + birth studio becomes its own blueprint +
+            tree of knowledge lets its leaves fall + the oracle's phone shakes the
+            wind + facil wakes in the morning + arcade + automata at night +
+            wooden wall in strong wind + flooring in stillness.
+2026-12-19  beyond the torii: a small shrine + two stone lanterns + a stone path.
 2026-12-19  the project pages get their personality back: the old sheets'
             pieces (terminals + counters + the graph table + diagrams + the
             oracle phone + swatches + uptime + the terminated stamp + night

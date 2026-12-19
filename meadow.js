@@ -34,7 +34,7 @@ const load=s=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.one
 const read=im=>{const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(im,0,0);return x.getImageData(0,0,W,H).data};
 let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const hash=n=>{n=(n*2654435761)>>>0;return((n^(n>>>15))%1000)/1000};
-let NIGHT=0,BLUE=false,ready=false,name=null,img,sky,cl,gr,tr,bd,fuji,skyRank={},stars=[],flies=[],sway;
+let GLOW=[],NIGHT=0,BLUE=false,BF=0,GUST=0,ready=false,name=null,img,sky,cl,gr,tr,bd,fuji,skyRank={},stars=[],flies=[],sway;
 let fontOk=false;const nameAt=(nx,ny)=>{if(!fontOk||PAGE)return;const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.font='8px Silkscreen, monospace';x.textBaseline='top';x.fillStyle='#000';x.fillText('ARNAUD LEROY',nx,ny);const d=x.getImageData(0,0,W,H).data,m=new Uint8Array(N);for(let p=0;p<N;p++)if(d[p*4+3]>110)m[p]=1;for(let p=0;p<N;p++)if(m[p]===1&&p+W+1<N&&!m[p+W+1])m[p+W+1]=2;name=m};
 // where the visible part of the picture starts, so the name sits in the corner on any screen
 const nav=document.getElementById('nav');let NX=14,NY=16;
@@ -63,6 +63,15 @@ Promise.all(['sky','clouds','ground','trees','bird'].map(n=>load('/meadow/'+n+'.
   stone.forEach((row,j)=>[...row].forEach((c,k)=>{if(c!=='X')return;const p=(GY+j)*W+GX+k;tr[p*4+3]=255;const ring=(k===3&&j>=2&&j<=6)||(j===4&&k>=1&&k<=5);const v=ring?[88,96,104]:k<2?[196,200,204]:k>4?[128,134,142]:[164,170,176];tr[p*4]=v[0];tr[p*4+1]=v[1];tr[p*4+2]=v[2];sway[p]=0}));
   for(let k=-1;k<8;k++){const p=(GY+9)*W+GX+k;tr[p*4+3]=255;tr[p*4]=58;tr[p*4+1]=110;tr[p*4+2]=62;sway[p]=0}
   // the gate: a small red torii in the middle of the field + our own + pass through it and the meadow becomes +
+  // beyond the gate: a small shrine (hokora) + two stone lanterns + a path of stepping stones to the visitor
+  const put=(x,y,v)=>{if(x<0||x>=W||y<0||y>=H)return;const p=y*W+x;tr[p*4]=v[0];tr[p*4+1]=v[1];tr[p*4+2]=v[2];tr[p*4+3]=255;sway[p]=0};
+  const draw=(X,Y,rows,C)=>rows.forEach((row,j)=>[...row].forEach((c,k)=>{if(C[c])put(X+k,Y+j,C[c])}));
+  const SC2={K:[52,40,44],k:[78,62,64],R:[190,58,44],D:[70,30,26],S:[150,148,140],s:[112,110,104],L:[255,214,150]};
+  draw(202,252,['.KKKKK.','KkkkkkK','.RDDDR.','.RDDDR.','.RRRRR.','SSSSSSS'],SC2);
+  draw(189,256,['.K.','KkK','.L.','SSS','.s.','sSs'],SC2);draw(219,256,['.K.','KkK','.L.','SSS','.s.','sSs'],SC2);
+  GLOW.push(190+258*W,220+258*W);
+  for(let i=0,y=264;y<322;i++){const t=(y-262)/60,w=2+Math.round(t*6),x=Math.round(205+t*26+(i&1?1:-1)*(1+t*4)-w/2);
+    for(let k=0;k<w;k++){put(x+k,y,[172,170,160]);if(t>.35)put(x+k,y+1,k===0||k===w-1?[128,126,118]:[150,148,138])}if(t>.7)for(let k=1;k<w-1;k++)put(x+k,y+2,[118,116,108]);y+=3+Math.round(t*5)}
   const TX=196,TY=246,torii=['K.................K','KKKKKKKKKKKKKKKKKKK','.RRRRRRRRRRRRRRRRR.','....PQ...C...PQ....','..RRRRRRRRRRRRRRR..','....PQ.......PQ....','....PQ.......PQ....','....PQ.......PQ....','....PQ.......PQ....','....PQ.......PQ....','....PQ.......PQ....','....PQ.......PQ....','....PQ.......PQ....','....PQ.......PQ....','....PQ.......PQ....','...BBBB.....BBBB...'];
   const TC={K:[44,34,38],R:[206,66,48],P:[222,84,58],Q:[158,42,34],C:[44,34,38],B:[36,30,32]};
   torii.forEach((row,j)=>[...row].forEach((c,k)=>{const v=TC[c];if(!v)return;const p=(TY+j)*W+TX+k;tr[p*4]=v[0];tr[p*4+1]=v[1];tr[p*4+2]=v[2];tr[p*4+3]=255;sway[p]=0}));
@@ -72,7 +81,10 @@ Promise.all(['sky','clouds','ground','trees','bird'].map(n=>load('/meadow/'+n+'.
 });
 // the season follows the real calendar like the light follows the clock
 //   winter: snow falls + spring: the trees blush + petals fly + summer: fireflies + autumn: the leaves turn + fall
-const SEASON=(()=>{const f=['winter','spring','summer','autumn'].find(k=>location.hash.includes(k));if(f)return f;const d=new Date(),m=d.getMonth(),day=d.getDate();
+// the mood of a page: <div id="mood" hidden data-hour data-fall data-wind data-blue data-gecko data-bloom>
+//   as you read down the page the meadow slowly turns toward it + back up and it returns to now
+const MOOD=(document.getElementById('mood')||{}).dataset||{};
+const SEASON=(()=>{const f=['winter','spring','summer','autumn'].find(k=>location.hash.includes(k))||MOOD.fall;if(f)return f;const d=new Date(),m=d.getMonth(),day=d.getDate();
   if(m===11||m<=1)return 'winter';if((m===2&&day>=20)||m===3)return 'spring';if(m===9||m===10)return 'autumn';return 'summer'})();
 const fall=[];{const n={winter:90,spring:34,autumn:26}[SEASON]||0;for(let i=0;i<n;i++)fall.push([rnd()*W,rnd()*H,.35+rnd()*.65,rnd()*6.28])}
 const K=[
@@ -86,7 +98,8 @@ const K=[
 K.push({...K[0],h:24});
 const light=t=>{let i=0;while(K[i+1].h<=t)i++;const a=K[i],b=K[i+1],u=(t-a.h)/(b.h-a.h),m=k=>mix(hx(a[k]),hx(b[k]),u),z=k=>a[k]+(b[k]-a[k])*u;return{top:m('top'),mid:m('mid'),hor:m('hor'),tint:m('tint'),ta:z('ta'),br:z('br'),n:z('n'),sun:m('sun'),rim:m('rim'),rimA:z('rimA')}};
 // the wind: a soft breeze + gusts that travel across the meadow from left to right
-const wind=(x,T)=>.35+.65*Math.pow(Math.max(0,Math.sin(x*.011-T*.42)),3)+.15*Math.sin(x*.05-T*1.3);
+let WK=MOOD.wind!==undefined?+MOOD.wind:1;
+const wind=(x,T)=>(.35+.65*Math.pow(Math.max(0,Math.sin(x*.011-T*.42)),3)+.15*Math.sin(x*.05-T*1.3))*(WK+GUST);
 const frame=(t,T,tc,A)=>{
   if(!ready)return;
   const L=light(t),d=img.data;NIGHT=L.n;
@@ -122,6 +135,12 @@ const frame=(t,T,tc,A)=>{
       d[i*4]=o[0];d[i*4+1]=o[1];d[i*4+2]=o[2];d[i*4+3]=255;
     }
   }
+  // the stone lanterns light up after dark
+  if(L.n>.3)for(const p0 of GLOW)for(const [q2,k2] of [[0,1],[-1,.3],[1,.3],[-W,.25],[W,.35],[W-1,.15],[W+1,.15],[2*W,.12]]){const p=p0+q2,a=Math.min(1,(L.n-.3)*2)*k2*(.9+.1*Math.sin(T*5+p0));d[p*4]+=(255-d[p*4])*a;d[p*4+1]+=(200-d[p*4+1])*a;d[p*4+2]+=(120-d[p*4+2])*a}
+  if(MOOD.gecko!==undefined){const gx=((T*5)%(W+40))-20|0,gy=302,leg=(T*6|0)&1,G=[['..g..g..','gGGGGGGe','.g.....g'],['.g....g.','gGGGGGGe','..g..g..']][leg];
+    G.forEach((row,j)=>[...row].forEach((c,k)=>{const x=gx+k,y=gy+j;if(c==='.'||x<0||x>=W)return;const p=(y*W+x)*4,v=c==='e'?(L.n>.4?[255,230,120]:[20,30,20]):c==='G'?[92,200,96]:[60,150,70],m=c==='e'&&L.n>.4?[255,230,120]:mul(v,L.br);d[p]=m[0];d[p+1]=m[1];d[p+2]=m[2]}))}
+  if(MOOD.bloom!==undefined){const bx=128,by=321,hgt=Math.round(BLOOM*14);for(let k=0;k<hgt;k++){const p=((by-k)*W+bx+((k>>2)&1))*4,c=mul([70,150,60],L.br);d[p]=c[0];d[p+1]=c[1];d[p+2]=c[2]}
+    if(BLOOM>.8){const top=by-hgt,o=Math.min(1,(BLOOM-.8)*5),P=[[0,-1],[-1,0],[1,0],[0,1],[-1,-1],[1,-1],[-1,1],[1,1]];for(const [ex,ey] of P.slice(0,o>.5?8:4)){const p=((top+ey)*W+bx+1+ex)*4,c=mul([248,170,196],Math.max(.6,L.br));d[p]=c[0];d[p+1]=c[1];d[p+2]=c[2]}const p=(top*W+bx+1)*4,c=mul([255,214,90],Math.max(.6,L.br));d[p]=c[0];d[p+1]=c[1];d[p+2]=c[2]}}
   if(L.n>.05)for(const f of flies){const x=(f[0]+Math.sin(T*.13+f[2])*6)|0,y=(f[1]+Math.cos(T*.11+f[2])*3)|0,a=L.n*Math.max(0,Math.sin(T*f[3]+f[2]));if(x<0||x>=W||y<0||y>=H)continue;const i=y*W+x;d[i*4]+=(230-d[i*4])*a;d[i*4+1]+=(255-d[i*4+1])*a;d[i*4+2]+=(150-d[i*4+2])*a}
   // the season in the air: snow + petals + leaves, carried by the same wind
   if(fall.length){const col=SEASON==='winter'?[250,252,255]:SEASON==='spring'?[250,200,214]:[226,128,52],k=SEASON==='winter'?7:SEASON==='spring'?9:11;
@@ -131,9 +150,9 @@ const frame=(t,T,tc,A)=>{
   // the watery ripple while time is bent
   if(A>.4){const src=new Uint8ClampedArray(d);for(let y=0;y<H;y++){const dx=Math.round(A*Math.sin(y*.11+T*4)+A*.4*Math.sin(y*.031-T*2.3));if(!dx)continue;for(let x=0;x<W;x++){const sx2=Math.min(W-1,Math.max(0,x-dx)),a=(y*W+x)*4,b=(y*W+sx2)*4;d[a]=src[b];d[a+1]=src[b+1];d[a+2]=src[b+2]}}}
   // x-ray [ alt ]: the meadow as its own blueprint + navy paper + cream lines where the picture changes
-  if(BLUE){const Lm=new Float32Array(N);for(let p=0;p<N;p++)Lm[p]=d[p*4]*.3+d[p*4+1]*.59+d[p*4+2]*.11;
+  const bA=BLUE?1:BF;if(bA>.02){const Lm=new Float32Array(N);for(let p=0;p<N;p++)Lm[p]=d[p*4]*.3+d[p*4+1]*.59+d[p*4+2]*.11;
     for(let y=0;y<H;y++)for(let x=0;x<W;x++){const p=y*W+x,e=x<W-1&&y<H-1?Math.abs(Lm[p]-Lm[p+1])+Math.abs(Lm[p]-Lm[p+W]):0,grid=(x%24===0||y%24===0)&&((x+y)&1);
-      const o=name&&name[p]===1?[250,235,215]:e>26?[250,235,215]:e>12?[120,140,190]:grid?[20,58,128]:[0,35,102];d[p*4]=o[0];d[p*4+1]=o[1];d[p*4+2]=o[2]}}
+      const o=name&&name[p]===1?[250,235,215]:e>26?[250,235,215]:e>12?[120,140,190]:grid?[20,58,128]:[0,35,102];if(bA>=1){d[p*4]=o[0];d[p*4+1]=o[1];d[p*4+2]=o[2]}else{d[p*4]+=(o[0]-d[p*4])*bA;d[p*4+1]+=(o[1]-d[p*4+1])*bA;d[p*4+2]+=(o[2]-d[p*4+2])*bA}}}
   g.putImageData(img,0,0);
 };
 const nowH=()=>{const d=new Date();return d.getHours()+d.getMinutes()/60+d.getSeconds()/3600};
@@ -179,7 +198,7 @@ const drawPlus=()=>{const vw=innerWidth,vh=innerHeight,dpr=devicePixelRatio||1;p
 const togglePlus=()=>{plusOn=!plusOn;if(plusOn)drawPlus();pc.classList.toggle('on',plusOn);document.body.classList.toggle('plus-on',plusOn);homeText=plusOn?'silence is a material。':'back to the meadow。';home=performance.now();peak=0};
 addEventListener('keydown',e=>{if(e.key==='+')togglePlus();else if(e.key==='Escape'&&plusOn)togglePlus()});
 pc.addEventListener('click',togglePlus);
-let T=0,tick=0,skip=0;const light2=matchMedia('(pointer: coarse)').matches; // phones: paint every other beat when nothing moves, the wind does not mind
+let T=0,tick=0,skip=0,BLOOM=0;addEventListener('al:gust',()=>{GUST=2.6});const light2=matchMedia('(pointer: coarse)').matches; // phones: paint every other beat when nothing moves, the wind does not mind
 setInterval(()=>{
   if(document.hidden)return;
   if(!still)T+=.067;
@@ -193,8 +212,13 @@ setInterval(()=>{
   else if(peak>1){home=performance.now();peak=0;homeText=NIGHT>.45?'the kids are still out playing。':'now + the silence。';say(homeText,1)}
   else if(home&&performance.now()-home<2600)say(homeText,1);
   else if(msg)say(msg.textContent,0);
-  const b=base(),t=(((b+off)%24)+24)%24;
-  if((PAGE||light2)&&!off&&!BLUE&&(skip++&1))return;
+  let b=base();
+  if(PAGE){const sh=document.documentElement.scrollHeight-innerHeight,pr=sh>0?Math.min(1,Math.max(0,scrollY/sh)):0,e=pr*pr*(3-2*pr);
+    if(MOOD.hour!==undefined&&fixed===undefined){let dh=((+MOOD.hour-b)%24+36)%24-12;b=b+dh*e}
+    if(MOOD.blue!==undefined)BF=+MOOD.blue*Math.max(0,(pr-.15)/.85);BLOOM=e}
+  GUST*=.96;
+  const t=(((b+off)%24)+24)%24;
+  if((PAGE||light2)&&!off&&!BLUE&&GUST<.05&&(skip++&1))return;
   frame(t,T,b+off*.04,A);
   document.documentElement.classList.toggle('dark',NIGHT>.45);
   if(lan)lan.classList.toggle('lit',NIGHT>.45);
@@ -218,7 +242,7 @@ if(document.body.classList.contains('page')){
   // the phone: tap + it shakes + it says one of its lines
   document.querySelectorAll('.phone[data-say]').forEach(ph=>{const lines=ph.dataset.say.split('|'),scr=ph.querySelector('.scr');let last=-1;
     const go=()=>{ph.classList.remove('shake');void ph.offsetWidth;if(!calm)ph.classList.add('shake');try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}
-      scr.style.opacity=0;setTimeout(()=>{let i;do i=Math.random()*lines.length|0;while(i===last&&lines.length>1);last=i;scr.innerHTML=lines[i].replace(/\//g,'<br>');scr.style.opacity=1},200)};
+      dispatchEvent(new Event('al:gust'));scr.style.opacity=0;setTimeout(()=>{let i;do i=Math.random()*lines.length|0;while(i===last&&lines.length>1);last=i;scr.innerHTML=lines[i].replace(/\//g,'<br>');scr.style.opacity=1},200)};
     ph.addEventListener('click',go);ph.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
   // a clock that counts from a day: <b data-since="2024-01-01">
   const since=[...document.querySelectorAll('[data-since]')];if(since.length){const up=()=>since.forEach(el=>{let s=(Date.now()-new Date(el.dataset.since).getTime())/1000|0;const d=s/86400|0;s-=d*86400;const h=s/3600|0;s-=h*3600;el.textContent=`${d}d ${h}h ${s/60|0}m ${s%60}s`});up();setInterval(up,1000)}
