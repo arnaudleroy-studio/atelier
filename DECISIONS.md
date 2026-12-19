@@ -45,6 +45,17 @@
             + the future will be。" + back "now + the silence。" + back at night
             "the kids are still out playing。" + door "you insist? + the old studio。"
 
+2026-12-19  the project pages get their personality back: the old sheets'
+            pieces (terminals + counters + the graph table + diagrams + the
+            oracle phone + swatches + uptime + the terminated stamp + night
+            whispers) redrawn for the meadow as one small vocabulary in
+            meadow.css. same words as v2 + nothing invented.
+2026-12-19  the meadow gets something of our own: a small red torii in the
+            field (drawn in code, not from the pack). walking through it opens
+            the + world, so phones can reach it. long press = x-ray on phones.
+2026-12-19  the meadow follows the seasons of the real calendar, like the
+            light follows the clock. subtle: particles + tints, never a new
+            picture.
 2026-12-19  every page is written on the meadow + on the right, so the name
             keeps its sky (a.l. tested both: on the meadow vs a band above
             paper + chose on the meadow). things arrive as you scroll. the

@@ -55,7 +55,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap">
-    <link rel="stylesheet" href="/meadow.css?v=6b89fa9f">
+    <link rel="stylesheet" href="/meadow.css?v=316371f3">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -107,26 +107,57 @@
 <div class="stage" id="stage"><canvas id="c" width="576" height="324" aria-hidden="true"></canvas><div id="veil"></div><canvas id="plus" aria-hidden="true"></canvas></div>
 <nav class="top" aria-label="main"><a class="home" href="/">arnaud leroy</a><a href="/projects.html" aria-current="page">projects</a><a href="/journal.html">journal</a><a href="/studio.html">studio</a><a href="/blog/">blog</a><a href="/contact.html">contact</a></nav>
 <main id="main">
+<style>.status .never::before{content:"× ";color:#ffb39a}.status .never{opacity:.6;text-decoration:line-through}.status .off::before{content:"□ ";color:#ffb39a}.status .off{color:#ffb39a;border-color:#ffb39a}</style>
 <a class="up" href="/projects.html">◂ projects</a>
 <span class="stamp">10 <span class="pl">+</span> quest terminated <span class="pl">+</span> 2026</span>
 <h1 class="big">coffeetrove</h1>
-<p>you land in a new city <span class="pl">+</span> you want good coffee <span class="pl">+</span> every map gives you the same compressed stars <span class="pl">+</span> eighty percent of places sit between 3.8 and 4.5 <span class="pl">+</span> the number says nothing<br>
-<br>
-<strong>coffeetrove</strong> scored cafes on what can be known <span class="pl">+</span> not on who shouted loudest <span class="pl">+</span> structured data about the place itself <span class="pl">+</span> turned into one honest number</p>
-<figure><img src="/work/coffeetrove/cover.jpg" alt="the coffeetrove cover + a steaming cup on pink + the last picture of the site" loading="lazy"><figcaption>fig 01 <span class="pl">+</span> the last cover</figcaption></figure>
+<p class="meta"><span><b>platform :</b> the golden pages of coffee</span><span><b>engine :</b> golden drop score</span><span><b>status :</b> quest terminated</span></p>
+<p>you land in a new city <span class="pl">+</span> you want good coffee <span class="pl">+</span> every map gives you the same compressed stars <span class="pl">+</span> eighty percent of places sit between 3.8 and 4.5 <span class="pl">+</span> the number says nothing</p>
+<p><strong>coffeetrove</strong> scored cafes on what can be known <span class="pl">+</span> not on who shouted loudest <span class="pl">+</span> structured data about the place itself <span class="pl">+</span> turned into one honest number</p>
+<figure><img src="/work/coffeetrove/cover.jpg" alt="the coffeetrove cover + a steaming cup on pink + the last picture of the site" width="1200" height="630" loading="lazy"><figcaption>fig 01 <span class="pl">+</span> the last cover</figcaption></figure>
+<span class="ended">quest terminated</span>
 <p>the site went dark in late 2026 <span class="pl">+</span> the servers were switched off <span class="pl">+</span> the map <span class="pl">+</span> the guides and the score are no longer online</p>
 <p>this page stays as the record <span class="pl">+</span> what the golden drop was <span class="pl">+</span> and why it was built</p>
-<h3>the chain problem</h3>
-<p>an airport chain has perfect data <span class="pl">+</span> a beloved roaster has none <span class="pl">+</span> global chains <span class="pl">+</span> local chains <span class="pl">+</span> independents are classified apart <span class="pl">+</span> the small ones get the bonus</p>
-<h3>fair to the silent</h3>
-<p>a tokyo cafe may have perfect data <span class="pl">+</span> a lisbon cafe only a pin on openstreetmap <span class="pl">+</span> absence is never punished <span class="pl">+</span> scores rise as the data arrives</p>
-<h3>values as math</h3>
-<p>every weight is a belief <span class="pl">+</span> transparency is trusted <span class="pl">+</span> small samples are not <span class="pl">+</span> a score that is honest about what it measures</p>
+<div class="term"><span class="ln dim">&gt; golden_drop.score(cafe)</span><br><br><span class="ln">data completeness .... up to 55 pts</span><br><span class="ln">business signals ..... hours + site + photos + specialty</span><br><span class="ln">independent bonus .... +10 pts</span><br><span class="ln">missing data ......... 0 pts + never negative</span><br><br><span class="ln">range ................ 0 + 100</span><span class="cur"></span></div>
+<h3>anatomy of a score</h3>
+<div class="bars">
+<div><span>completeness</span><i style="--v:55%"></i><span>55</span></div>
+<div><span>signals</span><i style="--v:35%"></i><span></span></div>
+<div><span>indie</span><i style="--v:10%"></i><span>+10</span></div>
+</div>
+<p class="note">0 <span class="pl">+</span> additive <span class="pl">+</span> you earn what is present <span class="pl">+</span> 100</p>
+<h3>tier ladder</h3>
+<div class="stack">
+<div><code>t1</code><b>legendary</b><span>the pilgrimage</span></div>
+<div><code>t2</code><b>exceptional</b><span>worth the detour</span></div>
+<div><code>t3</code><b>notable</b><span>a good stop</span></div>
+<div><code>t4</code><b>common</b><span>we know little yet</span></div>
+</div>
+<div class="cards">
+<div data-n="01"><h4>the chain problem</h4><p>an airport chain has perfect data <span class="pl">+</span> a beloved roaster has none <span class="pl">+</span> global chains <span class="pl">+</span> local chains <span class="pl">+</span> independents classified apart <span class="pl">+</span> the small ones get the bonus</p></div>
+<div data-n="02"><h4>fair to the silent</h4><p>a tokyo cafe may have perfect data <span class="pl">+</span> a lisbon cafe only a pin on openstreetmap <span class="pl">+</span> absence is never punished <span class="pl">+</span> scores rise as the data arrives</p></div>
+<div data-n="03"><h4>values as math</h4><p>every weight is a belief <span class="pl">+</span> transparency is trusted <span class="pl">+</span> small samples are not <span class="pl">+</span> a score honest about what it measures</p></div>
+</div>
+<div class="count">
+<div><b><span data-to="440">440</span>k+</b><small>cafes scored</small></div>
+<div><b>0+100</b><small>score range</small></div>
+<div><b data-to="4">4</b><small>tiers</small></div>
+<div><b>svg</b><small>embeddable badge</small></div>
+</div>
+<div class="ink">
 <h3>the quiet cup</h3>
-<p>a good cafe is a study in silence + a counter + a machine + someone who cares + coffeetrove removes the review noise so that place can be found</p>
+<p>a good cafe is a study in silence <span class="pl">+</span> a counter <span class="pl">+</span> a machine <span class="pl">+</span> someone who cares <span class="pl">+</span> coffeetrove removed the review noise so that place could be found</p>
+</div>
+<div class="status"><span class="done">scoring engine</span><span class="done">world map</span><span class="done">brewing knowledge</span><span class="never">city guides</span><span class="off">switched off</span></div>
+<p class="note"><s>coffeetrove.com</s> <span class="pl">+</span> signal lost <span class="pl">+</span> <a href="/blog/coffeetrove-golden-drop-scoring.html">read how the score was designed</a></p>
+<p class="night-only note">[ brewing at 93 degrees <span class="pl">+</span> always ]</p>
+<i class="wh">crema_detected</i>
+<i class="wh">the best cup has no reviews</i>
+<i class="wh">independent + always</i>
+<i class="wh">[ the nearest cup is yours to find now ]</i>
 <nav class="trail" aria-label="more projects"><a href="/project-benchgecko.html">◂ 11 <span class="pl">+</span> benchgecko</a><a href="/projects.html">all</a><a href="/project-facil.html">09 <span class="pl">+</span> facil.guide ▸</a></nav>
 </main>
-<script src="/meadow.js?v=d1ff27c3" defer></script>
+<script src="/meadow.js?v=ea89a9d8" defer></script>
 </body>
 </html>
 

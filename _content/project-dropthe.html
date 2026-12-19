@@ -1,23 +1,73 @@
 <a class="up" href="/projects.html">◂ projects</a>
 <span class="stamp">08 <span class="pl">+</span> live <span class="pl">+</span> 2026</span>
-<h1 class="big">dropthe</h1>
-<p>the internet is drowning in noise <span class="pl">+</span> opinions dressed as facts <span class="pl">+</span> content farms optimized for engagement over truth <span class="pl">+</span> algorithms that feed outrage because outrage converts<br>
-<br>
-<strong>dropthe</strong> is the antidote <span class="pl">+</span> a data utility built on one principle <span class="pl">+</span> verified information presented without spin <span class="pl">+</span> tables over takes <span class="pl">+</span> numbers over narratives<br>
-<br>
-we are not a blog <span class="pl">+</span> we are not a magazine <span class="pl">+</span> we are a <strong>signal amplifier</strong> in a world of noise<br>
-<br>
-ai <span class="pl">+</span> technology <span class="pl">+</span> money <span class="pl">+</span> society <span class="pl">+</span> and the numbers underneath</p>
-<h3>the living url</h3>
-<p>traditional media creates new urls for every update <span class="pl">+</span> fragmenting authority across thousands of dead pages <span class="pl">+</span> we maintain permanent urls that evolve <span class="pl">+</span> one source of truth that compounds over time</p>
-<h3>brutalist utility</h3>
-<p>we reject the friendly saas aesthetic <span class="pl">+</span> no rounded corners <span class="pl">+</span> no gradient buttons <span class="pl">+</span> information density without clutter <span class="pl">+</span> inspired by bloomberg terminals and swiss design</p>
-<h3>monospace truth</h3>
-<p>data is displayed in monospace <span class="pl">+</span> the typography of terminals and ledgers <span class="pl">+</span> it signals raw information <span class="pl">+</span> no marketing <span class="pl">+</span> no spin <span class="pl">+</span> just verified facts</p>
-<h3>the automation engine</h3>
-<p>beneath the surface <span class="pl">+</span> pipelines collect <span class="pl">+</span> verify <span class="pl">+</span> and publish data at scale <span class="pl">+</span> humans curate <span class="pl">+</span> machines execute <span class="pl">+</span> the system never sleeps</p>
+<h1 class="big">dropthe_</h1>
+<p class="meta"><span><b>platform :</b> data utility network</span><span><b>stack :</b> <span class="rd">next.js</span> + <span class="rd">postgres</span> + <span class="rd">automation</span></span><span><b>status :</b> <span class="live">live</span></span></p>
+<p>the internet is drowning in noise <span class="pl">+</span> opinions dressed as facts <span class="pl">+</span> content farms optimized for engagement over truth <span class="pl">+</span> algorithms that feed outrage because outrage converts</p>
+<p><strong>dropthe</strong> is the antidote <span class="pl">+</span> a data utility built on one principle <span class="pl">+</span> verified information presented without spin <span class="pl">+</span> tables over takes <span class="pl">+</span> numbers over narratives</p>
+<p>we are not a blog <span class="pl">+</span> we are not a magazine <span class="pl">+</span> we are a <strong>signal amplifier</strong> in a world of noise</p>
+<div class="term"><span class="ln dim">&gt; system.philosophy</span><br><br><span class="ln">drop the noise。</span><br><span class="ln">keep the data。</span><span class="cur"></span></div>
+<h3>vertical architecture</h3>
+<div class="bars">
+<div><span>ai</span><i style="--v:96%"></i><span></span></div>
+<div><span>models</span><i style="--v:88%"></i><span></span></div>
+<div><span>creative ai</span><i style="--v:64%"></i><span></span></div>
+<div><span>compute</span><i style="--v:72%"></i><span></span></div>
+<div><span>money</span><i style="--v:80%"></i><span></span></div>
+<div><span>society</span><i style="--v:58%"></i><span></span></div>
+<div><span>data</span><i style="--v:100%"></i><span></span></div>
+</div>
+<p class="note">each vertical runs as its own stream <span class="pl">+</span> one authority above them</p>
+<div class="cards">
+<div data-n="01"><h4>the living url</h4><p>media makes a new url for every update <span class="pl">+</span> authority scattered across dead pages <span class="pl">+</span> we keep permanent urls that evolve <span class="pl">+</span> one source of truth that compounds</p></div>
+<div data-n="02"><h4>brutalist utility</h4><p>no rounded corners <span class="pl">+</span> no gradient buttons <span class="pl">+</span> density without clutter <span class="pl">+</span> bloomberg terminals and swiss design</p></div>
+<div data-n="03"><h4>monospace truth</h4><p>the typography of terminals and ledgers <span class="pl">+</span> it signals raw information <span class="pl">+</span> no spin <span class="pl">+</span> just verified facts</p></div>
+<div data-n="04"><h4>the automation engine</h4><p>beneath the surface <span class="pl">+</span> <span class="rd">pipelines</span> collect <span class="pl">+</span> verify <span class="pl">+</span> publish <span class="pl">+</span> humans curate <span class="pl">+</span> machines execute <span class="pl">+</span> the system never sleeps</p></div>
+</div>
+<h3>sample output + the graph</h3>
+<div class="rows">
+<div class="hd"><span>entity</span><span>link</span><span>target</span><span>status</span></div>
+<div><span>christopher nolan</span><span>directed</span><span>inception</span><span class="ok">verified</span></div>
+<div><span>inception</span><span>directed_by</span><span>christopher nolan</span><span class="ok">inferred</span></div>
+<div><span>the dark knight</span><span>produced_by</span><span>warner bros</span><span class="ok">verified</span></div>
+<div><span>christian bale</span><span>acted_in</span><span>the dark knight</span><span class="ok">verified</span></div>
+</div>
+<p class="note">every link is stored in both directions <span class="pl">+</span> <a href="/blog/building-dropthe-knowledge-graph.html">how the graph was built</a></p>
+<h3>system topology</h3>
+<pre class="diagram">┌──────────────────────────────────────────┐
+│               data sources               │
+│   [ apis ]   [ scrapers ]   [ ai read ]  │
+└─────┬─────────────┬──────────────┬───────┘
+      ▼             ▼              ▼
+┌──────────────────────────────────────────┐
+│             processing layer             │
+│       verify + normalize + structure     │
+└────────────────────┬─────────────────────┘
+                     ▼
+┌──────────────────────────────────────────┐
+│              publish engine              │
+│        [ automated ] [ monitored ]       │
+└────────────────────┬─────────────────────┘
+                     ▼
+          ┌─────────────────────┐
+          │    dropthe.org/*    │
+          │   [ living pages ]  │
+          └─────────────────────┘</pre>
+<div class="count">
+<div><b data-to="1.8" data-dec="1">1.8</b><small>million entities</small></div>
+<div><b data-to="2.9" data-dec="1">2.9</b><small>million links</small></div>
+<div><b>&lt;50ms</b><small>graph queries</small></div>
+</div>
+<p class="note">graph snapshot <span class="pl">+</span> march 2026</p>
+<div class="ink">
 <h3>the paradox</h3>
-<p>at arnaud leroy studio + we preach silence as a material + the beauty of negative space + the power of restraint<br>
-<br>
-dropthe is the inverse + it is signal + density + information as weapon against noise + both philosophies serve the same master + clarity</p>
-<p><a class="ext" href="https://dropthe.org" rel="noopener">dropthe.org ↗</a></p>
+<p>at arnaud leroy studio <span class="pl">+</span> we preach silence as a material <span class="pl">+</span> the beauty of negative space <span class="pl">+</span> the power of restraint</p>
+<p>dropthe is the inverse <span class="pl">+</span> it is signal <span class="pl">+</span> density <span class="pl">+</span> information as weapon against noise <span class="pl">+</span> both serve the same master <span class="pl">+</span> clarity</p>
+</div>
+<div class="status"><span class="done">infrastructure</span><span class="done">design system</span><span class="done">automation</span><span class="done">public launch</span><span class="wip">content pipeline</span></div>
+<p><a class="cta" href="https://dropthe.org" rel="noopener">dropthe.org ↗</a></p>
+<p class="night-only note">[ live <span class="pl">+</span> data over drama ]</p>
+<i class="wh">noise_is_the_enemy</i>
+<i class="wh">data_is_the_weapon</i>
+<i class="wh">we see everything</i>
+<i class="wh">the algorithm watches back</i>
+<a class="wh" href="https://dropthe.org" rel="noopener">[ enter the void ]</a>

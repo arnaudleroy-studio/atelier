@@ -19,6 +19,8 @@
 //
 ////////////////////////////////////////////////////////////////////////////////
 */
+// the signal sensor: goatcounter + no cookies + no banner + only on the real site
+if(location.hostname==='arnaudleroy.com'){const s=document.createElement('script');s.async=true;s.dataset.goatcounter='https://arnaudleroy.goatcounter.com/count';s.src='//gc.zgo.at/count.js';document.head.appendChild(s)}
 {
 const W=576,H=324,N=W*H;
 // the homepage is the meadow alone + every other page is written on it (body.page)
@@ -36,11 +38,14 @@ let NIGHT=0,BLUE=false,ready=false,name=null,img,sky,cl,gr,tr,bd,fuji,skyRank={}
 let fontOk=false;const nameAt=(nx,ny)=>{if(!fontOk||PAGE)return;const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.font='8px Silkscreen, monospace';x.textBaseline='top';x.fillStyle='#000';x.fillText('ARNAUD LEROY',nx,ny);const d=x.getImageData(0,0,W,H).data,m=new Uint8Array(N);for(let p=0;p<N;p++)if(d[p*4+3]>110)m[p]=1;for(let p=0;p<N;p++)if(m[p]===1&&p+W+1<N&&!m[p+W+1])m[p+W+1]=2;name=m};
 // where the visible part of the picture starts, so the name sits in the corner on any screen
 const nav=document.getElementById('nav');let NX=14,NY=16;
-const layout=()=>{const vw=innerWidth,vh=innerHeight,sc=Math.max(vw/W,vh/H),ox=(vw-W*sc)*.22,oy=(vh-H*sc)*.6;if(PAGE){SC=sc;OX=ox;OY=oy;return}NX=Math.round(-ox/sc+14);NY=Math.round(-oy/sc+16);nameAt(NX,NY);nav.style.left=(ox+NX*sc)+'px';nav.style.top=(oy+(NY+12)*sc)+'px';nav.style.fontSize=Math.max(10,Math.min(15,4.2*sc))+'px';const gv=document.getElementById('grave');gv.style.left=(ox+449*sc)+'px';gv.style.top=(oy+263*sc)+'px';gv.style.width=(13*sc)+'px';gv.style.height=(14*sc)+'px';const ln=document.getElementById('lantern');ln.style.left=(ox+140*sc)+'px';ln.style.top=(oy+262*sc)+'px';ln.style.width=(26*sc)+'px';ln.style.height=(20*sc)+'px';SC=sc;OX=ox;OY=oy};let SC=1,OX=0,OY=0;
+const layout=()=>{const vw=innerWidth,vh=innerHeight,sc=Math.max(vw/W,vh/H),ox=(vw-W*sc)*.22,oy=(vh-H*sc)*.6;if(PAGE){SC=sc;OX=ox;OY=oy;return}NX=Math.round(-ox/sc+14);NY=Math.round(-oy/sc+16);nameAt(NX,NY);nav.style.left=(ox+NX*sc)+'px';nav.style.top=(oy+(NY+12)*sc)+'px';nav.style.fontSize=Math.max(10,Math.min(15,4.2*sc))+'px';const gv=document.getElementById('grave');gv.style.left=(ox+449*sc)+'px';gv.style.top=(oy+263*sc)+'px';gv.style.width=(13*sc)+'px';gv.style.height=(14*sc)+'px';const ti=document.getElementById('torii');if(ti){ti.style.left=(ox+194*sc)+'px';ti.style.top=(oy+244*sc)+'px';ti.style.width=(23*sc)+'px';ti.style.height=(20*sc)+'px'}const ln=document.getElementById('lantern');ln.style.left=(ox+140*sc)+'px';ln.style.top=(oy+262*sc)+'px';ln.style.width=(26*sc)+'px';ln.style.height=(20*sc)+'px';SC=sc;OX=ox;OY=oy};let SC=1,OX=0,OY=0;
 addEventListener('resize',layout);
 const fontsIn=()=>{fontOk=true;layout()};
 if(document.fonts){document.fonts.load('8px Silkscreen').then(fontsIn,fontsIn);document.fonts.ready.then(fontsIn);document.fonts.addEventListener('loadingdone',fontsIn)}else fontsIn();
 addEventListener('load',()=>setTimeout(layout,60));layout();
+// the last frame of the previous page waits in the sky until the new one is painted
+try{const last=sessionStorage.getItem('al:meadow');if(last)cv.style.background=`url(${last}) 22% 60%/cover`}catch(e){}
+addEventListener('pagehide',()=>{try{if(ready)sessionStorage.setItem('al:meadow',cv.toDataURL())}catch(e){}});
 Promise.all(['sky','clouds','ground','trees','bird'].map(n=>load('/meadow/'+n+'.png'))).then(([a,b,c,d,e])=>{
   sky=read(a);cl=read(b);gr=read(c);tr=read(d);bd=read(e);
   // sky bands ranked by the mean row they sit on
@@ -57,10 +62,19 @@ Promise.all(['sky','clouds','ground','trees','bird'].map(n=>load('/meadow/'+n+'.
   const GX=452,GY=266,stone=['..XXX..','.XXXXX.','XXXXXXX','XXXXXXX','XXXXXXX','XXXXXXX','XXXXXXX','XXXXXXX','XXXXXXX'];
   stone.forEach((row,j)=>[...row].forEach((c,k)=>{if(c!=='X')return;const p=(GY+j)*W+GX+k;tr[p*4+3]=255;const ring=(k===3&&j>=2&&j<=6)||(j===4&&k>=1&&k<=5);const v=ring?[88,96,104]:k<2?[196,200,204]:k>4?[128,134,142]:[164,170,176];tr[p*4]=v[0];tr[p*4+1]=v[1];tr[p*4+2]=v[2];sway[p]=0}));
   for(let k=-1;k<8;k++){const p=(GY+9)*W+GX+k;tr[p*4+3]=255;tr[p*4]=58;tr[p*4+1]=110;tr[p*4+2]=62;sway[p]=0}
+  // the gate: a small red torii in the middle of the field + our own + pass through it and the meadow becomes +
+  const TX=196,TY=246,torii=['K.................K','KKKKKKKKKKKKKKKKKKK','.RRRRRRRRRRRRRRRRR.','....PQ...C...PQ....','..RRRRRRRRRRRRRRR..','....PQ.......PQ....','....PQ.......PQ....','....PQ.......PQ....','....PQ.......PQ....','....PQ.......PQ....','....PQ.......PQ....','....PQ.......PQ....','....PQ.......PQ....','....PQ.......PQ....','....PQ.......PQ....','...BBBB.....BBBB...'];
+  const TC={K:[44,34,38],R:[206,66,48],P:[222,84,58],Q:[158,42,34],C:[44,34,38],B:[36,30,32]};
+  torii.forEach((row,j)=>[...row].forEach((c,k)=>{const v=TC[c];if(!v)return;const p=(TY+j)*W+TX+k;tr[p*4]=v[0];tr[p*4+1]=v[1];tr[p*4+2]=v[2];tr[p*4+3]=255;sway[p]=0}));
   for(let i=0;i<70;i++)stars.push([rnd()*W|0,rnd()*190|0,rnd()*6.28]);
   for(let i=0;i<16;i++)flies.push([rnd()*W,250+rnd()*70,rnd()*6.28,.15+rnd()*.25]);
   img=g.createImageData(W,H);ready=true;
 });
+// the season follows the real calendar like the light follows the clock
+//   winter: snow falls + spring: the trees blush + petals fly + summer: fireflies + autumn: the leaves turn + fall
+const SEASON=(()=>{const f=['winter','spring','summer','autumn'].find(k=>location.hash.includes(k));if(f)return f;const d=new Date(),m=d.getMonth(),day=d.getDate();
+  if(m===11||m<=1)return 'winter';if((m===2&&day>=20)||m===3)return 'spring';if(m===9||m===10)return 'autumn';return 'summer'})();
+const fall=[];{const n={winter:90,spring:34,autumn:26}[SEASON]||0;for(let i=0;i<n;i++)fall.push([rnd()*W,rnd()*H,.35+rnd()*.65,rnd()*6.28])}
 const K=[
 {h:0,top:'#03081c',mid:'#0a1838',hor:'#1a2f5a',tint:'#0a1640',ta:.55,br:.42,n:1,sun:'#eef0e6',rim:'#5a6fa8',rimA:.12},
 {h:5,top:'#0b1a44',mid:'#2f3f7a',hor:'#b07a90',tint:'#2a2a66',ta:.38,br:.6,n:.7,sun:'#eef0e6',rim:'#d88aa0',rimA:.25},
@@ -77,8 +91,8 @@ const frame=(t,T,tc,A)=>{
   if(!ready)return;
   const L=light(t),d=img.data;NIGHT=L.n;
   const grad=v=>v<.5?mix(L.top,L.mid,v/.5):mix(L.mid,L.hor,(v-.5)/.5);
-  const memo=new Map(),shade=(r,gg,b,k)=>{const key=k+(r<<16|gg<<8|b);let o=memo.get(key);if(o)return o;const c=[r,gg,b];
-    if(k===1){o=mix(c,L.tint,L.ta);o=mul(o,L.br);o=mix(o,L.rim,L.rimA*Math.max(0,lum(c)-.45)*1.8);o=mix(o,L.hor,.12)}else{o=mul(mix(c,L.tint,L.ta),L.br)}
+  const memo=new Map(),shade=(r,gg,b,k)=>{const key=k*16777216+(r<<16|gg<<8|b);let o=memo.get(key);if(o)return o;const c=[r,gg,b];
+    if(k===1){o=mix(c,L.tint,L.ta);o=mul(o,L.br);o=mix(o,L.rim,L.rimA*Math.max(0,lum(c)-.45)*1.8);o=mix(o,L.hor,.12)}else{let cc=c;if(k===5){const v=lum(c);cc=mix(c,v>.42?[246,190,84]:v>.3?[226,122,50]:[168,62,40],.72)}else if(SEASON==='winter'&&(k===2||k===3)&&gg>r&&gg>b){cc=mix(c,[170,186,190],.1)}o=mul(mix(cc,L.tint,L.ta),L.br)}
     memo.set(key,o);return o};
   const up=t>=6&&t<18.5,p=up?(t-6)/12.5:((t-18.5+24)%24)/11.5,sx=60+p*456,sy=200-Math.sin(Math.PI*p)*150,R=up?11:8;
   const drift=((Math.floor((tc-12)*3600*.35)%W)+W)%W; // the clouds follow the real clock: one pixel every ~3 s, a lap in ~27 min, noon = the original picture
@@ -93,7 +107,9 @@ const frame=(t,T,tc,A)=>{
         if(x-dx>=0&&x-dx<W&&tr[q*4+3]){let r=tr[q*4],gg=tr[q*4+1],b=tr[q*4+2];
           // leaves turning: a few catch the light as the gust passes
           if(sway[q]>.3&&w>.9&&hash(q+((T*2)|0))>.93){r=Math.min(255,r+28);gg=Math.min(255,gg+30);b=Math.min(255,b+14)}
-          o=shade(r,gg,b,2)}}
+          // the season on the trees (not on the tall grass in front)
+          let kk=2;if(y<272&&gg>r+12&&gg>b){if(SEASON==='autumn')kk=5;else if(SEASON==='spring'&&sway[q]>.4&&hash((((q%W)>>1)+((q/W|0)>>1)*300)*7+3)>.74){const v=lum([r,gg,b]);r=v>.3?248:226;gg=v>.3?196:156;b=v>.3?212:182}}
+          o=shade(r,gg,b,kk)}}
       if(!o&&gr[i*4+3]){const dx=Math.round(w*rowAmp*(((x+y*7)%5)/4*.5+.5));q=x-dx>=0&&x-dx<W?i-dx:i;if(!gr[q*4+3])q=i;o=shade(gr[q*4],gr[q*4+1],gr[q*4+2],3)}
       if(!o&&bd[i*4+3]&&L.n<.5)o=shade(bd[i*4],bd[i*4+1],bd[i*4+2],4);
       if(!o){const cx=(x+drift)%W,c=y*W+cx;if(cl[c*4+3])o=shade(cl[c*4],cl[c*4+1],cl[c*4+2],1)}
@@ -107,6 +123,11 @@ const frame=(t,T,tc,A)=>{
     }
   }
   if(L.n>.05)for(const f of flies){const x=(f[0]+Math.sin(T*.13+f[2])*6)|0,y=(f[1]+Math.cos(T*.11+f[2])*3)|0,a=L.n*Math.max(0,Math.sin(T*f[3]+f[2]));if(x<0||x>=W||y<0||y>=H)continue;const i=y*W+x;d[i*4]+=(230-d[i*4])*a;d[i*4+1]+=(255-d[i*4+1])*a;d[i*4+2]+=(150-d[i*4+2])*a}
+  // the season in the air: snow + petals + leaves, carried by the same wind
+  if(fall.length){const col=SEASON==='winter'?[250,252,255]:SEASON==='spring'?[250,200,214]:[226,128,52],k=SEASON==='winter'?7:SEASON==='spring'?9:11;
+    for(const f of fall){const y=((f[1]+T*f[2]*k)%(H+8)+H+8)%(H+8)-4,x=((f[0]+T*f[2]*(k*.9)+wind(f[0],T)*6+Math.sin(T*1.3+f[3])*4)%W+W)%W;
+      const xi=x|0,yi=y|0;if(yi<0||yi>=H)continue;const big=SEASON!=='winter'||f[2]>.7;const a=SEASON==='winter'?.9:Math.min(1,.55+L.br*.45);
+      for(let e=0;e<(big?2:1);e++){const p=(yi*W+Math.min(W-1,xi+e))*4,c2=mul(col,Math.max(SEASON==='winter'?.8:.5,L.br));d[p]+=(c2[0]-d[p])*a;d[p+1]+=(c2[1]-d[p+1])*a;d[p+2]+=(c2[2]-d[p+2])*a}}}
   // the watery ripple while time is bent
   if(A>.4){const src=new Uint8ClampedArray(d);for(let y=0;y<H;y++){const dx=Math.round(A*Math.sin(y*.11+T*4)+A*.4*Math.sin(y*.031-T*2.3));if(!dx)continue;for(let x=0;x<W;x++){const sx2=Math.min(W-1,Math.max(0,x-dx)),a=(y*W+x)*4,b=(y*W+sx2)*4;d[a]=src[b];d[a+1]=src[b+1];d[a+2]=src[b+2]}}}
   // x-ray [ alt ]: the meadow as its own blueprint + navy paper + cream lines where the picture changes
@@ -116,7 +137,7 @@ const frame=(t,T,tc,A)=>{
   g.putImageData(img,0,0);
 };
 const nowH=()=>{const d=new Date();return d.getHours()+d.getMinutes()/60+d.getSeconds()/3600};
-const named={morning:7.5,day:12,dusk:18.6,night:22},fixed=named[location.hash.slice(1)];
+const tags=location.hash.slice(1).split('+'),named={morning:7.5,day:12,dusk:18.6,night:22},fixed=tags.map(k=>named[k]).find(v=>v!==undefined);
 const base=()=>fixed??nowH();
 // the coil: scrolling pulls the hour away from now, harder the further it goes, then springs back
 const msg=document.getElementById('msg'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -132,7 +153,15 @@ const lan=document.getElementById('lantern');
 if(!PAGE){msg.addEventListener('click',()=>{if(msg.classList.contains('door'))leave('then come in。','/archive/2026/')});
 document.getElementById('grave').addEventListener('click',e=>{e.preventDefault();leave('the old studio + rests here。','/archive/2026/')});
 // the lantern: at night + kids are playing under the small tree + follow them
-lan.addEventListener('click',e=>{e.preventDefault();leave('the kids are playing a game。','/game.html')})}
+lan.addEventListener('click',e=>{e.preventDefault();leave('the kids are playing a game。','/game.html')});
+// the torii: walk through the gate + the other side is the + world (no keyboard needed, so phones can go too)
+const ti=document.getElementById('torii');if(ti)ti.addEventListener('click',e=>{e.preventDefault();togglePlus();homeText='through the gate + silence is a material。'});
+// a long press on the meadow = the x-ray, for hands without an alt key
+let lp=null,lx=0,ly=0;const st2=document.getElementById('stage');
+st2.addEventListener('touchstart',e=>{lx=e.touches[0].clientX;ly=e.touches[0].clientY;clearTimeout(lp);lp=setTimeout(()=>{BLUE=true;homeText='x-ray + five drawings + one wind。';home=performance.now();peak=0},650)},{passive:true});
+st2.addEventListener('touchmove',e=>{const t=e.touches[0];if(Math.hypot(t.clientX-lx,t.clientY-ly)>10)clearTimeout(lp)},{passive:true});
+['touchend','touchcancel'].forEach(n=>st2.addEventListener(n,()=>{clearTimeout(lp);BLUE=false}));
+st2.addEventListener('contextmenu',e=>{if(BLUE)e.preventDefault()})}
 // type play + the old door to the game still opens
 let keys='';addEventListener('keydown',e=>{if(e.key.length!==1)return;keys=(keys+e.key.toLowerCase()).slice(-4);if(keys==='play')leave('system evasion。','/game.html')});
 // hold alt + the x-ray: the meadow shows its drawing
@@ -150,8 +179,9 @@ const drawPlus=()=>{const vw=innerWidth,vh=innerHeight,dpr=devicePixelRatio||1;p
 const togglePlus=()=>{plusOn=!plusOn;if(plusOn)drawPlus();pc.classList.toggle('on',plusOn);document.body.classList.toggle('plus-on',plusOn);homeText=plusOn?'silence is a material。':'back to the meadow。';home=performance.now();peak=0};
 addEventListener('keydown',e=>{if(e.key==='+')togglePlus();else if(e.key==='Escape'&&plusOn)togglePlus()});
 pc.addEventListener('click',togglePlus);
-let T=0,tick=0;
+let T=0,tick=0,skip=0;const light2=matchMedia('(pointer: coarse)').matches; // phones: paint every other beat when nothing moves, the wind does not mind
 setInterval(()=>{
+  if(document.hidden)return;
   if(!still)T+=.067;
   if(performance.now()-lastIn>220){vel+=-off*.035;vel*=.88;off+=vel;if(Math.abs(off)<.003&&Math.abs(vel)<.002){off=0;vel=0}}
   const speed=Math.abs(off-prev);prev=off;
@@ -164,7 +194,9 @@ setInterval(()=>{
   else if(home&&performance.now()-home<2600)say(homeText,1);
   else if(msg)say(msg.textContent,0);
   const b=base(),t=(((b+off)%24)+24)%24;
+  if((PAGE||light2)&&!off&&!BLUE&&(skip++&1))return;
   frame(t,T,b+off*.04,A);
+  document.documentElement.classList.toggle('dark',NIGHT>.45);
   if(lan)lan.classList.toggle('lit',NIGHT>.45);
   if(plusOn&&(++tick&3)===0)drawPlus(); // the + world keeps breathing with the meadow
 },67);
@@ -173,9 +205,31 @@ setInterval(()=>{
 // [ 6 ] the pages: things arrive as you scroll + calm + never twice
 //   words rise + the + come a moment later (we add) + titles type themselves
 //   + states blink once like a game screen + pictures come into focus pixel by pixel
+// [ 7 ] the pieces: counters + terminals + the phone + the uptime + the whispers of the night
+if(document.body.classList.contains('page')){
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window);
+  const fmt=(v,d)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const countUp=b=>{const to=+b.dataset.to,d=+(b.dataset.dec||0);if(calm){b.textContent=fmt(to,d);return}let k=0;b.textContent='███';
+    setTimeout(()=>{const t=setInterval(()=>{k++;b.textContent=fmt(to*k/36,d);if(k>=36){b.textContent=fmt(to,d);clearInterval(t)}},34)},500)};
+  const typeLines=el=>{const ls=[...el.querySelectorAll('.ln')];ls.forEach((l,i)=>setTimeout(()=>l.classList.add('on'),calm?0:300+i*420))};
+  document.querySelectorAll('[data-to]').forEach(b=>{b.textContent='███'});
+  const watch=(sel,fn)=>document.querySelectorAll(sel).forEach(el=>{if(calm)return fn(el);const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){o.disconnect();fn(el)}}),{rootMargin:'0px 0px -10% 0px'});o.observe(el)});
+  watch('[data-to]',countUp);watch('.term',typeLines);
+  // the phone: tap + it shakes + it says one of its lines
+  document.querySelectorAll('.phone[data-say]').forEach(ph=>{const lines=ph.dataset.say.split('|'),scr=ph.querySelector('.scr');let last=-1;
+    const go=()=>{ph.classList.remove('shake');void ph.offsetWidth;if(!calm)ph.classList.add('shake');try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}
+      scr.style.opacity=0;setTimeout(()=>{let i;do i=Math.random()*lines.length|0;while(i===last&&lines.length>1);last=i;scr.innerHTML=lines[i].replace(/\//g,'<br>');scr.style.opacity=1},200)};
+    ph.addEventListener('click',go);ph.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+  // a clock that counts from a day: <b data-since="2024-01-01">
+  const since=[...document.querySelectorAll('[data-since]')];if(since.length){const up=()=>since.forEach(el=>{let s=(Date.now()-new Date(el.dataset.since).getTime())/1000|0;const d=s/86400|0;s-=d*86400;const h=s/3600|0;s-=h*3600;el.textContent=`${d}d ${h}h ${s/60|0}m ${s%60}s`});up();setInterval(up,1000)}
+  // the whispers: small words that wait in the grass + they only show after dark (the real hour)
+  const wh=[...document.querySelectorAll('main .wh')];if(wh.length){const place=()=>{const H2=document.documentElement.scrollHeight,mw=document.getElementById('main').getBoundingClientRect().left;
+    wh.forEach((w,i)=>{if(w.parentNode!==document.body)document.body.appendChild(w);w.style.top=Math.round(H2*(i+1)/(wh.length+1)+((i*53)%40)-20)+'px';w.style.left=Math.round(Math.max(18,mw*(.08+((i*37)%60)/100)))+'px'})};
+    addEventListener('load',place);addEventListener('resize',place);place()}
+}
 if(document.body.classList.contains('page')&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const main=document.getElementById('main');
-  const items=[...main.querySelectorAll(':scope > *, .q, li, figure, .entry > *')].filter(e=>!e.closest('.r'));
+  const items=[...main.querySelectorAll(':scope > *, .q, li, figure, .entry > *, .cards > *, .stack > div, .rows > div')].filter(e=>!e.closest('.r')&&!e.classList.contains('wh'));
   items.forEach(e=>e.classList.add('r'));
   document.documentElement.classList.add('reveal');
   const type=h=>{const t=h.textContent;if(!t.trim()||h.children.length)return;h.setAttribute('aria-label',t);h.textContent='';let i=0;const k=setInterval(()=>{h.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(k)},28)};

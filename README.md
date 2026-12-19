@@ -149,7 +149,13 @@ The system rewards curiosity. There is a hidden layer beneath the content.
     - [ + ] .............. the meadow turns into the plus world (esc to leave)
     - [ ALT ] ............ the meadow as its own blueprint
     - "play" ............. still opens the arcade
-    - #morning #day #dusk #night ... freeze the hour (for testing)
+    - The torii .......... a small red gate in the field + walk through + the + world (phones too)
+    - Long press ......... on a phone, hold the meadow + the x-ray (no alt key needed)
+    - The seasons ........ follow the real calendar: snow (dec-feb) + blossom + petals (late mar-apr)
+                           + fireflies (summer nights) + orange trees + falling leaves (oct-nov)
+    - Whispers ........... small words in the grass of each project + only after dark (real hour)
+    - The pieces ......... terminals type + counters resolve + the oracle phone shakes on tap
+    - #morning #day #dusk #night ... freeze the hour + add +winter +spring +summer +autumn (testing)
 
 * ADDING SECRETS:
   <div class="easter-egg">
