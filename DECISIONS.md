@@ -45,6 +45,14 @@
             + the future will be。" + back "now + the silence。" + back at night
             "the kids are still out playing。" + door "you insist? + the old studio。"
 
+2026-12-19  every page is written on the meadow + on the right, so the name
+            keeps its sky (a.l. tested both: on the meadow vs a band above
+            paper + chose on the meadow). things arrive as you scroll. the
+            words live in _content/ + _tools/meadow.py writes the pages.
+            the special pieces of the v2 sheets (live counters, the oracle
+            phone, diagrams) stay in /archive/2026/ + come back one by one
+            if a.l. misses them.
+
 2026-12-19  v2 (sheets + worlds homepage) frozen at /archive/2026/. it rests
             as a grave in the meadow + "you insist?" at the deepest past.
             the + key and [ alt ] x-ray live on in the meadow.
@@ -177,9 +185,7 @@ since 2024  the syntax: navy #002366 + cream #FAEBD7 + rockwell + courier +
 
 [ 02 ] PROPOSED (not decided)
 --------------------------------------------------------------------------------
-2026-12-19  the inner pages stay v2 sheets for now. a "paper" panel over the
-            meadow was mocked (claude artifact) + a.l. is not convinced yet.
-            a village of quests was also discussed: no free asset good enough.
+2026-12-19  a village of quests was discussed: no free asset good enough.
 
 2026-12-12  a living journal: dated events written by the data
             ("quest started" + "quest terminated") with a.l.'s own notes

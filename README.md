@@ -159,64 +159,65 @@ The system rewards curiosity. There is a hidden layer beneath the content.
    only visible when illuminated).
 
 
-[ 05 ] ADDING A NEW PROJECT
+[ 05 ] THE MEADOW (3.0.0 + since 2026-12-19)
 --------------------------------------------------------------------------------
-1. Duplicate an existing project file (data projects: project-coffeetrove.html
-   / project-benchgecko.html + concept projects: project-maison-automata.html).
-2. Rename it (e.g., project-new-concept.html). Update the axis label number.
-3. Add ONE entry at the top of QUESTS in _tools/quests.py (no + kind + state +
-   born + scale + cats + tags + desc). That entry draws the archive row, the
-   quest log line, the title block and the trail.
-4. Add the page to the head table in _tools/head.py, a drawing to
+* the homepage is the meadow alone: index.html + meadow.js + meadow.css +
+  /meadow/*.png (five drawings: sky + clouds + ground + trees + bird).
+* every other page is written ON the meadow + on the right, so the name keeps
+  its sky: <body class="page"> + the same meadow.js in page mode (no coil,
+  scrolling reads). things arrive as you scroll: words rise + the + come a
+  moment later + titles type themselves + states blink once + pictures come
+  into focus pixel by pixel. nothing moves for prefers-reduced-motion.
+* THE WORDS LIVE IN _content/<page>.html (only the words + pictures of the
+  page). never edit the root page files by hand: meadow.py writes them.
+* game.html + secret.html stay as they were (v2 engines: style.css +
+  components.js + worlds). v2 lives whole at /archive/2026/.
+
+
+[ 05.1 ] ADDING A NEW PROJECT
+--------------------------------------------------------------------------------
+1. Write its words in _content/project-<name>.html (copy a sibling: an
+   "◂ projects" link + a stamp + an h1.big + paragraphs + figures + h3).
+2. Add ONE entry at the top of QUESTS in _tools/quests.py. That entry draws
+   its row on /projects and the trail under every project.
+3. Add the page to the head table in _tools/head.py, a drawing to
    _tools/drawings.py, and the url to sitemap.xml.
-5. Run the tools in order (see [ 05.5 ]).
+4. Run the tools in order (see [ 05.5 ]).
 
 
 [ 05.2 ] PROJECT STATES (one vocabulary everywhere)
 --------------------------------------------------------------------------------
-* live ................. the default + link out to the site
-* in the making ........ tag-pill tag-wip (dashed) + status-item wip (hollow)
-* quest terminated ..... the site is gone + never link to it
-                         - quests.py: state "end" + ended (draws the struck
-                           row, the grey line and its cross)
-                         - project page: .terminated-block with the last
-                           screenshot or cover in /work/<project>/ + a dated note
-                         - url: .dead-link (struck text) + "signal lost"
-                         - head.py: drop "url" from the work + llms.txt moves
-                           it under "terminated"
-                         - old blog posts keep their text + a dated .post-note
-* status rows .......... <div class="status-row"> + status-item done | wip |
-                         never | off. no green/orange dots: one ink.
-* tags ................. pastel per category (tag-digi + tag-data + tag-res +
-                         tag-game + tag-arch + tag-fash) so the archive reads
-                         at a glance. state tags (tag-wip + tag-end) stay quiet.
+* live ................. online and tended + link out to the site
+* in the making ........ wip
+* quest terminated ..... end: the site is gone + never link to it + the page
+                         keeps the last picture + a dated note
+* on paper ............. drawn: finished as a drawing
+
 
 [ 05.5 ] MAINTENANCE TOOLS (_tools/ + not served by github pages)
 --------------------------------------------------------------------------------
-the record is _tools/quests.py. everything that must agree is drawn from it.
-run from the repo root, in this order, after any change:
+the record is _tools/quests.py. the words are _content/. run from the repo
+root, in this order, after any change:
 
-> python3 _tools/sheets.py .... the title block of every page + the giant
-                                sheet number on project pages + the archive
-                                rows and the quest log on /projects.
-> python3 _tools/links.py ..... the "next project" trail on project pages.
+> python3 _tools/meadow.py .... writes every page onto the meadow from
+                                _content/ + draws /projects from quests.py +
+                                the trail under every project.
 > python3 _tools/drawings.py .. the source drawings + the version stamp in
                                 every banner.
 > python3 _tools/head.py ...... every <head>: title + description + canonical
-                                + og + json-ld + the world layers. it stamps
-                                style.css + components.js + worlds.css +
-                                worlds.js with their fingerprint (?v=) so a
-                                change shows at once. ALWAYS LAST.
+                                + og + json-ld. stamps meadow.css + meadow.js
+                                (and the v2 files of game + secret) with their
+                                fingerprint (?v=). ALWAYS LAST.
 > python3 _tools/og.py [slug] . share cards /og/<slug>.jpg (1200x630).
 > python3 _tools/freeze.py <era> before a redesign: presses the whole site
                                 into /archive/<era>/ (noindex + an era band).
                                 a frozen era is never overwritten.
 > sh _tools/indexnow.sh ....... after a deploy: bing + yandex hear about it.
-* The header is prerendered in each page AND injected by components.js:
-  change both. The footer is the title block: only sheets.py writes it.
+* _tools/v2/ keeps sheets.py + links.py (the v2 title blocks + trails) for
+  the record. they are not run anymore.
 
 
-[ 05.6 ] WORLDS (the door + the ways of seeing)
+[ 05.6 ] WORLDS (v2 + now at /archive/2026/ + the door + the ways of seeing)
 --------------------------------------------------------------------------------
 * the classic is the record. a world changes how it is SEEN, not only painted.
 * the door asks ONE question, drawn at random from a deck:

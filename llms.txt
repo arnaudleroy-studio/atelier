@@ -19,7 +19,7 @@
 
 ## The site itself
 - The homepage is one calm pixel-art meadow with Mount Fuji in the haze. The light follows the visitor's real hour, the wind moves the grass and the trees, and scrolling bends time like a coil before it springs back to the present.
-- The other pages are drawn as sheets of an architect's drawing set, with a title block. The previous homepage (2026) is kept at /archive/2026/ and the original (2024 to 2026) at /archive/2024-2026/.
+- Every other page is written on the same meadow, on the right, and its words arrive gently as you scroll. The previous site (2026, drawn as sheets of an architect's drawing set) is kept at /archive/2026/ and the original (2024 to 2026) at /archive/2024-2026/.
 - [The original](https://arnaudleroy.com/archive/2024-2026/): the 2024 to 2026 version of the site, frozen
 
 ## Writing

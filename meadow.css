@@ -29,6 +29,57 @@ nav a:hover,nav a:focus-visible{text-decoration:underline;outline:none}
 #plus{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity 1.2s}
 #plus.on{opacity:1;pointer-events:auto}
 
+
+/* [ the pages ] every other page is written on the meadow + on the right
+   so the name keeps its sky. the page scrolls + the meadow stays. */
+body.page{color:#fff6e0}
+html:has(body.page),body.page{height:auto;overflow:auto;overscroll-behavior:auto}
+body.page .stage{z-index:0;touch-action:auto}
+#veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(270deg,#071a2cbf 0,#071a2c99 min(640px,100%),#071a2c00 min(920px,100%));transition:opacity 1.2s}
+.top{position:fixed;left:max(22px,3vw);top:20px;z-index:3;display:flex;flex-wrap:wrap;gap:.25em 1.1em;max-width:min(420px,calc(100% - 44px));font:12px Silkscreen,monospace;text-shadow:1px 1px 0 #0a2238}
+.top a{color:#fff6e0;text-decoration:none}.top a:hover,.top a:focus-visible,.top a[aria-current]{text-decoration:underline;outline:none}
+.top .home{flex-basis:100%;font-size:17px;margin-bottom:4px}
+body.page main{position:relative;z-index:2;max-width:600px;margin-left:auto;padding:70px max(22px,3vw) 110px 22px;font:15px/1.7 "Courier Prime","Courier New",monospace;text-shadow:1px 1px 0 #0a2238;--rule:#fff6e055}
+@media(max-width:700px){#veil{background:#071a2cbf}body.page main{padding-top:118px}}
+@media(max-width:1100px){.top{position:absolute}}
+.entry h2 a{text-decoration:none}.entry h2 a:hover{text-decoration:underline}
+main a{color:inherit}
+main h1,main h2{font:18px Silkscreen,monospace;letter-spacing:.05em;margin:0 0 14px;font-weight:400}
+main h1.big{font:700 28px/1.15 "Courier Prime","Courier New",monospace;letter-spacing:0;margin:4px 0 18px}
+main h3{font:13px Silkscreen,monospace;letter-spacing:.05em;margin:34px 0 10px;font-weight:400}
+main p{margin:0 0 16px}main .lead{opacity:.8;margin:0 0 22px}main .bigline{font-size:20px;line-height:1.45}
+.stamp{display:block;font:10px Silkscreen,monospace;opacity:.85}
+.pl{opacity:.55}
+.q{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-top:1px dashed var(--rule);text-decoration:none}
+.q:hover b,.q:focus-visible b{text-decoration:underline}.q:focus-visible{outline:none}.q small{grid-column:2/4;opacity:.75;font-size:13px}
+.s{font:10px Silkscreen,monospace;white-space:nowrap;padding-top:4px}
+.s.end{color:#ffb39a}.s.wip{color:#ffd27a}.s.drawn{color:#b8c8ff}.s.live{color:#a8f0b0}
+.entry{padding:28px 0 8px;border-top:1px dashed var(--rule)}.entry h2{font:700 22px "Courier Prime","Courier New",monospace;letter-spacing:0;margin:4px 0 14px}
+figure{position:relative;margin:6px 0 22px}main img{width:auto;max-width:100%;max-height:78vh;height:auto;display:block;box-shadow:3px 3px 0 #0a2238}
+figcaption{font:10px Silkscreen,monospace;opacity:.75;margin-top:8px}
+.list{padding-left:1.6em}.list li{margin-bottom:10px}.list li::marker{font:11px Silkscreen,monospace}
+.data{font:13px/1.7 "Courier New",monospace;border-left:2px solid var(--rule);padding:8px 0 8px 14px;margin:0 0 18px;opacity:.95}
+.up{display:block;font:11px Silkscreen,monospace;text-decoration:none;margin-bottom:18px}.up:hover{text-decoration:underline}
+.ext{font-weight:700}.mail{font-weight:700;font-size:19px}
+.trail{display:flex;justify-content:space-between;gap:12px;margin-top:54px;padding-top:16px;border-top:2px solid var(--rule);font:10px Silkscreen,monospace}
+.trail a{text-decoration:none}.trail a:hover{text-decoration:underline}
+/* the + world on a page: the meadow becomes + + + and the words turn navy */
+body.plus-on main{color:#002366;text-shadow:none;--rule:#00236655}body.plus-on .top a{color:#002366;text-shadow:none}
+body.plus-on #veil{opacity:0}body.plus-on .s{color:#002366}body.plus-on main img{box-shadow:3px 3px 0 #002366}
+/* arriving as you scroll (only when the script is there + and the visitor allows motion) */
+.reveal .r{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal .q.r{transform:translateX(26px)}
+.reveal .r.in{opacity:1;transform:none}
+.reveal .r .pl{opacity:0;transition:opacity 1.4s ease .7s}.reveal .r.in .pl{opacity:.55}
+.reveal .r.in .s{animation:blink .9s steps(2,jump-none) .4s 2 both}
+@keyframes blink{0%{opacity:0}100%{opacity:1}}
+/* the mirror on the studio page: almost nothing + until a hand finds it */
+.mirror{display:inline-block;margin-top:40px;font:10px Silkscreen,monospace;letter-spacing:5px;color:inherit;text-decoration:none;opacity:.07;transition:opacity .6s}
+.mirror:hover,.mirror:focus-visible{opacity:.8;outline:none}
+.eras{margin-top:28px;font-size:13px}
+canvas.focus{position:absolute;left:0;top:0;image-rendering:pixelated;pointer-events:none;transition:opacity .5s}
+canvas.focus.gone{opacity:0}
+
 /*
 ////////////////////////////////////////////////////////////////////////////////
 // END OF FILE

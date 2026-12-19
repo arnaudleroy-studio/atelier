@@ -99,7 +99,7 @@ def head(f):
         '    <!-- rockwell first + roboto slab only where rockwell is not installed -->',
         '    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700&display=swap">',
         f'    <link rel="stylesheet" href="/style.css?v={VER["style.css"]}">',f'    <script src="/components.js?v={VER["components.js"]}" defer></script>']
-    if f=="index.html":   # the meadow: one picture + its own two files + the pixel font
+    if f not in ("game.html","secret.html"):   # the meadow: one picture + its own two files + the pixel font
         L=L[:-4]+['    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap">',f'    <link rel="stylesheet" href="/meadow.css?v={VER["meadow.css"]}">']
     return "\n".join(L)
 for f in P:
@@ -107,7 +107,7 @@ for f in P:
     m=re.search(r'<head>(.*?)</head>', s, re.S)
     styles=re.findall(r'[ \t]*<style>.*?</style>', m.group(1), re.S)
     ld=ld_for(f)
-    new="<head>\n"+head(f)+("\n"+ld if ld else "")+("\n"+"\n".join(styles) if styles else "")+("" if f=="index.html" else "\n"+WORLDS)+"\n</head>"
+    new="<head>\n"+head(f)+("\n"+ld if ld else "")+("\n"+"\n".join(styles) if styles else "")+("" if f not in ("game.html","secret.html") else "\n"+WORLDS)+"\n</head>"
     s=s[:m.start()]+new+s[m.end():]
     s=re.sub(r'/meadow\.js\?v=[a-z0-9]+',f'/meadow.js?v={VER["meadow.js"]}',s)
     open(f,'w').write(s)

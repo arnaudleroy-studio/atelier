@@ -1,0 +1,48 @@
+<a class="up" href="/blog/">◂ blog</a>
+<span class="stamp">25 <span class="pl">+</span> 03 <span class="pl">+</span> 26 product algorithm</span>
+<h1 class="big">designing a scoring system for 440,000 cafes</h1>
+<p class="lead">note <span class="pl">+</span> december 2026 <span class="pl">+</span> coffeetrove has gone dark and the site is no longer online <span class="pl">+</span> this post stays as the record of how the score was built <span class="pl">+</span> <a href="/project-coffeetrove.html">the project page</a> keeps the rest</p>
+<p>
+coffeetrove started with a simple question: if you are in a new city and want good coffee, where do you go? the answer turned out to require building a scoring system from scratch. not because existing review platforms are bad, but because they optimize for engagement, not signal.
+</p>
+<p>
+a five-star rating tells you almost nothing when 80 percent of rated places sit between 3.8 and 4.5. the range is too compressed. the inputs are too subjective. and most cafes in our database have no user ratings at all. i needed a scoring system that works with what i actually have: structured data about the cafe itself.
+</p>
+<h3>the golden drop score</h3>
+<p>
+the golden drop is a composite score built from data completeness and business signals. it does not measure taste. it measures how much we know about a place and what that knowledge implies about quality. a cafe with a full address, listed hours, a website, an active social presence, and specialty coffee indicators scores higher than one with just a name and a pin on the map.
+</p>
+<div class="data">
+total cafes scored: 440,000+<br>
+data points per cafe: up to 55<br>
+score range: 0 <span class="pl">+</span> 100<br>
+tiers: legendary <span class="pl">+</span> exceptional <span class="pl">+</span> notable <span class="pl">+</span> common<br>
+independent bonus: +10 points
+</div>
+<p>
+the scoring breaks down into two parts. the first is data completeness, worth up to 55 points. having operating hours adds points. having a website adds points. having photos, a phone number, wheelchair accessibility information <span class="pl">+</span> each piece of structured data contributes. this is not arbitrary. a cafe that publishes its hours and maintains an online presence is signaling something about how seriously it takes its business.
+</p>
+<h3>the chain problem</h3>
+<p>
+one decision shaped the entire system: how to handle chains. starbucks has complete data for every location. by pure completeness metrics, a starbucks in an airport would outscore a beloved local roaster that does not bother with google business profiles.
+</p>
+<p>
+the solution was a three-tier chain classification. global chains (starbucks, costa, tim hortons) get identified and tagged. local chains (blue bottle, intelligentsia) get their own tier. independents <span class="pl">+</span> the single-location cafes <span class="pl">+</span> get a ten-point scoring bonus. this is an opinionated choice. i believe independent cafes are the backbone of coffee culture, and the scoring system should reflect that. you can explore this on the coffeetrove world map, where chain badges appear alongside each cafe's score.
+</p>
+<h3>working with missing data</h3>
+<p>
+the hardest design constraint was incompleteness. most scoring systems assume you have all the inputs. i do not. a cafe in tokyo might have perfect data from google. a cafe in lisbon might only exist in openstreetmap with a name and coordinates. the score needs to be fair to both.
+</p>
+<p>
+the approach is additive, not subtractive. you start at zero and earn points for what is present. there is no penalty for missing fields. this means a cafe with limited data gets a low score, not a negative one. and as we add data sources over time, scores naturally improve without requiring manual recalibration.
+</p>
+<h3>what i learned</h3>
+<p>
+building this taught me that a scoring system is a set of values encoded as math. every weight is a belief. the independent bonus says "we value small businesses." the data completeness approach says "we trust transparency." the absence of user ratings says "we do not trust crowds with small sample sizes."
+</p>
+<p>
+the golden drop score went live across all 440,000 cafes on coffeetrove.com. cafes can embed their score as an svg badge on their own website. the score updates automatically as data improves. it is not perfect <span class="pl">+</span> no scoring system is. but it is honest about what it measures, and that matters more than precision.
+</p>
+<p>
+the knowledge section documents the full methodology, including the brewing guides and bean origins that feed into our understanding of specialty coffee culture. the scoring system is one piece of a larger effort to make coffee discovery genuinely useful.
+</p>

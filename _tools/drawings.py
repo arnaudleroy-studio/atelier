@@ -17,8 +17,8 @@
 """
 import re, glob
 
-VERSION = "2.0.0 [sheets + worlds]"
-BUILD = "dec 27 2024 + rev dec 12 2026"
+VERSION = "3.0.0 [the meadow]"
+BUILD = "dec 27 2024 + rev dec 19 2026"
 A, B = "    .- source drawing -.", "    '- end of drawing -'"
 
 D = {
@@ -101,9 +101,7 @@ def banner(s):
     return re.sub(r"//   build_date: .*", f"//   build_date: {BUILD}", s, count=1)
 
 for f in glob.glob("*.html") + glob.glob("blog/*.html"):
-    s = open(f, encoding="utf-8").read()
-    if f != "index.html":                         # the meadow carries its own version (3.0.0)
-        s = banner(s)
+    s = banner(open(f, encoding="utf-8").read())
     if f in D:
         art = D[f].strip("\n")
         assert "-->" not in art and "--!>" not in art, f

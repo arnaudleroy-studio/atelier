@@ -3,21 +3,13 @@
 //
 //   A R N A U D   L E R O Y   +   S T U D I O
 //   =========================================
-//   system_ver: 2.0.0 [sheets + worlds]
-//   build_date: dec 27 2024 + rev dec 12 2026
+//   system_ver: 3.0.0 [the meadow]
+//   build_date: dec 27 2024 + rev dec 19 2026
+//   page: blog
+//   words: _content/blog/index.html + drawn by _tools/meadow.py
 //   auth: [a.l.]
 //
 ////////////////////////////////////////////////////////////////////////////////
-
-      /++++++  /++
-     /++__  ++| ++
-    | ++  \ ++| ++
-    | ++++++++| ++
-    | ++__  ++| ++
-    | ++  | ++| ++
-    | ++  | ++| ++++++++
-    |__/  |__/|________/
-
 -->
 
 <!DOCTYPE html>
@@ -53,10 +45,8 @@
     <link rel="sitemap" type="application/xml" href="/sitemap.xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- rockwell first + roboto slab only where rockwell is not installed -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700&display=swap">
-    <link rel="stylesheet" href="/style.css?v=43450bc7">
-    <script src="/components.js?v=0271a19b" defer></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap">
+    <link rel="stylesheet" href="/meadow.css?v=6b89fa9f">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -90,197 +80,17 @@
       ]
     }
     </script>
-    <style>
-        body {
-            overflow-y: auto;
-            text-transform: lowercase;
-        }
-
-        .blog-list {
-            max-width: 800px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .blog-entry {
-            padding: 30px 0;
-            border-bottom: 1px dotted var(--grid-line);
-            text-decoration: none;
-            color: var(--text-color);
-            display: block;
-            transition: padding 0.3s ease, opacity 0.3s ease;
-        }
-
-        .blog-entry:hover {
-            padding-left: 10px;
-            opacity: 0.8;
-        }
-
-        .blog-entry:hover .entry-plus {
-            transform: rotate(90deg);
-        }
-
-        .blog-date {
-            font-family: 'Courier New', monospace;
-            font-size: 11px;
-            color: var(--accent-grey);
-            letter-spacing: 2px;
-            margin-bottom: 10px;
-            display: block;
-        }
-
-        .blog-title {
-            font-family: 'Rockwell', 'Rockwell Nova', 'Roboto Slab', serif;
-            font-size: 1.3rem;
-            color: var(--text-color);
-            margin-bottom: 10px;
-            line-height: 1.3;
-        }
-
-        .blog-excerpt {
-            font-family: 'Courier New', monospace;
-            font-size: 12px;
-            color: var(--accent-grey);
-            line-height: 1.6;
-            max-width: 600px;
-        }
-
-        .entry-plus {
-            display: inline-block;
-            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-            color: var(--accent-blue);
-            font-size: 10px;
-            vertical-align: middle;
-            margin: 0 2px;
-        }
-
-
-        .blog-header {
-            margin-bottom: 40px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid var(--grid-line);
-        }
-
-        .blog-header h1 {
-            font-family: 'Rockwell', 'Rockwell Nova', 'Roboto Slab', serif;
-            font-size: 2rem;
-            color: var(--text-color);
-            margin-bottom: 10px;
-        }
-
-        .blog-header p {
-            font-family: 'Courier New', monospace;
-            font-size: 12px;
-            color: var(--accent-grey);
-        }
-        .blog-tag {
-            display: inline-block;
-            padding: 2px 7px;
-            border-radius: 4px;
-            font-size: 9px;
-            line-height: 1.1;
-            font-weight: normal;
-            letter-spacing: 0.5px;
-            background: #e3f2fd;
-            color: #1565c0;
-            margin-right: 5px;
-        }
-
-        body.dark-mode .blog-tag {
-            background: rgba(144, 202, 249, 0.15);
-            color: #90caf9;
-        }
-
-    </style>
-    <!-- [ WORLDS ] the layers on top of the classic + see worlds.js -->
-    <link rel="stylesheet" href="/worlds.css?v=2fd17c16">
-    <script>try{var q=new URLSearchParams(location.search).get('world'),w=q?q.split(/[ ,+]+/):JSON.parse(sessionStorage.getItem('al:world')||'[]'),m={worm:'w-worm','1999':'w-1999','2099':'w-2099',plus:'w-plus'};w.forEach(function(x){m[x]&&document.documentElement.classList.add(m[x])})}catch(e){}</script>
-    <script src="/worlds.js?v=57ad54d8" defer></script>
 </head>
-<body>
-    <script>try{if(localStorage.getItem('theme')==='dark')document.body.classList.add('dark-mode')}catch(e){}</script>
-    <div class="fixed-axis left-axis"></div>
-    <div class="axis-label left-label">notes <span class="plus">+</span> builds</div>
-    <div class="fixed-axis right-axis"></div>
-    <div class="axis-label right-label">index no <span class="plus">+</span> 07</div>
-
-    <header>
-    <div class="brand-container">
-        <a href="/" class="brand-link">
-            <span class="brand-name">arnaud leroy</span>
-        </a>
-    </div>
-
-    <div class="mobile-toggle">
-        <span></span>
-        <span></span>
-    </div>
-
-    <nav class="mono-font">
-        <ul>
-            <li><a href="/projects.html">projects</a></li>
-            <li><a href="/blog/">blog</a></li>
-            <li><a href="/studio.html">studio</a></li>
-            <li><a href="/journal.html">journal</a></li>
-            <li><a href="/contact.html">contact</a></li>
-        </ul>
-    </nav>
-    </header>
-
-    <main>
-        <div class="blog-list">
-
-            <div class="blog-header">
-                <h1>blog</h1>
-                <p>technical notes from the studio <span class="plus">+</span> building systems <span class="plus">+</span> shipping products</p>
-            </div>
-
-            <a href="building-dropthe-knowledge-graph.html" class="blog-entry">
-                <span class="blog-date">28 <span class="plus">+</span> 03 <span class="plus">+</span> 26</span>
-                <h3 class="blog-title">building a knowledge graph with 1.8 million entities</h3>
-                <p class="blog-excerpt">
-                    <span class="blog-tag">data</span>
-                    <span class="blog-tag">infrastructure</span>
-                    how we built <span style="color:var(--accent-blue);">dropthe</span>'s entity system <span class="entry-plus">+</span> connecting movies <span class="entry-plus">+</span> people <span class="entry-plus">+</span> companies across 2.9 million links
-                </p>
-            </a>
-
-            <a href="coffeetrove-golden-drop-scoring.html" class="blog-entry">
-                <span class="blog-date">25 <span class="plus">+</span> 03 <span class="plus">+</span> 26</span>
-                <h3 class="blog-title">designing a scoring system for 440,000 cafes</h3>
-                <p class="blog-excerpt">
-                    <span class="blog-tag">product</span>
-                    <span class="blog-tag">algorithm</span>
-                    <span class="blog-tag tag-end">quest terminated</span>
-                    the golden drop score <span class="entry-plus">+</span> turning incomplete data into useful rankings for <span style="color:var(--accent-blue);">coffeetrove</span>
-                </p>
-            </a>
-
-        </div>
-    </main>
-
-    <footer class="title-block mono-font" data-sheet="b0">
-        <!-- [ TITLE BLOCK ] drawn by _tools/sheets.py + edit quests.py, not this -->
-        <div class="tb-studio">
-            multidisciplinary design<br>
-            studio based in lisbon <span class="plus">+</span> paris <span class="plus">+</span> tokyo<br>
-            <span class="tb-copy">c 2024 <span class="plus">+</span> 2026 arnaud leroy</span>
-        </div>
-        <div class="tb-grid">
-            <div class="tb-cell tb-no"><span class="tb-k">sheet</span><span class="tb-v">b0</span></div>
-            <div class="tb-cell tb-title"><span class="tb-k">title</span><span class="tb-v">blog</span></div>
-            <div class="tb-cell"><span class="tb-k">drawn</span><span class="tb-v">a.l.</span></div>
-            <div class="tb-cell"><span class="tb-k">date</span><span class="tb-v">12 <span class="plus">+</span> 12 <span class="plus">+</span> 26</span></div>
-            <div class="tb-cell"><span class="tb-k">scale</span><span class="tb-v">1:1</span></div>
-            <div class="tb-cell"><span class="tb-k">status</span><span class="tb-v">live</span></div>
-            <div class="tb-cell tb-tools">
-                <button type="button" id="world-switch" class="tb-world" title="knock on the door again">world <span class="plus">+</span> <span id="world-name">classic</span></button>
-                <a class="tb-era" href="/archive/2024-2026/" title="the site as it was + frozen">the original <span class="plus">+</span> 2024-2026</a>
-                <div id="mode-toggle" role="button" tabindex="0" aria-label="day or night" title="day or night"><svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg><svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></div>
-            </div>
-        </div>
-    </footer>
+<body class="page">
+<div class="stage" id="stage"><canvas id="c" width="576" height="324" aria-hidden="true"></canvas><div id="veil"></div><canvas id="plus" aria-hidden="true"></canvas></div>
+<nav class="top" aria-label="main"><a class="home" href="/">arnaud leroy</a><a href="/projects.html">projects</a><a href="/journal.html">journal</a><a href="/studio.html">studio</a><a href="/blog/" aria-current="page">blog</a><a href="/contact.html">contact</a></nav>
+<main id="main">
+<h1>blog</h1>
+<p class="lead">technical notes from the studio <span class="pl">+</span> building systems <span class="pl">+</span> shipping products</p>
+<a class="q" href="/blog/building-dropthe-knowledge-graph.html"><span></span><b>building a knowledge graph with 1.8 million entities</b><span class="s">28 <span class="pl">+</span> 03 <span class="pl">+</span> 26</span><small>postgres <span class="pl">+</span> an entity table <span class="pl">+</span> a links table <span class="pl">+</span> discipline</small></a>
+<a class="q" href="/blog/coffeetrove-golden-drop-scoring.html"><span></span><b>designing a scoring system for 440,000 cafes</b><span class="s">25 <span class="pl">+</span> 03 <span class="pl">+</span> 26</span><small>the golden drop score <span class="pl">+</span> values encoded as math</small></a>
+</main>
+<script src="/meadow.js?v=d1ff27c3" defer></script>
 </body>
 </html>
 

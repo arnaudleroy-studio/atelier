@@ -3,21 +3,13 @@
 //
 //   A R N A U D   L E R O Y   +   S T U D I O
 //   =========================================
-//   system_ver: 2.0.0 [sheets + worlds]
-//   build_date: dec 27 2024 + rev dec 12 2026
+//   system_ver: 3.0.0 [the meadow]
+//   build_date: dec 27 2024 + rev dec 19 2026
+//   page: blog/coffeetrove golden drop scoring
+//   words: _content/blog/coffeetrove-golden-drop-scoring.html + drawn by _tools/meadow.py
 //   auth: [a.l.]
 //
 ////////////////////////////////////////////////////////////////////////////////
-
-      /++++++  /++
-     /++__  ++| ++
-    | ++  \ ++| ++
-    | ++++++++| ++
-    | ++__  ++| ++
-    | ++  | ++| ++
-    | ++  | ++| ++++++++
-    |__/  |__/|________/
-
 -->
 
 <!DOCTYPE html>
@@ -56,10 +48,8 @@
     <link rel="sitemap" type="application/xml" href="/sitemap.xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- rockwell first + roboto slab only where rockwell is not installed -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700&display=swap">
-    <link rel="stylesheet" href="/style.css?v=43450bc7">
-    <script src="/components.js?v=0271a19b" defer></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap">
+    <link rel="stylesheet" href="/meadow.css?v=6b89fa9f">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -109,260 +99,61 @@
       ]
     }
     </script>
-    <style>
-        body {
-            overflow-y: auto;
-            text-transform: lowercase;
-        }
-
-        .article-container {
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        .article-meta {
-            font-family: 'Courier New', monospace;
-            font-size: 11px;
-            color: var(--accent-grey);
-            letter-spacing: 2px;
-            margin-bottom: 30px;
-        }
-
-        .article-title {
-            font-family: 'Rockwell', 'Rockwell Nova', 'Roboto Slab', serif;
-            font-size: 2.2rem;
-            color: var(--text-color);
-            line-height: 1.2;
-            margin-bottom: 40px;
-        }
-
-        .article-body p {
-            font-family: 'Courier New', monospace;
-            font-size: 13px;
-            line-height: 1.8;
-            color: var(--text-color);
-            margin-bottom: 24px;
-        }
-
-        .article-body h3 {
-            font-family: 'Rockwell', 'Rockwell Nova', 'Roboto Slab', serif;
-            font-size: 1.2rem;
-            color: var(--accent-blue);
-            margin: 40px 0 16px 0;
-        }
-
-        body.dark-mode .article-body h3 {
-            color: #FAEBD7;
-        }
-
-        .article-body a {
-            color: var(--accent-blue);
-            text-decoration: underline;
-            text-underline-offset: 3px;
-        }
-
-        .article-body a:hover {
-            opacity: 0.7;
-        }
-
-        .data-block {
-            background: rgba(0, 35, 102, 0.05);
-            border-left: 3px solid var(--accent-blue);
-            padding: 20px 24px;
-            margin: 30px 0;
-            font-family: 'Courier New', monospace;
-            font-size: 12px;
-            line-height: 1.8;
-        }
-
-        body.dark-mode .data-block {
-            background: rgba(250, 235, 215, 0.05);
-        }
-
-        .back-link {
-            display: inline-block;
-            margin-bottom: 40px;
-            text-decoration: none;
-            color: var(--accent-grey);
-            font-family: 'Courier New', monospace;
-            font-size: 11px;
-            transition: color 0.3s ease;
-        }
-
-        .back-link:hover {
-            color: var(--accent-blue);
-        }
-
-
-        @media (max-width: 768px) {
-            .article-title {
-                font-size: 1.6rem;
-            }
-        }
-        .article-tag {
-            display: inline-block;
-            padding: 2px 7px;
-            border-radius: 4px;
-            font-size: 9px;
-            line-height: 1.1;
-            letter-spacing: 0.5px;
-            background: #e3f2fd;
-            color: #1565c0;
-            margin-right: 5px;
-        }
-
-        body.dark-mode .article-tag {
-            background: rgba(144, 202, 249, 0.15);
-            color: #90caf9;
-        }
-
-    </style>
-    <!-- [ WORLDS ] the layers on top of the classic + see worlds.js -->
-    <link rel="stylesheet" href="/worlds.css?v=2fd17c16">
-    <script>try{var q=new URLSearchParams(location.search).get('world'),w=q?q.split(/[ ,+]+/):JSON.parse(sessionStorage.getItem('al:world')||'[]'),m={worm:'w-worm','1999':'w-1999','2099':'w-2099',plus:'w-plus'};w.forEach(function(x){m[x]&&document.documentElement.classList.add(m[x])})}catch(e){}</script>
-    <script src="/worlds.js?v=57ad54d8" defer></script>
 </head>
-<body>
-    <script>try{if(localStorage.getItem('theme')==='dark')document.body.classList.add('dark-mode')}catch(e){}</script>
-    <div class="fixed-axis left-axis"></div>
-    <div class="axis-label left-label">blog <span class="plus">+</span> entry</div>
-    <div class="fixed-axis right-axis"></div>
-    <div class="axis-label right-label">25 <span class="plus">+</span> 03 <span class="plus">+</span> 26</div>
-
-    <header>
-    <div class="brand-container">
-        <a href="/" class="brand-link">
-            <span class="brand-name">arnaud leroy</span>
-        </a>
-    </div>
-
-    <div class="mobile-toggle">
-        <span></span>
-        <span></span>
-    </div>
-
-    <nav class="mono-font">
-        <ul>
-            <li><a href="/projects.html">projects</a></li>
-            <li><a href="/blog/">blog</a></li>
-            <li><a href="/studio.html">studio</a></li>
-            <li><a href="/journal.html">journal</a></li>
-            <li><a href="/contact.html">contact</a></li>
-        </ul>
-    </nav>
-    </header>
-
-    <main>
-        <div class="article-container">
-
-            <a href="./" class="back-link">&lt; back to blog</a>
-
-            <div class="article-meta">
-                25 <span class="plus">+</span> 03 <span class="plus">+</span> 26
-                &nbsp;&nbsp;
-                <span class="article-tag">product</span>
-                <span class="article-tag">algorithm</span>
-            </div>
-
-            <h1 class="article-title">designing a scoring system for 440,000 cafes</h1>
-
-            <p class="post-note mono-font">
-                note <span class="plus">+</span> december 2026 <span class="plus">+</span> coffeetrove has gone dark and the site is no longer online <span class="plus">+</span> this post stays as the record of how the score was built <span class="plus">+</span> <a href="/project-coffeetrove.html">the project page</a> keeps the rest
-            </p>
-
-            <div class="article-body">
-
-                <p>
-                    coffeetrove started with a simple question: if you are in a new city and want good coffee, where do you go? the answer turned out to require building a scoring system from scratch. not because existing review platforms are bad, but because they optimize for engagement, not signal.
-                </p>
-
-                <p>
-                    a five-star rating tells you almost nothing when 80 percent of rated places sit between 3.8 and 4.5. the range is too compressed. the inputs are too subjective. and most cafes in our database have no user ratings at all. i needed a scoring system that works with what i actually have: structured data about the cafe itself.
-                </p>
-
-                <h3>the golden drop score</h3>
-
-                <p>
-                    the golden drop is a composite score built from data completeness and business signals. it does not measure taste. it measures how much we know about a place and what that knowledge implies about quality. a cafe with a full address, listed hours, a website, an active social presence, and specialty coffee indicators scores higher than one with just a name and a pin on the map.
-                </p>
-
-                <div class="data-block">
-                    total cafes scored: 440,000+<br>
-                    data points per cafe: up to 55<br>
-                    score range: 0 <span class="plus">+</span> 100<br>
-                    tiers: legendary <span class="plus">+</span> exceptional <span class="plus">+</span> notable <span class="plus">+</span> common<br>
-                    independent bonus: +10 points
-                </div>
-
-                <p>
-                    the scoring breaks down into two parts. the first is data completeness, worth up to 55 points. having operating hours adds points. having a website adds points. having photos, a phone number, wheelchair accessibility information <span class="plus">+</span> each piece of structured data contributes. this is not arbitrary. a cafe that publishes its hours and maintains an online presence is signaling something about how seriously it takes its business.
-                </p>
-
-                <h3>the chain problem</h3>
-
-                <p>
-                    one decision shaped the entire system: how to handle chains. starbucks has complete data for every location. by pure completeness metrics, a starbucks in an airport would outscore a beloved local roaster that does not bother with google business profiles.
-                </p>
-
-                <p>
-                    the solution was a three-tier chain classification. global chains (starbucks, costa, tim hortons) get identified and tagged. local chains (blue bottle, intelligentsia) get their own tier. independents <span class="plus">+</span> the single-location cafes <span class="plus">+</span> get a ten-point scoring bonus. this is an opinionated choice. i believe independent cafes are the backbone of coffee culture, and the scoring system should reflect that. you can explore this on the coffeetrove world map, where chain badges appear alongside each cafe's score.
-                </p>
-
-                <h3>working with missing data</h3>
-
-                <p>
-                    the hardest design constraint was incompleteness. most scoring systems assume you have all the inputs. i do not. a cafe in tokyo might have perfect data from google. a cafe in lisbon might only exist in openstreetmap with a name and coordinates. the score needs to be fair to both.
-                </p>
-
-                <p>
-                    the approach is additive, not subtractive. you start at zero and earn points for what is present. there is no penalty for missing fields. this means a cafe with limited data gets a low score, not a negative one. and as we add data sources over time, scores naturally improve without requiring manual recalibration.
-                </p>
-
-                <h3>what i learned</h3>
-
-                <p>
-                    building this taught me that a scoring system is a set of values encoded as math. every weight is a belief. the independent bonus says "we value small businesses." the data completeness approach says "we trust transparency." the absence of user ratings says "we do not trust crowds with small sample sizes."
-                </p>
-
-                <p>
-                    the golden drop score went live across all 440,000 cafes on coffeetrove.com. cafes can embed their score as an svg badge on their own website. the score updates automatically as data improves. it is not perfect <span class="plus">+</span> no scoring system is. but it is honest about what it measures, and that matters more than precision.
-                </p>
-
-                <p>
-                    the knowledge section documents the full methodology, including the brewing guides and bean origins that feed into our understanding of specialty coffee culture. the scoring system is one piece of a larger effort to make coffee discovery genuinely useful.
-                </p>
-
-            </div>
-            <!-- [ AUTHOR ] -->
-            <div class="post-signature mono-font">
-                <span>written by <a href="/studio.html">arnaud leroy</a> <span class="plus">+</span> lisbon</span>
-                <a href="/project-coffeetrove.html">project 10 <span class="plus">+</span> coffeetrove &gt;</a>
-            </div>
-            <!-- [ /AUTHOR ] -->
-        </div>
-    </main>
-
-    <footer class="title-block mono-font" data-sheet="b1">
-        <!-- [ TITLE BLOCK ] drawn by _tools/sheets.py + edit quests.py, not this -->
-        <div class="tb-studio">
-            multidisciplinary design<br>
-            studio based in lisbon <span class="plus">+</span> paris <span class="plus">+</span> tokyo<br>
-            <span class="tb-copy">c 2024 <span class="plus">+</span> 2026 arnaud leroy</span>
-        </div>
-        <div class="tb-grid">
-            <div class="tb-cell tb-no"><span class="tb-k">sheet</span><span class="tb-v">b1</span></div>
-            <div class="tb-cell tb-title"><span class="tb-k">title</span><span class="tb-v">the golden drop</span></div>
-            <div class="tb-cell"><span class="tb-k">drawn</span><span class="tb-v">a.l.</span></div>
-            <div class="tb-cell"><span class="tb-k">date</span><span class="tb-v">12 <span class="plus">+</span> 12 <span class="plus">+</span> 26</span></div>
-            <div class="tb-cell"><span class="tb-k">scale</span><span class="tb-v">1:n</span></div>
-            <div class="tb-cell"><span class="tb-k">status</span><span class="tb-v">filed</span></div>
-            <div class="tb-cell tb-tools">
-                <button type="button" id="world-switch" class="tb-world" title="knock on the door again">world <span class="plus">+</span> <span id="world-name">classic</span></button>
-                <a class="tb-era" href="/archive/2024-2026/" title="the site as it was + frozen">the original <span class="plus">+</span> 2024-2026</a>
-                <div id="mode-toggle" role="button" tabindex="0" aria-label="day or night" title="day or night"><svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg><svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></div>
-            </div>
-        </div>
-    </footer>
+<body class="page">
+<div class="stage" id="stage"><canvas id="c" width="576" height="324" aria-hidden="true"></canvas><div id="veil"></div><canvas id="plus" aria-hidden="true"></canvas></div>
+<nav class="top" aria-label="main"><a class="home" href="/">arnaud leroy</a><a href="/projects.html">projects</a><a href="/journal.html">journal</a><a href="/studio.html">studio</a><a href="/blog/" aria-current="page">blog</a><a href="/contact.html">contact</a></nav>
+<main id="main">
+<a class="up" href="/blog/">◂ blog</a>
+<span class="stamp">25 <span class="pl">+</span> 03 <span class="pl">+</span> 26 product algorithm</span>
+<h1 class="big">designing a scoring system for 440,000 cafes</h1>
+<p class="lead">note <span class="pl">+</span> december 2026 <span class="pl">+</span> coffeetrove has gone dark and the site is no longer online <span class="pl">+</span> this post stays as the record of how the score was built <span class="pl">+</span> <a href="/project-coffeetrove.html">the project page</a> keeps the rest</p>
+<p>
+coffeetrove started with a simple question: if you are in a new city and want good coffee, where do you go? the answer turned out to require building a scoring system from scratch. not because existing review platforms are bad, but because they optimize for engagement, not signal.
+</p>
+<p>
+a five-star rating tells you almost nothing when 80 percent of rated places sit between 3.8 and 4.5. the range is too compressed. the inputs are too subjective. and most cafes in our database have no user ratings at all. i needed a scoring system that works with what i actually have: structured data about the cafe itself.
+</p>
+<h3>the golden drop score</h3>
+<p>
+the golden drop is a composite score built from data completeness and business signals. it does not measure taste. it measures how much we know about a place and what that knowledge implies about quality. a cafe with a full address, listed hours, a website, an active social presence, and specialty coffee indicators scores higher than one with just a name and a pin on the map.
+</p>
+<div class="data">
+total cafes scored: 440,000+<br>
+data points per cafe: up to 55<br>
+score range: 0 <span class="pl">+</span> 100<br>
+tiers: legendary <span class="pl">+</span> exceptional <span class="pl">+</span> notable <span class="pl">+</span> common<br>
+independent bonus: +10 points
+</div>
+<p>
+the scoring breaks down into two parts. the first is data completeness, worth up to 55 points. having operating hours adds points. having a website adds points. having photos, a phone number, wheelchair accessibility information <span class="pl">+</span> each piece of structured data contributes. this is not arbitrary. a cafe that publishes its hours and maintains an online presence is signaling something about how seriously it takes its business.
+</p>
+<h3>the chain problem</h3>
+<p>
+one decision shaped the entire system: how to handle chains. starbucks has complete data for every location. by pure completeness metrics, a starbucks in an airport would outscore a beloved local roaster that does not bother with google business profiles.
+</p>
+<p>
+the solution was a three-tier chain classification. global chains (starbucks, costa, tim hortons) get identified and tagged. local chains (blue bottle, intelligentsia) get their own tier. independents <span class="pl">+</span> the single-location cafes <span class="pl">+</span> get a ten-point scoring bonus. this is an opinionated choice. i believe independent cafes are the backbone of coffee culture, and the scoring system should reflect that. you can explore this on the coffeetrove world map, where chain badges appear alongside each cafe's score.
+</p>
+<h3>working with missing data</h3>
+<p>
+the hardest design constraint was incompleteness. most scoring systems assume you have all the inputs. i do not. a cafe in tokyo might have perfect data from google. a cafe in lisbon might only exist in openstreetmap with a name and coordinates. the score needs to be fair to both.
+</p>
+<p>
+the approach is additive, not subtractive. you start at zero and earn points for what is present. there is no penalty for missing fields. this means a cafe with limited data gets a low score, not a negative one. and as we add data sources over time, scores naturally improve without requiring manual recalibration.
+</p>
+<h3>what i learned</h3>
+<p>
+building this taught me that a scoring system is a set of values encoded as math. every weight is a belief. the independent bonus says "we value small businesses." the data completeness approach says "we trust transparency." the absence of user ratings says "we do not trust crowds with small sample sizes."
+</p>
+<p>
+the golden drop score went live across all 440,000 cafes on coffeetrove.com. cafes can embed their score as an svg badge on their own website. the score updates automatically as data improves. it is not perfect <span class="pl">+</span> no scoring system is. but it is honest about what it measures, and that matters more than precision.
+</p>
+<p>
+the knowledge section documents the full methodology, including the brewing guides and bean origins that feed into our understanding of specialty coffee culture. the scoring system is one piece of a larger effort to make coffee discovery genuinely useful.
+</p>
+</main>
+<script src="/meadow.js?v=d1ff27c3" defer></script>
 </body>
 </html>
 

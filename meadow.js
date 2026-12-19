@@ -10,6 +10,7 @@
 //     [3] the wind: grass by rows + trees from their roots + a few leaves catch the light
 //     [4] the coil: scroll pulls time away + it springs back to the present
 //     [5] the secrets: [ + ] the plus world + [ alt ] x-ray + the grave + you insist + the lantern + play
+//     [6] the pages: everything else is written on the meadow + arrives as you scroll
 //   auth: [a.l.]
 //
 //   landscape: craftpix.net + "simple natural landscape" + oga-by 3.0
@@ -20,6 +21,8 @@
 */
 {
 const W=576,H=324,N=W*H;
+// the homepage is the meadow alone + every other page is written on it (body.page)
+const PAGE=document.body.classList.contains('page');
 const cv=document.getElementById('c'),g=cv.getContext('2d');
 const hx=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
 const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
@@ -30,10 +33,10 @@ const read=im=>{const c=document.createElement('canvas');c.width=W;c.height=H;co
 let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const hash=n=>{n=(n*2654435761)>>>0;return((n^(n>>>15))%1000)/1000};
 let NIGHT=0,BLUE=false,ready=false,name=null,img,sky,cl,gr,tr,bd,fuji,skyRank={},stars=[],flies=[],sway;
-let fontOk=false;const nameAt=(nx,ny)=>{if(!fontOk)return;const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.font='8px Silkscreen, monospace';x.textBaseline='top';x.fillStyle='#000';x.fillText('ARNAUD LEROY',nx,ny);const d=x.getImageData(0,0,W,H).data,m=new Uint8Array(N);for(let p=0;p<N;p++)if(d[p*4+3]>110)m[p]=1;for(let p=0;p<N;p++)if(m[p]===1&&p+W+1<N&&!m[p+W+1])m[p+W+1]=2;name=m};
+let fontOk=false;const nameAt=(nx,ny)=>{if(!fontOk||PAGE)return;const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.font='8px Silkscreen, monospace';x.textBaseline='top';x.fillStyle='#000';x.fillText('ARNAUD LEROY',nx,ny);const d=x.getImageData(0,0,W,H).data,m=new Uint8Array(N);for(let p=0;p<N;p++)if(d[p*4+3]>110)m[p]=1;for(let p=0;p<N;p++)if(m[p]===1&&p+W+1<N&&!m[p+W+1])m[p+W+1]=2;name=m};
 // where the visible part of the picture starts, so the name sits in the corner on any screen
 const nav=document.getElementById('nav');let NX=14,NY=16;
-const layout=()=>{const vw=innerWidth,vh=innerHeight,sc=Math.max(vw/W,vh/H),ox=(vw-W*sc)*.22,oy=(vh-H*sc)*.6;NX=Math.round(-ox/sc+14);NY=Math.round(-oy/sc+16);nameAt(NX,NY);nav.style.left=(ox+NX*sc)+'px';nav.style.top=(oy+(NY+12)*sc)+'px';nav.style.fontSize=Math.max(10,Math.min(15,4.2*sc))+'px';const gv=document.getElementById('grave');gv.style.left=(ox+449*sc)+'px';gv.style.top=(oy+263*sc)+'px';gv.style.width=(13*sc)+'px';gv.style.height=(14*sc)+'px';const ln=document.getElementById('lantern');ln.style.left=(ox+140*sc)+'px';ln.style.top=(oy+262*sc)+'px';ln.style.width=(26*sc)+'px';ln.style.height=(20*sc)+'px';SC=sc;OX=ox;OY=oy};let SC=1,OX=0,OY=0;
+const layout=()=>{const vw=innerWidth,vh=innerHeight,sc=Math.max(vw/W,vh/H),ox=(vw-W*sc)*.22,oy=(vh-H*sc)*.6;if(PAGE){SC=sc;OX=ox;OY=oy;return}NX=Math.round(-ox/sc+14);NY=Math.round(-oy/sc+16);nameAt(NX,NY);nav.style.left=(ox+NX*sc)+'px';nav.style.top=(oy+(NY+12)*sc)+'px';nav.style.fontSize=Math.max(10,Math.min(15,4.2*sc))+'px';const gv=document.getElementById('grave');gv.style.left=(ox+449*sc)+'px';gv.style.top=(oy+263*sc)+'px';gv.style.width=(13*sc)+'px';gv.style.height=(14*sc)+'px';const ln=document.getElementById('lantern');ln.style.left=(ox+140*sc)+'px';ln.style.top=(oy+262*sc)+'px';ln.style.width=(26*sc)+'px';ln.style.height=(20*sc)+'px';SC=sc;OX=ox;OY=oy};let SC=1,OX=0,OY=0;
 addEventListener('resize',layout);
 const fontsIn=()=>{fontOk=true;layout()};
 if(document.fonts){document.fonts.load('8px Silkscreen').then(fontsIn,fontsIn);document.fonts.ready.then(fontsIn);document.fonts.addEventListener('loadingdone',fontsIn)}else fontsIn();
@@ -119,22 +122,23 @@ const base=()=>fixed??nowH();
 const msg=document.getElementById('msg'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let off=0,vel=0,prev=0,lastIn=0,peak=0,home=0,insist=0,homeText='now + the silence。';
 const pull=dy=>{off+=dy/(1+Math.abs(off)*.45);off=Math.max(-11,Math.min(11,off));vel=0;lastIn=performance.now();peak=Math.max(peak,Math.abs(off))};
-addEventListener('wheel',e=>{e.preventDefault();pull((e.deltaMode===1?e.deltaY*16:e.deltaY)*.0022)},{passive:false});
+if(!PAGE){addEventListener('wheel',e=>{e.preventDefault();pull((e.deltaMode===1?e.deltaY*16:e.deltaY)*.0022)},{passive:false});
 let ty=null;const st=document.getElementById('stage');
 st.addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
 st.addEventListener('touchmove',e=>{if(ty===null)return;const y=e.touches[0].clientY;pull((ty-y)*.012);ty=y;e.preventDefault()},{passive:false});
-st.addEventListener('touchend',()=>{ty=null});
-const leave=(text,url)=>{homeText=text;home=performance.now();peak=0;insist=0;setTimeout(()=>{location.href=url},1400)};
-msg.addEventListener('click',()=>{if(msg.classList.contains('door'))leave('then come in。','/archive/2026/')});
+st.addEventListener('touchend',()=>{ty=null})}
+const leave=(text,url)=>{homeText=text;home=performance.now();peak=0;insist=0;setTimeout(()=>{location.href=url},PAGE?300:1400)};
+const lan=document.getElementById('lantern');
+if(!PAGE){msg.addEventListener('click',()=>{if(msg.classList.contains('door'))leave('then come in。','/archive/2026/')});
 document.getElementById('grave').addEventListener('click',e=>{e.preventDefault();leave('the old studio + rests here。','/archive/2026/')});
 // the lantern: at night + kids are playing under the small tree + follow them
-const lan=document.getElementById('lantern');lan.addEventListener('click',e=>{e.preventDefault();leave('the kids are playing a game。','/game.html')});
+lan.addEventListener('click',e=>{e.preventDefault();leave('the kids are playing a game。','/game.html')})}
 // type play + the old door to the game still opens
 let keys='';addEventListener('keydown',e=>{if(e.key.length!==1)return;keys=(keys+e.key.toLowerCase()).slice(-4);if(keys==='play')leave('system evasion。','/game.html')});
 // hold alt + the x-ray: the meadow shows its drawing
 addEventListener('keydown',e=>{if(e.key==='Alt'){e.preventDefault();if(!BLUE){BLUE=true;homeText='x-ray + five drawings + one wind。';home=performance.now();peak=0}}});
 addEventListener('keyup',e=>{if(e.key==='Alt')BLUE=false});addEventListener('blur',()=>{BLUE=false});
-const say=(text,o)=>{if(msg.textContent!==text)msg.textContent=text;msg.style.opacity=o};
+const say=(text,o)=>{if(!msg)return;if(msg.textContent!==text)msg.textContent=text;msg.style.opacity=o};
 const pc=document.getElementById('plus'),px2=pc.getContext('2d');let plusOn=false;
 const drawPlus=()=>{const vw=innerWidth,vh=innerHeight,dpr=devicePixelRatio||1;pc.width=vw*dpr;pc.height=vh*dpr;px2.setTransform(dpr,0,0,dpr,0,0);px2.fillStyle='#faebd7';px2.fillRect(0,0,vw,vh);
   const src=g.getImageData(0,0,W,H).data,cell=Math.max(9,Math.round(vw/120));px2.fillStyle='#002366';px2.textAlign='center';px2.textBaseline='middle';
@@ -143,7 +147,7 @@ const drawPlus=()=>{const vw=innerWidth,vh=innerHeight,dpr=devicePixelRatio||1;p
   const srt=Float32Array.from(Lm).sort(),q=f=>srt[Math.floor(f*(srt.length-1))],q1=q(.14),q2=q(.38),q3=q(.64);
   for(let y=cell/2;y<vh;y+=cell)for(let x=cell/2;x<vw;x+=cell){const ix=Math.floor((x-OX)/SC),iy=Math.floor((y-OY)/SC);if(ix<0||iy<0||ix>=W||iy>=H)continue;const l=Lm[iy*W+ix];if(l>=q3)continue;
     px2.font=Math.round(cell*(l<q1?1.3:l<q2?1:.7))+'px Courier New, monospace';px2.fillText('+',x,y)}};
-const togglePlus=()=>{plusOn=!plusOn;if(plusOn)drawPlus();pc.classList.toggle('on',plusOn);homeText=plusOn?'silence is a material。':'back to the meadow。';home=performance.now();peak=0};
+const togglePlus=()=>{plusOn=!plusOn;if(plusOn)drawPlus();pc.classList.toggle('on',plusOn);document.body.classList.toggle('plus-on',plusOn);homeText=plusOn?'silence is a material。':'back to the meadow。';home=performance.now();peak=0};
 addEventListener('keydown',e=>{if(e.key==='+')togglePlus();else if(e.key==='Escape'&&plusOn)togglePlus()});
 pc.addEventListener('click',togglePlus);
 let T=0,tick=0;
@@ -153,17 +157,39 @@ setInterval(()=>{
   const speed=Math.abs(off-prev);prev=off;
   const A=still?0:Math.min(4,Math.abs(off)*.45+speed*30);
   if(off<-9.2)insist=performance.now();
-  const door=insist&&performance.now()-insist<3800;msg.classList.toggle('door',!!door);
+  const door=insist&&performance.now()-insist<3800;if(msg)msg.classList.toggle('door',!!door);
   if(door){say('you insist? + the old studio。',1);peak=0;home=0}
   else if(Math.abs(off)>.25){say(off<0?'yesterday is already silence。':'stay in the present + the future will be。',Math.min(1,Math.abs(off)/1.2));home=0}
   else if(peak>1){home=performance.now();peak=0;homeText=NIGHT>.45?'the kids are still out playing。':'now + the silence。';say(homeText,1)}
   else if(home&&performance.now()-home<2600)say(homeText,1);
-  else say(msg.textContent,0);
+  else if(msg)say(msg.textContent,0);
   const b=base(),t=(((b+off)%24)+24)%24;
   frame(t,T,b+off*.04,A);
-  lan.classList.toggle('lit',NIGHT>.45);
+  if(lan)lan.classList.toggle('lit',NIGHT>.45);
   if(plusOn&&(++tick&3)===0)drawPlus(); // the + world keeps breathing with the meadow
 },67);
+}
+
+// [ 6 ] the pages: things arrive as you scroll + calm + never twice
+//   words rise + the + come a moment later (we add) + titles type themselves
+//   + states blink once like a game screen + pictures come into focus pixel by pixel
+if(document.body.classList.contains('page')&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const main=document.getElementById('main');
+  const items=[...main.querySelectorAll(':scope > *, .q, li, figure, .entry > *')].filter(e=>!e.closest('.r'));
+  items.forEach(e=>e.classList.add('r'));
+  document.documentElement.classList.add('reveal');
+  const type=h=>{const t=h.textContent;if(!t.trim()||h.children.length)return;h.setAttribute('aria-label',t);h.textContent='';let i=0;const k=setInterval(()=>{h.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(k)},28)};
+  const focus=img=>{const go=()=>{const w=img.clientWidth,h=img.clientHeight;if(!w||!h)return;const c=document.createElement('canvas'),x=c.getContext('2d');
+      c.className='focus';c.width=w;c.height=h;img.parentNode.insertBefore(c,img.nextSibling);x.imageSmoothingEnabled=false;
+      const t=document.createElement('canvas'),tx=t.getContext('2d');let n=0;const steps=[6,12,24,48,96,192];
+      const k=setInterval(()=>{if(n>=steps.length){clearInterval(k);c.classList.add('gone');setTimeout(()=>c.remove(),500);return}
+        const sw=steps[n++],sh=Math.max(1,Math.round(sw*h/w));t.width=sw;t.height=sh;tx.drawImage(img,0,0,sw,sh);x.clearRect(0,0,w,h);x.drawImage(t,0,0,sw,sh,0,0,w,h)},110)};
+    img.complete&&img.naturalWidth?go():img.addEventListener('load',go,{once:true})};
+  let batch=0;const io=new IntersectionObserver(es=>{batch=0;es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);
+      el.style.transitionDelay=(batch++*70)+'ms';el.classList.add('in');
+      if(/^H[23]$/.test(el.tagName)&&!el.classList.contains('big'))setTimeout(()=>type(el),batch*70);
+      el.querySelectorAll?.('img').forEach(focus);if(el.tagName==='IMG')focus(el)})},{rootMargin:'0px 0px -8% 0px'});
+  items.forEach(e=>io.observe(e));
 }
 
 /*
