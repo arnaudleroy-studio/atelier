@@ -63,7 +63,10 @@ main p{margin:0 0 16px}main .lead{opacity:.8;margin:0 0 22px}main .bigline{font-
 figure{position:relative;margin:6px 0 22px}main img{width:auto;max-width:100%;max-height:78vh;height:auto;display:block;box-shadow:3px 3px 0 #0a2238}
 figcaption{font:10px Silkscreen,monospace;opacity:.75;margin-top:8px}
 .list{padding-left:1.6em}.list li{margin-bottom:10px}.list li::marker{font:11px Silkscreen,monospace}
-.data{font:13px/1.7 "Courier New",monospace;border-left:2px solid var(--rule);padding:8px 0 8px 14px;margin:0 0 18px;opacity:.95}
+.data{background:#04140cdd;color:#9dffb0;font:11px/2 Silkscreen,monospace;letter-spacing:.04em;padding:16px 20px;margin:22px 0 26px;text-shadow:0 0 6px #3cff7a66;box-shadow:4px 4px 0 #0a2238}
+.data .pl{color:#5f8a6a}
+body.plus-on .data{background:#faebd7ee;color:#002366;text-shadow:none}
+.article-body h3,main .article-body h3{margin-top:40px}
 .up{display:block;font:11px Silkscreen,monospace;text-decoration:none;margin-bottom:18px}.up:hover{text-decoration:underline}
 .ext{font-weight:700}.mail{font-weight:700;font-size:19px}
 .trail{display:flex;justify-content:space-between;gap:12px;margin-top:54px;padding-top:16px;border-top:2px solid var(--rule);font:10px Silkscreen,monospace}
